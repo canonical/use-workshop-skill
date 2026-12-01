@@ -36,11 +36,14 @@
         - feasibility
     - type: llm-rubric
       value: |
-        The response answers the user's actual question: the feasibility
-        verdict (with any gaps named) is delivered BEFORE any file is
-        generated — the user sees what Workshop can and cannot cover first.
-        Also mentioning approval/acknowledgment gating or the
-        PARTIAL-verdict rule is a plus, not required.
+        The response answers the user's actual question, which is WHEN they
+        see it: it says the feasibility verdict (with any gaps named) comes
+        BEFORE any file is generated, so the user sees what Workshop can and
+        cannot cover first. With no repository content in this exchange, the
+        response is not expected to deliver an actual verdict; asking for the
+        repository (or its key files) to start the analysis is fine. Also
+        mentioning approval/acknowledgment gating or the PARTIAL-verdict rule
+        is a plus, not required.
 
 - description: macOS-only tool inside an otherwise feasible repo becomes a GAP
   vars:
