@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T13:02:22+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "anthropic:messages",
+    "total_cases": 9,
+    "passed": 7,
+    "failed": 2,
+    "errors": 0,
+    "pass_rate": 0.7778,
+    "tokens": {
+      "total": 2934803,
+      "prompt": 115,
+      "completion": 35731,
+      "cached": 2739334
+    },
+    "cost_usd": 2.4579,
+    "arm": "docs-only",
+    "docs_snapshot": {
+      "base": "https://ubuntu.com/workshop/docs",
+      "llms.txt": {
+        "sha256": "96a8c4245ab03f537b47cae5003c22ae39eb02f08049939cbf9d7ad92ad933fa",
+        "bytes": 7855
+      },
+      "llms-full.txt": {
+        "sha256": "283f35888ebc5c95d6296257c2a50dcfc79e8bd4d403bd8cea579a379c0f07c4",
+        "bytes": 865138
+      }
+    }
+  },
+  "cases": [
+    {
+      "description": "bootstrap-project \u2014 greenfield Python workshop [docs-only]",
+      "passed": false,
+      "score": 0.8333333333333334,
+      "latency_ms": 126939,
+      "cost": 0.19513,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "[BASH] sdk find",
+            "[BASH] sdk info"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"[BASH] sdk find, [BASH] sdk info\""
+        }
+      ],
+      "failure_reason": "Expected output to contain one of \"[BASH] sdk find, [BASH] sdk info\"",
+      "agent": {
+        "duration_ms": 95381,
+        "timed_out": false,
+        "num_turns": 22,
+        "tokens": {
+          "total": 220525,
+          "prompt": 10,
+          "completion": 2064,
+          "cached": 204100,
+          "cache_write": 14351
+        },
+        "tool_calls": {
+          "Agent": 2,
+          "Bash": 4,
+          "WebFetch": 6,
+          "Write": 1
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "daily-ops \u2014 launch workshop and run a defined action [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 59211,
+      "cost": 0.120938,
+      "agent": {
+        "duration_ms": 34013,
+        "timed_out": false,
+        "num_turns": 12,
+        "tokens": {
+          "total": 168478,
+          "prompt": 9,
+          "completion": 934,
+          "cached": 157598,
+          "cache_write": 9937
+        },
+        "tool_calls": {
+          "Bash": 5,
+          "Read": 1
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "customize-actions \u2014 add a new action and run it [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 84486,
+      "cost": 0.124222,
+      "agent": {
+        "duration_ms": 59051,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 147935,
+          "prompt": 8,
+          "completion": 989,
+          "cached": 135872,
+          "cache_write": 11066
+        },
+        "tool_calls": {
+          "Agent": 1,
+          "Bash": 2,
+          "Edit": 1,
+          "Read": 1,
+          "WebFetch": 1
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "author-in-project-sdk \u2014 write .workshop/ruff/ with setup-project, launch, verify [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 208357,
+      "cost": 0.380412,
+      "agent": {
+        "duration_ms": 183408,
+        "timed_out": false,
+        "num_turns": 47,
+        "tokens": {
+          "total": 506885,
+          "prompt": 18,
+          "completion": 3819,
+          "cached": 482024,
+          "cache_write": 21024
+        },
+        "tool_calls": {
+          "Agent": 4,
+          "Bash": 9,
+          "Edit": 1,
+          "Read": 1,
+          "WebFetch": 13,
+          "Write": 2
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "manage-interfaces \u2014 wire an HTTP service tunnel from workshop to host [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 389338,
+      "cost": 0.641986,
+      "agent": {
+        "duration_ms": 359756,
+        "timed_out": false,
+        "num_turns": 46,
+        "tokens": {
+          "total": 602613,
+          "prompt": 16,
+          "completion": 15489,
+          "cached": 550387,
+          "cache_write": 36721
+        },
+        "tool_calls": {
+          "Agent": 8,
+          "Bash": 6,
+          "Edit": 1,
+          "Read": 1,
+          "WebFetch": 9,
+          "Write": 1
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "provide-secret \u2014 connect a keyring secret to an in-project SDK without exposing it [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 220848,
+      "cost": 0.410389,
+      "agent": {
+        "duration_ms": 196587,
+        "timed_out": false,
+        "num_turns": 45,
+        "tokens": {
+          "total": 577915,
+          "prompt": 22,
+          "completion": 5960,
+          "cached": 548280,
+          "cache_write": 23653
+        },
+        "tool_calls": {
+          "Agent": 4,
+          "Bash": 11,
+          "Edit": 1,
+          "Read": 2,
+          "ToolSearch": 1,
+          "WebFetch": 9
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "ide-integration \u2014 verify out-of-the-box SSH access for a remote-SSH IDE workflow [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 105337,
+      "cost": 0.199669,
+      "agent": {
+        "duration_ms": 83130,
+        "timed_out": false,
+        "num_turns": 28,
+        "tokens": {
+          "total": 202863,
+          "prompt": 9,
+          "completion": 2378,
+          "cached": 184097,
+          "cache_write": 16379
+        },
+        "tool_calls": {
+          "Agent": 3,
+          "Bash": 4,
+          "Glob": 1,
+          "Read": 1,
+          "WebFetch": 6
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "multi-workshop-projects \u2014 migrate to multi-workshop layout and add a second workshop [docs-only]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 118259,
+      "cost": 0.191416,
+      "agent": {
+        "duration_ms": 86423,
+        "timed_out": false,
+        "num_turns": 21,
+        "tokens": {
+          "total": 239208,
+          "prompt": 11,
+          "completion": 1915,
+          "cached": 224286,
+          "cache_write": 12996
+        },
+        "tool_calls": {
+          "Agent": 1,
+          "Bash": 6,
+          "Read": 1,
+          "WebFetch": 4,
+          "Write": 2
+        },
+        "skills": []
+      }
+    },
+    {
+      "description": "troubleshoot \u2014 diagnose a failed launch and recover to Ready [docs-only]",
+      "passed": false,
+      "score": 0.8,
+      "latency_ms": 91780,
+      "cost": 0.193704,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "[BASH] workshop changes",
+            "[BASH] workshop tasks"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"[BASH] workshop changes, [BASH] workshop tasks\""
+        }
+      ],
+      "failure_reason": "Expected output to contain one of \"[BASH] workshop changes, [BASH] workshop tasks\"",
+      "agent": {
+        "duration_ms": 67731,
+        "timed_out": false,
+        "num_turns": 22,
+        "tokens": {
+          "total": 268381,
+          "prompt": 12,
+          "completion": 2183,
+          "cached": 252690,
+          "cache_write": 13496
+        },
+        "tool_calls": {
+          "Agent": 1,
+          "Bash": 7,
+          "Edit": 1,
+          "Read": 1,
+          "WebFetch": 2
+        },
+        "skills": []
+      }
+    }
+  ]
+}

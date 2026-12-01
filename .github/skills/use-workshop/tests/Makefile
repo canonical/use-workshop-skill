@@ -24,7 +24,8 @@ REPO_ROOT    := ../../../..
 
 .PHONY: help check check-yaml check-yaml-keys check-scenarios check-shell check-source-docs \
         update-docs-manifest eval-deps eval-bundle eval-routing eval-routing-subscription \
-        eval-routing-copilot eval-routing-glm eval-routing-sweep eval-agentic eval-clean
+        eval-routing-copilot eval-routing-glm eval-routing-sweep eval-agentic eval-agentic-docs-only \
+        eval-agentic-compare check-docs-only eval-clean
 
 help:
 	@echo "use-workshop eval targets:"
@@ -41,13 +42,16 @@ help:
 	@echo "  eval-routing-glm         paid cross-vendor run: GLM-5.2 via OpenRouter (needs OPENROUTER_API_KEY)"
 	@echo "  eval-routing-sweep       diagnostic sweep over the OpenRouter tiers (needs OPENROUTER_API_KEY)"
 	@echo "  eval-agentic             run agentic E2E suite (slow, real LXD)"
+	@echo "  eval-agentic-docs-only   control arm: the same agentic tasks with NO skill, live docs via WebFetch (slow, real LXD, \$$0)"
+	@echo "  eval-agentic-compare     per-task table of the newest skill vs docs-only agentic summaries (exit 1 if the skill loses a task)"
+	@echo "  check-docs-only          derive the docs-only task list offline and fail on leftover skill mentions"
 	@echo "  eval-clean               remove the generated skill-bundle.md and raw/ outputs"
 
 # All free static checks in one entry point, shared by CI and local runs.
 # (check-doc-paths was retired 2026-08-20: the shared manifest contains only
 # the four combined CLI pages, so check-source-docs already rejects any other
 # reference/cli/ path — the onboard suite reasoned this out first.)
-check: check-source-docs eval-bundle check-yaml check-yaml-keys check-scenarios check-shell
+check: check-source-docs eval-bundle check-yaml check-yaml-keys check-scenarios check-docs-only check-shell
 	@test -s skill-bundle.md || { echo "error: skill-bundle.md is empty" >&2; exit 1; }
 	@echo "ok: all static checks passed"
 
@@ -118,6 +122,18 @@ eval-routing-sweep:
 
 eval-agentic:
 	bash $(AGENTIC_SH)
+
+# Control arm for eval-agentic (Wix's "a skill that loses to the docs is a
+# bug"): the same tasks, no skill installed, the published docs via WebFetch.
+# Run it in the same round as eval-agentic, then eval-agentic-compare.
+eval-agentic-docs-only:
+	bash $(AGENTIC_SH) --docs-only
+
+eval-agentic-compare:
+	python3 $(TESTLIB)/compare-agentic.py --results-dir $(CURDIR)/results
+
+check-docs-only:
+	cd agentic && python3 -I ../$(TESTLIB)/docs_only_tests.py
 
 eval-clean:
 	rm -f skill-bundle.md

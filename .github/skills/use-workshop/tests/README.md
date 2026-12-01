@@ -52,6 +52,8 @@ make eval-routing               # routing gate: Sonnet 4.6 via the claude CLI su
 make eval-routing-copilot       # cross-vendor run: gpt-6.1-sol via the Copilot login (premium allowance)
 make eval-routing-glm           # paid cross-vendor run: GLM-5.2 via OpenRouter
 make eval-agentic               # agentic E2E suite (slow, real LXD)
+make eval-agentic-docs-only     # control arm: same tasks, no skill, live docs (slow, real LXD)
+make eval-agentic-compare       # per-task skill vs docs-only table (exit 1 if the skill loses a task)
 make eval-deps                  # install the Copilot SDK (once per checkout)
 make eval-bundle                # regenerate skill-bundle.md from current sources
 make eval-clean                 # drop generated bundle and raw outputs
@@ -66,6 +68,7 @@ bash scripts/run-routing.sh --filter-pattern bootstrap   # one scenario
 
 bash scripts/run-agentic.sh                   # full agentic suite
 bash scripts/run-agentic.sh --filter-pattern troubleshoot   # one task
+bash scripts/run-agentic.sh --docs-only       # docs-only control arm
 ```
 
 Inspect results interactively:

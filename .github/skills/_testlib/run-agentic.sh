@@ -14,6 +14,13 @@
 #   scripts/run-agentic.sh                    # all tasks, default model
 #   scripts/run-agentic.sh --filter-pattern bootstrap   # one task
 #   scripts/run-agentic.sh --model claude-opus-4-7      # model override
+#   scripts/run-agentic.sh --docs-only        # control arm: no skill, docs only
+#
+# --docs-only runs agentic/promptfooconfig-docs-only.yaml: the same tasks
+# with no skill installed and WebFetch on the published docs. Its summary is
+# results/<date>-agentic-docs-only-<model>.json and records a sha256 of the
+# docs' llms.txt and llms-full.txt at run time, since the live site is the
+# instrument that can drift. Compare the two arms with compare-agentic.py.
 #
 # Auth: runs on the local claude CLI subscription login by default ($0 API
 # spend; verify apiKeySource=none on the transcript's [SYSTEM init] line).
@@ -47,9 +54,14 @@ done
 
 # Parse our own --model override; everything else forwards to promptfoo.
 model_override=""
+docs_only=0
 forwarded=()
 while (( $# > 0 )); do
   case "$1" in
+    --docs-only)
+      docs_only=1
+      shift
+      ;;
     --model)
       model_override="$2"
       shift 2
@@ -70,6 +82,39 @@ done
 # agentic/promptfooconfig.yaml are unreliable because promptfoo's
 # cwd-resolution differs across versions.
 export AGENTIC_REPO_ROOT="${repo_root}"
+export AGENTIC_SUITE_DIR="${agentic_dir}"
+
+arm="agentic"
+config_args=()
+extra_meta='{"arm": "skill"}'
+if (( docs_only )); then
+  docs_config="${agentic_dir}/promptfooconfig-docs-only.yaml"
+  if [[ ! -f "${docs_config}" ]]; then
+    echo "error: --docs-only needs ${docs_config}" >&2
+    exit 1
+  fi
+  arm="agentic-docs-only"
+  config_args=(-c "${docs_config}")
+  # Fail before any LXD work if the task list cannot be derived.
+  (cd "${agentic_dir}" && python3 -I "${script_dir}/docs_only_tests.py" >/dev/null)
+  # Snapshot the docs this run reads. An unreachable site is a run-level
+  # error, not a set of failed tasks.
+  docs_base="https://ubuntu.com/workshop/docs"
+  snap_json=""
+  snap_file="$(mktemp)"
+  for f in llms.txt llms-full.txt; do
+    if ! curl -sfL --max-time 60 -o "${snap_file}" "${docs_base}/${f}"; then
+      echo "error: cannot fetch ${docs_base}/${f}; the docs-only arm needs the live docs" >&2
+      rm -f "${snap_file}"
+      exit 2
+    fi
+    sum="$(sha256sum < "${snap_file}" | cut -d' ' -f1)"
+    bytes="$(wc -c < "${snap_file}")"
+    snap_json+="$(printf ', "%s": {"sha256": "%s", "bytes": %d}' "${f}" "${sum}" "${bytes}")"
+  done
+  rm -f "${snap_file}"
+  extra_meta="$(printf '{"arm": "docs-only", "docs_snapshot": {"base": "%s"%s}}' "${docs_base}" "${snap_json}")"
+fi
 
 if [[ -n "${model_override}" ]]; then
   model="${model_override}"
@@ -110,20 +155,20 @@ date_tag="$(date -u +%Y-%m-%d)"
 time_tag="$(date -u +%H%M%S)"
 mkdir -p "${tests_dir}/results/raw"
 if (( partial )); then
-  raw_json="${tests_dir}/results/raw/${date_tag}-${time_tag}-agentic-${model}.partial.full.json"
-  summary_json="${tests_dir}/results/raw/${date_tag}-${time_tag}-agentic-${model}.partial.json"
+  raw_json="${tests_dir}/results/raw/${date_tag}-${time_tag}-${arm}-${model}.partial.full.json"
+  summary_json="${tests_dir}/results/raw/${date_tag}-${time_tag}-${arm}-${model}.partial.json"
   echo "(partial run detected — summary will go to results/raw/, not the canonical baseline)"
 else
-  raw_json="${tests_dir}/results/raw/${date_tag}-agentic-${model}.full.json"
-  summary_json="${tests_dir}/results/${date_tag}-agentic-${model}.json"
+  raw_json="${tests_dir}/results/raw/${date_tag}-${arm}-${model}.full.json"
+  summary_json="${tests_dir}/results/${date_tag}-${arm}-${model}.json"
 fi
 
-echo "Running agentic eval against ${model} (auth: ${EVAL_AUTH:-subscription})"
+echo "Running ${arm} eval against ${model} (auth: ${EVAL_AUTH:-subscription})"
 echo "Repo root: ${repo_root}"
 
 cd "${agentic_dir}"
 set +e
-promptfoo eval --output "${raw_json}" "${forwarded[@]}"
+promptfoo eval "${config_args[@]}" --output "${raw_json}" "${forwarded[@]}"
 eval_rc=$?
 set -e
 
@@ -131,6 +176,7 @@ set -e
 python3 "${script_dir}/_summarize.py" \
   --raw "${raw_json}" \
   --model "${model}" \
+  --extra-meta "${extra_meta}" \
   --out "${summary_json}"
 
 echo

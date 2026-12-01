@@ -12,6 +12,46 @@ This complements the routing eval at `../scenarios/`. The routing eval
 asks "does the model say the right thing?"; this eval asks "does the agent
 actually finish the job?".
 
+## Docs-only control arm
+
+`promptfooconfig-docs-only.yaml` runs the same tasks with **no skill
+installed**. The agent gets the published docs instead: WebFetch on
+`ubuntu.com` and a short pointer to `llms.txt` / `llms-full.txt` (the same
+facts as the skill's `<docs>` block). It answers the question the skill arm
+cannot: does the skill beat the docs it is derived from? This follows Wix's
+skills-vs-docs study, which treats a skill that loses to the docs as a bug.
+
+- The task list is derived, not copied: `_testlib/docs_only_tests.py`
+  reads this directory's `promptfooconfig.yaml` and rewrites only the
+  wording that names the skill (two task prompts and their rubrics).
+  `make check-docs-only` (part of `make check`) fails if a task still
+  mentions a skill after the rewrites, so a new task cannot hand the
+  docs-only agent a dangling pointer.
+- Assertions are not relaxed. Some encode the skill's preferred procedure
+  (for example `sdk find` before authoring in `bootstrap-project`); a
+  docs-only miss there is a finding to read, not a broken test.
+- The live docs are the instrument that can drift, so the summary's
+  `meta.docs_snapshot` records the sha256 and size of `llms.txt` and
+  `llms-full.txt` at run time.
+- The provider errors a case if any Workshop skill the config did not
+  install shows up in the CLI's init event (a user-level skill or plugin
+  leaking past `--setting-sources project`).
+
+```sh
+make eval-agentic               # skill arm
+make eval-agentic-docs-only     # control arm, same round
+make eval-agentic-compare       # per-task table: pass, turns, tokens, wall time
+```
+
+`eval-agentic-compare` (`_testlib/compare-agentic.py`) picks the newest
+canonical summary of each arm and gives each task a verdict: `skill loses`
+(exit 1), `docs suffice` (both pass, docs cost no more and take no more
+time: trim candidate), `skill earns`, `skill cheaper`, `mixed` or
+`both fail`. Verdicts use the CLI's nominal cost, which covers every model
+the run used. The token column is the main thread only: the docs-only
+agent hands much of its reading to subagents and WebFetch, whose tokens it
+does not show, so tokens alone overstate that arm's saving.
+
 ## What it costs
 
 - **Wall time:** 3-15 minutes per task (workshop launches, snap installs,

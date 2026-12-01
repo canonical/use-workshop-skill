@@ -34,7 +34,13 @@
 //   model, agent_timeout_ms, max_budget_usd (api mode only),
 //   capture_generated_files: bool  (append the generated-definition dump —
 //     used by the onboard suite, whose asserts read it),
-//   sandbox_prefix: tmpdir prefix (default 'agentic-eval-')
+//   sandbox_prefix: tmpdir prefix (default 'agentic-eval-'),
+//   extra_allowed_tools: list appended to the whitelist for every task,
+//   append_system_prompt: text appended after the non-interactive directive.
+//   `skills: []` installs no skill at all: the docs-only control arm
+//   (promptfooconfig-docs-only.yaml), which instead allows WebFetch on the
+//   docs host and points at the docs with append_system_prompt. Omitting
+//   `skills` still defaults to [use-workshop].
 //
 // Per-task vars (agentic/tasks/*.yaml): workshop_name, fixture, task,
 // timeout_ms, max_budget_usd, cleanup_workshops, extra_allowed_tools,
@@ -106,9 +112,7 @@ class AgenticProvider {
       process.env.AGENTIC_REPO_ROOT || path.resolve(skillsDir, '../..'),
     );
 
-    const skills = Array.isArray(cfg.skills) && cfg.skills.length
-      ? cfg.skills
-      : ['use-workshop'];
+    const skills = Array.isArray(cfg.skills) ? cfg.skills : ['use-workshop'];
     const skillSrcs = {};
     for (const name of skills) {
       const src = path.join(skillsDir, name);
@@ -133,7 +137,9 @@ class AgenticProvider {
 
     const cleanupNames = core.parseListVar(vars.cleanup_workshops, [workshopName]);
     const allowedToolsExtra = core.parseListVar(vars.extra_allowed_tools, []);
-    const allowedTools = DEFAULT_ALLOWED_TOOLS.concat(allowedToolsExtra);
+    const allowedTools = DEFAULT_ALLOWED_TOOLS
+      .concat(core.parseListVar(cfg.extra_allowed_tools, []))
+      .concat(allowedToolsExtra);
 
     const auth = core.resolveAuth(maxBudgetUsd);
     if (auth.error) {
@@ -192,7 +198,7 @@ class AgenticProvider {
         '--verbose',
         '--model', model,
         ...auth.isolationArgs,
-        ...core.nonInteractiveArgs(),
+        ...core.nonInteractiveArgs(cfg.append_system_prompt),
         '--permission-mode', 'acceptEdits',
         '--allowedTools', ...allowedTools,
         '--no-session-persistence',
@@ -211,6 +217,18 @@ class AgenticProvider {
       // 3. Flatten the stream-json into a readable transcript and a digest.
       const { transcriptText, digest } = core.flattenStream(transcriptPath);
       const stderrText = core.readSafe(stderrPath, 4_000);
+
+      // 3a. Contamination guard: a Workshop skill the config did not install
+      //     (a user-level skill or plugin leaking past --setting-sources)
+      //     would void the comparison, above all in the docs-only arm.
+      const leaked = ((digest.init && digest.init.skills) || []).filter((n) => {
+        const bare = String(n).split(':').pop();
+        return /workshop|design-sdk/.test(bare) && !skills.includes(bare);
+      });
+      if (leaked.length) {
+        core.teardownWorkshops(sandbox, cleanupNames);
+        return { error: `unconfigured Workshop skill(s) loaded: ${leaked.join(', ')} (configured: [${skills.join(', ')}])` };
+      }
 
       // 4. Capture post-state independently of the agent's own commands.
       const workshopState = core.captureWorkshopState(sandbox, cleanupNames);
@@ -248,6 +266,7 @@ class AgenticProvider {
         output,
         metadata: {
           model,
+          skills,
           auth: auth.subscription ? 'subscription' : 'api',
           exit_code: exitCode,
           timed_out: timedOut,
