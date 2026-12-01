@@ -73,10 +73,9 @@ workshop info          # confirm Ready
 <verification>
 After a `refresh`:
 ```
-workshop changes
-workshop tasks <ID>
 workshop info
 ```
+If the refresh didn't print its outcome or the status isn't `Ready`, also check `workshop changes` and `workshop tasks <ID>`.
 After an `exec` or `run`: confirm exit code = 0 and inspect output. The user is responsible for what their command does; you are responsible for confirming the workshop accepted it.
 </verification>
 

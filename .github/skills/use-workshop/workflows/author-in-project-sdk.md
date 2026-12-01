@@ -124,14 +124,12 @@ To pause inside the failed hook for live investigation, re-run with `--wait-on-e
 After every refresh:
 
 ```
-workshop changes
-workshop tasks <ID>
 workshop info
 ```
 
 Plus a project-specific check (the hook's promised effect: e.g., `workshop exec -- <tool> --version`, or a smoke test).
 
-Report back as: **"Change <ID>: <status>. Workshop status: <Ready|...>. SDK <NAME> hooks ran: <list>. Verified: <smoke test result>."**
+Report back as: **"Workshop status: <Ready|...>. SDK <NAME> hooks ran: <list>. Verified: <smoke test result>."**
 </verification>
 
 <anti_patterns>
