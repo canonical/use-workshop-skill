@@ -140,13 +140,16 @@ Borrowed from the sibling (load by relative path):
 </workflows_index>
 
 <verification_loop>
-After ANY mutating workshop command, run the triplet and report it:
+After any mutating workshop command, confirm the end state and report it:
 
 ```
-workshop changes              # find latest change ID
-workshop tasks <ID>           # confirm Status: Done (or surface the failure)
-workshop info <name>          # confirm final status
+workshop info <name>          # final status
 ```
+
+When the command's own output doesn't show what happened (`--no-wait`, a
+hang, `Waiting`/`Error` with no printed cause), also run `workshop changes`
+(find the change ID) and `workshop tasks <ID>` (Status: Done, or the
+failure).
 
 Onboarding adds the **action proof loop** on top: after launch, every
 generated action is exercised via `workshop run <action>` and every tunnel is

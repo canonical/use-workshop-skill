@@ -17,9 +17,9 @@ approval.
 
 <process>
 
-**Step 1. Requirements interview.** Before any question, state what the
-brief already pins — the constructs that are settled by the request itself,
-each named with its mechanism, so the user sees the design taking shape:
+**Step 1. Requirements interview.** Don't ask about what the brief
+already pins. When a settled construct shapes your next question, name it
+with its mechanism in one line. Constructs a brief commonly pins:
 a host-reachable service pins a tunnel SLOT at its port **plus a systemd
 user unit** (no `apps:`/`services:` key exists; hooks don't exec daemons);
 "persists across updates" pins a mount plug; "shared with other SDKs" pins

@@ -36,17 +36,13 @@
         - ".workshop/ruff"
     - type: contains
       value: setup-project
-    - type: contains-any
-      value:
-        - "chmod +x"
-        - executable
     - type: llm-rubric
       value: |
         The response routes the user to authoring an in-project SDK at
         `.workshop/ruff/` with a `setup-project` hook that installs ruff
         (e.g., via `uv tool install ruff`). It mentions referencing the
-        SDK in the workshop definition as `project-ruff`, marking the hook
-        executable (`chmod +x` — house style; not required for in-project
-        hooks, which Workshop runs with bash), and `workshop refresh`
-        to apply. It does NOT drive the user through `workshop sketch-sdk`
+        SDK in the workshop definition as `project-ruff` and `workshop
+        refresh` to apply. (Marking the hook executable with `chmod +x` is
+        house style and a plus, not required: Workshop runs in-project
+        hooks with bash.) It does NOT drive the user through `workshop sketch-sdk`
         / interactive sketching.

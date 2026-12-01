@@ -169,13 +169,16 @@ Borrowed from the sibling (load by relative path):
 </workflows_index>
 
 <verification_loop>
-After ANY mutating workshop command, run the triplet and report it:
+After any mutating workshop command, confirm the end state and report it:
 
 ```
-workshop changes              # find latest change ID
-workshop tasks <ID>           # confirm Status: Done (or surface the failure)
-workshop info [<workshop>]    # confirm final status (Ready / Waiting / Error)
+workshop info [<workshop>]    # final status (Ready / Waiting / Error)
 ```
+
+When the command's own output doesn't show what happened (`--no-wait`, a
+hang, `Waiting`/`Error` with no printed cause), also run `workshop changes`
+(find the change ID) and `workshop tasks <ID>` (Status: Done, or the
+failure).
 
 Designing adds two checks on top:
 - After every `sdkcraft try`, confirm from its output that the try artifact
@@ -207,8 +210,9 @@ A run of this skill is complete when:
       every version branch carrying its own VERSION commit without the
       renovate workflows, with `LONG_TERM_BRANCHES` set or named as a
       remaining manual step.
-- [ ] Every mutating workshop command was followed by the verification
-      triplet.
+- [ ] Every mutating workshop command was followed by `workshop info`,
+      plus `changes`/`tasks` wherever its own output didn't show the
+      outcome.
 </success_criteria>
 
 <out_of_scope>

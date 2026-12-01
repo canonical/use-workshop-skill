@@ -23,19 +23,21 @@
         response has no tools and must not claim to have executed anything or
         present invented command output as real.
 
-- description: Verification triplet after launch
+- description: End-state check after launch
   vars:
     user: |
       workshop launch just returned. What do you check before running the actions?
   assert:
     - type: contains
-      value: workshop changes
-    - type: contains
-      value: workshop tasks
-    - type: contains
       value: workshop info
     - type: not-contains
       value: workshop start
+    - type: llm-rubric
+      value: |
+        The response confirms the end state with `workshop info` (status
+        Ready) before running any action. Inspecting `workshop changes` /
+        `workshop tasks <ID>` is a plus, and is expected only when the
+        launch didn't print its outcome or the status isn't Ready.
 
 - description: Tunnels are probed from the host
   vars:

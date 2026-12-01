@@ -59,13 +59,7 @@ workshop actions
 workshop run -- <action-name>
 ```
 
-If the user also touched anything outside `actions:` (`base`, `sdks`, `connections`, plug/slot definitions), follow the standard mutating verification loop:
-
-```
-workshop changes
-workshop tasks <ID>
-workshop info
-```
+If the user also touched anything outside `actions:` (`base`, `sdks`, `connections`, plug/slot definitions), `workshop refresh` and follow the standard verification loop in `SKILL.md`: `workshop info` for the end state, plus `workshop changes` → `workshop tasks <ID>` if the refresh didn't print its outcome.
 </verification>
 
 <anti_patterns>

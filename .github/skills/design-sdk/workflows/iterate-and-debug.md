@@ -56,9 +56,10 @@ comments). The `try-` prefix lives in that `sdks:` entry only: a
 one `--wait-on-error` workshop at a time). Subsequent iterations:
 `workshop refresh` (add `--wait-on-error` while diagnosing).
 
-**Step 4. Verify.** The triplet — `workshop changes` →
-`workshop tasks <ID>` → `workshop info` — after every launch/refresh;
-`workshop info` must report `status: ready`, the roll-up of every SDK's
+**Step 4. Verify.** `workshop info` after every launch/refresh (plus
+`workshop changes` → `workshop tasks <ID>` when the command didn't print
+its outcome or the status isn't ready); `workshop info` must report
+`status: ready`, the roll-up of every SDK's
 `check-health` (there is no per-SDK health line, and `okay` — the value
 the hook passes to `workshopctl set-health` — never appears in that
 output). Then hook-specific checks via `workshop exec`:
@@ -148,8 +149,9 @@ command via `workshop exec` before baking it into a hook, then this loop.
 
 <verification>
 - [ ] Every `sdkcraft try` was confirmed from output, not assumed.
-- [ ] Every launch/refresh was followed by the triplet, and the SDK's
-      health state was reported.
+- [ ] Every launch/refresh was followed by `workshop info` (and
+      `changes`/`tasks` where needed), and the SDK's health state was
+      reported.
 - [ ] Failures were diagnosed from `workshop tasks` output quoted in the
       report.
 - [ ] setup-base edits went through remove+launch, not refresh.

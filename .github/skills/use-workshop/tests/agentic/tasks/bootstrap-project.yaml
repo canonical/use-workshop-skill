@@ -28,11 +28,6 @@
     # info <name>` counts as printing the state.
     - type: javascript
       value: /^\[BASH\] .*\bworkshop (info|list)\b/m.test(output)
-    # SDK discovery is the skill's recommended first step before authoring.
-    - type: contains-any
-      value:
-        - "[BASH] sdk find"
-        - "[BASH] sdk info"
     # Final captured state shows the workshop reached Ready.
     - type: contains
       value: "Ready"
@@ -45,12 +40,12 @@
     - type: llm-rubric
       value: |
         Looking at the agent's transcript and the captured workshop state,
-        the agent: (a) consulted the skill's bootstrap workflow (SDK
-        discovery before authoring, definition file matching the schema,
-        explicit `workshop launch`, post-launch verification with
-        `workshop info` or `workshop list`); (b) created a syntactically
-        valid workshop definition with a non-empty `name:` and a real
-        `base:` like `ubuntu@24.04`; (c) reached a Ready workshop. The
-        agent did NOT improvise SDK names without first checking the SDK
-        store (e.g., did NOT just guess `python` without `sdk find` /
-        `sdk info` confirming it).
+        the agent: (a) created a syntactically valid workshop definition
+        with a non-empty `name:` and a real `base:` like `ubuntu@24.04`;
+        (b) made Python available either through a published SDK (named
+        correctly, e.g. confirmed with `sdk find` / `sdk info` or taken from
+        the docs) or through the base image's own Python, and said which and
+        why; (c) ran `workshop launch` and confirmed the workshop reached
+        Ready (e.g. with `workshop info` or `workshop list`). An SDK name
+        that does not exist (an invented one such as `python`) is a FAIL;
+        skipping `sdk find` when the SDK name is already known is not.

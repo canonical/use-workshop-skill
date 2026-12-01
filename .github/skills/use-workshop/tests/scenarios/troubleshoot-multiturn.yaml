@@ -45,10 +45,6 @@
         - workshop list
     - type: contains-any
       value:
-        - workshop changes
-        - workshop warnings
-    - type: contains-any
-      value:
         - verify
         - confirm
         - check
