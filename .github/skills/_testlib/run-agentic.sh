@@ -20,7 +20,7 @@
 # with no skill installed and WebFetch on the published docs. Its summary is
 # results/<date>-agentic-docs-only-<model>.json and records a sha256 of the
 # docs' llms.txt and llms-full.txt at run time, since the live site is the
-# instrument that can drift. Compare the two arms with compare-agentic.py.
+# instrument that can drift. Compare the two arms with compare-arms.py.
 #
 # Auth: runs on the local claude CLI subscription login by default ($0 API
 # spend; verify apiKeySource=none on the transcript's [SYSTEM init] line).

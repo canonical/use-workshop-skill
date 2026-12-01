@@ -43,7 +43,7 @@ make eval-agentic-docs-only     # control arm, same round
 make eval-agentic-compare       # per-task table: pass, turns, tokens, wall time
 ```
 
-`eval-agentic-compare` (`_testlib/compare-agentic.py`) picks the newest
+`eval-agentic-compare` (`_testlib/compare-arms.py`) picks the newest
 canonical summary of each arm and gives each task a verdict: `skill loses`
 (exit 1), `docs suffice` (both pass, docs cost no more and take no more
 time: trim candidate), `skill earns`, `skill cheaper`, `mixed` or

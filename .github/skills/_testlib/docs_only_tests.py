@@ -26,9 +26,10 @@ from __future__ import annotations
 
 import os
 import re
-from pathlib import Path
+import sys
 
-import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from suite_tests import base_dir, load_cases  # noqa: E402
 
 SKILL_CONFIG = "promptfooconfig.yaml"
 
@@ -49,45 +50,32 @@ def _rewrite(text: str) -> str:
     return text
 
 
-def _task_files(base: Path) -> list[Path]:
-    cfg = yaml.safe_load((base / SKILL_CONFIG).read_text())
-    files = []
-    for entry in cfg.get("tests") or []:
-        if not (isinstance(entry, str) and entry.startswith("file://")):
-            raise ValueError(f"{SKILL_CONFIG}: unsupported tests entry {entry!r}")
-        files.append(base / entry[len("file://"):])
-    if not files:
-        raise ValueError(f"{SKILL_CONFIG}: no tests listed")
-    return files
-
-
 def generate_tests(config=None):  # noqa: ARG001 (promptfoo passes config)
-    base = Path(os.environ.get("AGENTIC_SUITE_DIR") or os.getcwd())
+    base = base_dir("AGENTIC_SUITE_DIR")
     tests = []
     problems = []
-    for path in _task_files(base):
-        for case in yaml.safe_load(path.read_text()) or []:
-            desc = case.get("description", path.name)
-            vars_ = dict(case.get("vars") or {})
-            if "task" in vars_:
-                vars_["task"] = _rewrite(str(vars_["task"]))
-                if LEFTOVER.search(vars_["task"]):
-                    problems.append(f"{desc}: task prompt still mentions a skill")
-            # promptfoo resolves a relative `fixture` against the repo root
-            # via AGENTIC_REPO_ROOT, so fixtures need no rewriting.
-            asserts = []
-            for a in case.get("assert") or []:
-                a = dict(a)
-                if a.get("type") == "llm-rubric" and isinstance(a.get("value"), str):
-                    a["value"] = _rewrite(a["value"])
-                    if LEFTOVER.search(a["value"]):
-                        problems.append(f"{desc}: llm-rubric still mentions a skill")
-                asserts.append(a)
-            out = dict(case)
-            out["description"] = f"{desc} [docs-only]"
-            out["vars"] = vars_
-            out["assert"] = asserts
-            tests.append(out)
+    for path, case in load_cases(base / SKILL_CONFIG):
+        desc = case.get("description", path.name)
+        vars_ = dict(case.get("vars") or {})
+        if "task" in vars_:
+            vars_["task"] = _rewrite(str(vars_["task"]))
+            if LEFTOVER.search(vars_["task"]):
+                problems.append(f"{desc}: task prompt still mentions a skill")
+        # promptfoo resolves a relative `fixture` against the repo root
+        # via AGENTIC_REPO_ROOT, so fixtures need no rewriting.
+        asserts = []
+        for a in case.get("assert") or []:
+            a = dict(a)
+            if a.get("type") == "llm-rubric" and isinstance(a.get("value"), str):
+                a["value"] = _rewrite(a["value"])
+                if LEFTOVER.search(a["value"]):
+                    problems.append(f"{desc}: llm-rubric still mentions a skill")
+            asserts.append(a)
+        out = dict(case)
+        out["description"] = f"{desc} [docs-only]"
+        out["vars"] = vars_
+        out["assert"] = asserts
+        tests.append(out)
     if problems:
         raise ValueError(
             "docs-only arm: add a REWRITES rule in _testlib/docs_only_tests.py for:\n  "
@@ -100,7 +88,6 @@ if __name__ == "__main__":
     # Offline self-check (run from a suite's agentic/ dir): print what the
     # generator would hand promptfoo, and fail on leftover skill mentions.
     import json
-    import sys
 
     cases = generate_tests()
     for c in cases:

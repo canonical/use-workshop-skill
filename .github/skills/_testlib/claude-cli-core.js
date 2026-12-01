@@ -289,6 +289,11 @@ function flattenStream(transcriptPath) {
     is_error: null,
     final_text: '',
     num_turns: 0,
+    // Which skills the agent loaded and which files it read: the evidence
+    // for the realistic-loading routing lane (and free context for agentic
+    // runs).
+    skills_invoked: [],
+    files_read: [],
   };
   for (const line of lines) {
     let evt;
@@ -317,6 +322,13 @@ function flattenStream(transcriptPath) {
           out.push('[ASSISTANT TEXT]\n' + block.text);
         } else if (block.type === 'tool_use') {
           digest.tools_used.push(block.name);
+          const input = block.input || {};
+          if (block.name === 'Skill') {
+            const skill = input.skill || input.name || input.command;
+            if (skill) digest.skills_invoked.push(String(skill));
+          } else if (block.name === 'Read' && input.file_path) {
+            digest.files_read.push(String(input.file_path));
+          }
           if (block.name === 'Bash') {
             const cmd = (block.input && block.input.command) || '';
             digest.bash_commands.push(cmd);

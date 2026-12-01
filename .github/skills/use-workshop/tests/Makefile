@@ -22,7 +22,7 @@ SCENARIOS_PY := $(TESTLIB)/check-scenarios.py
 MANIFEST_SH  := scripts/update-docs-manifest.sh
 REPO_ROOT    := ../../../..
 
-.PHONY: help check check-yaml check-yaml-keys check-scenarios check-shell check-source-docs \
+.PHONY: eval-routing-realistic eval-routing-compare check-realistic help check check-yaml check-yaml-keys check-scenarios check-shell check-source-docs \
         update-docs-manifest eval-deps eval-bundle eval-routing eval-routing-subscription \
         eval-routing-copilot eval-routing-glm eval-routing-sweep eval-agentic eval-agentic-docs-only \
         eval-agentic-compare check-docs-only eval-clean
@@ -39,6 +39,9 @@ help:
 	@echo "  eval-routing             the routing gate: Sonnet via the local claude CLI login + local judge (\$$0, no keys)"
 	@echo "  eval-routing-subscription  alias of eval-routing"
 	@echo "  eval-routing-copilot     cross-vendor run: gpt-6.1-sol via the local Copilot login + local claude judge (premium allowance)"
+	@echo "  eval-routing-realistic   realistic-loading lane: skills loaded by the agent itself, graded on the final reply (diagnostic, \$$0, slow)"
+	@echo "  eval-routing-compare     per-case table of the newest realistic vs bundle-gate routing summaries (exit 1 if realistic loses a case)"
+	@echo "  check-realistic          derive the realistic lane's cases offline"
 	@echo "  eval-routing-glm         paid cross-vendor run: GLM-5.2 via OpenRouter (needs OPENROUTER_API_KEY)"
 	@echo "  eval-routing-sweep       diagnostic sweep over the OpenRouter tiers (needs OPENROUTER_API_KEY)"
 	@echo "  eval-agentic             run agentic E2E suite (slow, real LXD)"
@@ -51,7 +54,7 @@ help:
 # (check-doc-paths was retired 2026-08-20: the shared manifest contains only
 # the four combined CLI pages, so check-source-docs already rejects any other
 # reference/cli/ path — the onboard suite reasoned this out first.)
-check: check-source-docs eval-bundle check-yaml check-yaml-keys check-scenarios check-docs-only check-shell
+check: check-source-docs eval-bundle check-yaml check-yaml-keys check-scenarios check-docs-only check-shell check-realistic
 	@test -s skill-bundle.md || { echo "error: skill-bundle.md is empty" >&2; exit 1; }
 	@echo "ok: all static checks passed"
 
@@ -100,6 +103,22 @@ eval-routing-subscription:
 eval-routing-copilot:
 	bash $(ROUTING_SH) --copilot
 
+# Realistic-loading routing lane (diagnostic, not a gate): the gate's
+# scenarios answered by an agent that loads the skills itself (Skill, Read,
+# Glob, Grep), graded on the final reply by the same local judge. Run it
+# after eval-routing, then compare the two.
+eval-routing-realistic:
+	bash $(ROUTING_SH) --realistic
+
+eval-routing-compare:
+	python3 $(TESTLIB)/compare-arms.py --results-dir $(CURDIR)/results \
+	  --pattern-a '*-routing-realistic-claude-cli-claude-sonnet-4-6.json' \
+	  --pattern-b '*-routing-claude-cli-claude-sonnet-4-6.json' \
+	  --label-a realistic --label-b bundle
+
+check-realistic:
+	REALISTIC_SUITE_DIR=$(CURDIR) python3 -I $(TESTLIB)/realistic_tests.py
+
 # Lane 1 (resumed 2026-11-17 after a budget suspension from 2026-10-19):
 # GLM-5.2 via OpenRouter with the gpt-5.5 judge (~$1.41/run), the paid
 # cross-vendor routing row; the Sonnet subscription row stays the gate. See
@@ -130,7 +149,10 @@ eval-agentic-docs-only:
 	bash $(AGENTIC_SH) --docs-only
 
 eval-agentic-compare:
-	python3 $(TESTLIB)/compare-agentic.py --results-dir $(CURDIR)/results
+	python3 $(TESTLIB)/compare-arms.py --results-dir $(CURDIR)/results \
+	  --pattern-a '*-agentic-claude-sonnet-4-6.json' \
+	  --pattern-b '*-agentic-docs-only-claude-sonnet-4-6.json' \
+	  --label-a skill --label-b docs-only
 
 check-docs-only:
 	cd agentic && python3 -I ../$(TESTLIB)/docs_only_tests.py

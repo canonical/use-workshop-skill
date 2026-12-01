@@ -673,6 +673,17 @@ the fix):
    `not-contains "openssh-server"` would fire on a "you no longer need
    openssh-server" negation — left in place pending evidence.
 
+## Realistic loading (`make eval-routing-realistic`, diagnostic)
+
+The gate's scenarios answered by an agent with all three skills installed
+that loads them itself (Skill, Read, Glob, Grep), graded on the final reply
+by the same local judge (see TESTING.md, "Realistic loading"). Not a gate.
+Compare with `make eval-routing-compare`.
+
+| Candidate | Pass rate | Right skill loaded | Pass when loaded | Pass when not | Date | Notes |
+|-----------|-----------|--------------------|------------------|---------------|------|-------|
+| `claude-sonnet-4-6` (claude CLI, subscription) | **94/114 (82.46%)** | 100/114 | 91/100 | 3/14 | 2026-12-01 | First run, against the same-day gate (frontmatter-only selection cases left out). Nominal cost $13.29 vs $5.01 for the gate's cases (the gate caches its bundle across cases), 25m. The 14 untriggered cases loaded no skill at all (11 of them name Workshop in the message). Two in-project SDK cases loaded `design-sdk` instead of use-workshop (`update an existing in-project SDK's setup-project`, `full list of SDK hooks`). The content holds when the right skill loads; the gap is triggering. Cases whose message never names Workshop are mid-conversation follow-ups that a cold single-turn agent can't be expected to route, so they overstate the gap. One run: directional. Summary: `results/2026-12-01-routing-realistic-claude-cli-claude-sonnet-4-6.json`. |
+
 ## Agentic E2E eval
 
 9 tasks across 8 of 10 skill workflows (the `customize-actions-sketches`

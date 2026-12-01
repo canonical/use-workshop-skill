@@ -68,9 +68,12 @@ AI credits; `cost_usd` stays 0.
   docs via WebFetch. A task where the skill fails and docs-only passes is a
   skill bug; one where docs-only passes at no more tokens and time marks
   skill content to trim or to fix upstream. Not a gate.
+- **Realistic-loading lane** (all three suites) — on a release / re-pin
+  round, after the Lane 2 gate: `make eval-routing-realistic`, then
+  `make eval-routing-compare`. See "Realistic loading" below. Not a gate.
 - **Release / re-pin round** — the lot: all three Lane 2 routing gates, the
   Lane 3 Copilot runs, all three agentic suites (plus use-workshop's
-  docs-only control arm), reconstruction offline tier
+  docs-only control arm), the realistic-loading lane in all three suites, reconstruction offline tier
   (`make eval-reconstruction`, 4 SHA-pinned public repos). New rates land in
   the `BASELINE.md` files in the same PR. design-sdk's SDK-reconstruction
   round is one-off calibration, not part of the re-pin set.
@@ -84,6 +87,38 @@ Iterating on one case? `--filter-pattern '<description substring>'` on any
 routing/agentic driver — partial runs are quarantined under `results/raw/`
 and can never overwrite a canonical baseline (the same quarantine catches
 errored runs and the empty-run footgun).
+
+## Realistic loading (diagnostic lane)
+
+The routing gate puts the whole skill bundle in a replaced system prompt
+with tools off, so it measures the skill as always-on context: every
+reference and workflow is already "read". Real agents don't work that way.
+They see the installed skills' names and descriptions, load one with the
+Skill tool, and read only the files they pick.
+
+`make eval-routing-realistic` runs the gate's scenarios that way
+(`_testlib/provider-routing-realistic.js`, cases derived by
+`realistic_tests.py`):
+
+- all three skills installed in the sandbox's `.claude/skills/`, the CLI's
+  own system prompt kept, tools limited to Skill, Read, Glob and Grep;
+- graded on the final reply only, by the gate's own judge
+  (`check-scenarios.py` enforces the same `defaultTest.options`), so
+  `not-contains` checks never see skill text pulled in by Read;
+- hand-off cases end with one `[harness]` line naming the loaded skills,
+  and their rubrics say that loading the right sibling is the hand-off;
+- frontmatter-only `skill-selection.yaml` cases are left out: here every
+  case starts from the descriptions;
+- each case's summary records `skills_invoked`, `files_read` and
+  `triggered` (an expected skill was loaded).
+
+`make eval-routing-compare` sets the newest realistic summary beside the
+newest gate summary per case and exits 1 when the realistic lane fails a
+case the gate passes. Read each of those: the wrong skill (or none) was
+loaded, the file that holds the answer was never read, or the answer
+differs for another reason. Fix the skill in a separate change; the lane
+itself is not a gate and has no pin to protect. Claude CLI only (Copilot
+has no tool mode in this harness). $0 on the subscription login.
 
 ## What an assertion may require
 
@@ -142,7 +177,7 @@ re-measure and re-pin with the version noted.
 What the old 2.1.241 pin was really standing in for is a **capability**, and
 that is now checked directly instead of documented: the routing candidate
 needs a binary accepting `--system-prompt-file`, because the use-workshop
-bundle is ~199 KB and an inline `--system-prompt` cannot clear Linux's 128 KiB
+bundle is ~265 KB (2026-12) and an inline `--system-prompt` cannot clear Linux's 128 KiB
 argv limit. `run-routing.sh`'s preflight exercises the flag on every
 subscription run and fails once, loudly, naming the capability.
 

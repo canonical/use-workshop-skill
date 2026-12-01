@@ -33,10 +33,20 @@ Two consumption patterns:
   reconstruction.
 - **Docs-only control arm** — `docs_only_tests.py` is a promptfoo test
   generator: it derives a suite's agentic tasks with the skill's name
-  rewritten out, for a config with `skills: []`; `compare-agentic.py` sets
-  the two arms' summaries side by side per task. `run-agentic.sh
-  --docs-only` wires them up and records a docs snapshot hash. Only
+  rewritten out, for a config with `skills: []`. `run-agentic.sh
+  --docs-only` wires it up and records a docs snapshot hash. Only
   use-workshop uses it today.
+- **Realistic-loading routing lane** — `provider-routing-realistic.js`
+  answers the routing scenarios with all three skills installed and only
+  Skill/Read/Glob/Grep, returning the final reply only (plus a `[harness]`
+  line naming the loaded skills in hand-off cases); `realistic_tests.py`
+  derives the cases from the gate config; `run-routing.sh --realistic`
+  wires them up. Both generators share `suite_tests.py`.
+- **`compare-arms.py`** — sets two arms' summaries side by side per case
+  (pass, cost, wall time, main-thread tokens, and skills loaded when
+  recorded), with a verdict per case; exits 1 when arm A loses a case arm B
+  passes. Used for skill vs docs-only (agentic) and realistic vs bundle
+  (routing).
 - **Non-interactive mode** — every provider that runs an agent (agentic,
   both reconstructions; never the judge or the routing candidate) adds
   `claude-cli-core.js` `nonInteractiveArgs()`: AskUserQuestion,

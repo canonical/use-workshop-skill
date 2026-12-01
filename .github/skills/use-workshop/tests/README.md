@@ -51,6 +51,8 @@ make update-docs-manifest       # regenerate docs-manifest.txt + allowed-keys.js
 make eval-routing               # routing gate: Sonnet 4.6 via the claude CLI subscription lane ($0)
 make eval-routing-copilot       # cross-vendor run: gpt-6.1-sol via the Copilot login (premium allowance)
 make eval-routing-glm           # paid cross-vendor run: GLM-5.2 via OpenRouter
+make eval-routing-realistic     # realistic-loading lane: the agent loads the skills itself (diagnostic, $0)
+make eval-routing-compare       # per-case realistic vs bundle-gate table (exit 1 if realistic loses a case)
 make eval-agentic               # agentic E2E suite (slow, real LXD)
 make eval-agentic-docs-only     # control arm: same tasks, no skill, live docs (slow, real LXD)
 make eval-agentic-compare       # per-task skill vs docs-only table (exit 1 if the skill loses a task)

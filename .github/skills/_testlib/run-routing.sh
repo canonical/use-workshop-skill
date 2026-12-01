@@ -47,6 +47,15 @@
 #   scripts/run-routing.sh --copilot                        # Copilot lane
 #   scripts/run-routing.sh --provider openrouter:z-ai/glm-5.1   # any declared HTTP provider
 #   scripts/run-routing.sh --filter-pattern foo             # passes through to promptfoo
+#   scripts/run-routing.sh --realistic                      # realistic-loading lane (diagnostic)
+#
+# --realistic runs the suite's promptfooconfig-realistic.yaml on the
+# subscription lane: the gate's scenarios (derived by realistic_tests.py),
+# answered by an agent with all three skills installed and only the Skill,
+# Read, Glob and Grep tools (provider-routing-realistic.js), graded on the
+# final reply by the same local judge. Summaries are tagged
+# routing-realistic-claude-cli-<model>. Not a gate: compare it with the gate's
+# summary (compare-arms.py). Claude CLI only; Copilot has no tool mode here.
 #
 # --model was the retired Anthropic-HTTP selector and now errors: the Sonnet
 # run is `--subscription`. Models for the local lanes come from
@@ -81,10 +90,15 @@ bash "${tests_dir}/scripts/regenerate-bundle.sh"
 # Parse our own flags out of $@; everything else is forwarded to promptfoo.
 subscription=0
 copilot=0
+realistic=0
 provider_override=""
 forwarded=()
 while (( $# > 0 )); do
   case "$1" in
+    --realistic)
+      realistic=1
+      shift
+      ;;
     --subscription)
       subscription=1
       shift
@@ -118,6 +132,13 @@ if (( subscription + copilot + (${#provider_override} > 0) > 1 )); then
   echo "error: --subscription, --copilot and --provider are mutually exclusive" >&2
   exit 64
 fi
+if (( realistic )); then
+  if (( copilot )) || [[ -n "${provider_override}" ]]; then
+    echo "error: --realistic runs on the claude CLI subscription lane only" >&2
+    exit 64
+  fi
+  subscription=1
+fi
 if (( ! subscription && ! copilot )) && [[ -z "${provider_override}" ]]; then
   case "${default_lane}" in
     subscription) subscription=1 ;;
@@ -143,7 +164,7 @@ re_escape() { python3 -c 'import re, sys; print(re.escape(sys.argv[1]))' "$1"; }
 # judge.
 #
 # The probe also exercises --system-prompt-file, which the candidate provider
-# depends on and cannot work around: the use-workshop bundle is ~199 KB, far
+# depends on and cannot work around: the use-workshop bundle is ~265 KB, far
 # over Linux's 128 KiB per-argv limit, so an inline --system-prompt is
 # impossible. No claude CLI VERSION is pinned anywhere (see TESTING.md) —
 # this capability check is what that pin used to stand in for, and it fails
@@ -188,6 +209,19 @@ if (( subscription || copilot )); then
     exit 2
   fi
   config_file="${subscription_config}"
+  if (( realistic )); then
+    config_file="${tests_dir}/promptfooconfig-realistic.yaml"
+    if [[ ! -f "${config_file}" ]]; then
+      echo "error: --realistic needs ${config_file}" >&2
+      exit 2
+    fi
+    # realistic_tests.py derives the cases from this suite's gate config.
+    export REALISTIC_SUITE_DIR="${tests_dir}"
+    python3 -I "${script_dir}/realistic_tests.py" >/dev/null < /dev/null || {
+      echo "error: realistic_tests.py could not derive this suite's cases" >&2
+      exit 2
+    }
+  fi
 
   # Nothing in these lanes may bill an Anthropic API key: unset them for the
   # whole run (candidate and judge providers also scrub their own child envs).
@@ -199,6 +233,7 @@ if (( subscription || copilot )); then
   if (( subscription )); then
     model="${EVAL_ROUTING_MODEL:-claude-sonnet-4-6}"
     provider_meta="claude-cli"
+    (( realistic )) && provider_meta="realistic-claude-cli"
     if [[ "${model}" != "${EVAL_JUDGE_MODEL:-claude-sonnet-4-6}" ]]; then
       preflight_claude "${model}"
     fi

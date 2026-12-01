@@ -304,6 +304,17 @@ Manual, pre-release only.
 | workshop-akcano | ✓ ("status: ready confirmed — workshop stable throughout the proof loop") | scorecard PASS after tunnel-check fix; `lint-shell` honestly UNVERIFIED (the staged sandbox is copied without `.git` — sandbox artifact, not a skill defect) | 2026-07-23 | agent remapped the host tunnel port 8000→8001 because the real akcano dev workshop holds 8000 — correct adaptation that exposed a scorer bug (host-side remap now allowed; workshop-side slot must still match) |
 | vscode-workshop | **PASS (overall_pass: true, 0 failures; all asserts green)** | ✓ Ready; proof table all-PASS: check-types, lint, build, `xvfb-run -a npm test` (108 tests green in-container), package; clean teardown ($1.12, 7.5 min) | 2026-07-23 | the four runs before the clean pass tell the story: (1) omitted the desktop plug → `toolchain-signals.md` now prescribes it for Electron-family hosts; (2) declared it, hit a launch conflict, STRIPPED it to get green → `launch-and-verify.md` now forbids removing proposed constructs (UNVERIFIED instead); (3) with that fix: kept the plug, marked everything UNVERIFIED with the reason, passed scorecard+rubric — the discipline rule demonstrably working; (4) credit-killed mid-run on a degraded path (inline `hooks:` in a stray `.workshop/deps.yaml`) → scorer now prefers the def with `base:`, and `generate-definition.md` hardens the no-inline-hooks rule + root/non-root hook contract |
 
+## Realistic loading (`make eval-routing-realistic`, diagnostic)
+
+The gate's scenarios answered by an agent with all three skills installed
+that loads them itself (Skill, Read, Glob, Grep), graded on the final reply
+by the same local judge (see TESTING.md, "Realistic loading"). Not a gate.
+Compare with `make eval-routing-compare`.
+
+| Candidate | Pass rate | Right skill loaded | Pass when loaded | Pass when not | Date | Notes |
+|-----------|-----------|--------------------|------------------|---------------|------|-------|
+| `claude-sonnet-4-6` (claude CLI, subscription) | **22/52 (42.31%)** | 12/52 | 10/12 | 12/40 | 2026-12-01 | First run, against the same-day gate (frontmatter-only selection cases left out). Nominal cost $6.28 vs $2.29 for the gate's cases (the gate caches its bundle across cases), 17m. Onboarding requests mostly loaded `use-workshop` instead (29 of the 40 untriggered messages name Workshop), so the onboard-workshop vs use-workshop description boundary is the main gap. The built-in `claude-api` and `init` skills were picked once each. The content holds when the right skill loads; the gap is triggering. Cases whose message never names Workshop are mid-conversation follow-ups that a cold single-turn agent can't be expected to route, so they overstate the gap. One run: directional. Summary: `results/2026-12-01-routing-realistic-claude-cli-claude-sonnet-4-6.json`. |
+
 ## Agentic suite (`make eval-agentic`)
 
 | Task | Result | Date | Notes |

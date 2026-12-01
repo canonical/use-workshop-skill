@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Canonical Ltd.
+
+description: |
+  Realistic-loading routing lane for the use-workshop skill (diagnostic, not a gate).
+  The same scenarios as the routing gate, derived by
+  _testlib/realistic_tests.py, answered by an agent that has all three skills
+  installed and loads them the way a user's agent does: it sees the skill
+  descriptions, invokes a skill with the Skill tool, and reads only the
+  references and workflows it picks (tools: Skill, Read, Glob, Grep). The
+  gate instead puts the whole skill bundle in the system prompt.
+  Graded on the final reply only, by the same local claude judge as the
+  gate. Run with `make eval-routing-realistic`, then compare with
+  `make eval-routing-compare`.
+
+prompts:
+  - "{{user}}"
+
+providers:
+  - id: file://../../_testlib/provider-routing-realistic.js
+    label: realistic-claude-cli:claude-sonnet-4-6
+    config:
+      model: claude-sonnet-4-6
+      timeout_ms: 300000
+
+defaultTest:
+  options:
+    # Must match the gate config's judge (check-scenarios.py enforces it).
+    provider: file://../../_testlib/provider-judge-cli.js
+
+tests: file://../../_testlib/realistic_tests.py:generate_tests
