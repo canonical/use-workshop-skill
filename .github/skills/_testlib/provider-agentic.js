@@ -92,6 +92,10 @@ const DEFAULT_ALLOWED_TOOLS = [
   'Bash(curl -sf http://localhost*)',
 ];
 
+// Final texts of an is_error result that mean the instrument failed, not the
+// agent: usage or rate limits, exhausted credits, a missing login.
+const INSTRUMENT_FAILURE = /usage limit|rate limit|hit your [^\n]*limit|out of (usage )?credits|not logged in|please run \/login|invalid api key/i;
+
 class AgenticProvider {
   constructor(options = {}) {
     this.providerId =
@@ -218,7 +222,17 @@ class AgenticProvider {
       const { transcriptText, digest } = core.flattenStream(transcriptPath);
       const stderrText = core.readSafe(stderrPath, 4_000);
 
-      // 3a. Contamination guard: a Workshop skill the config did not install
+      // 3a. A CLI that stopped on a usage/rate limit or an auth failure says
+      //     nothing about the skill. Report it as a run-level error, so the
+      //     driver quarantines the run instead of overwriting a canonical
+      //     summary with failed tasks (2026-12-01: a 5-hour usage limit hit
+      //     mid-round turned 15 tasks into $0, one-turn "failures").
+      if (digest.is_error && INSTRUMENT_FAILURE.test(String(digest.final_text || ''))) {
+        core.teardownWorkshops(sandbox, cleanupNames);
+        return { error: `claude CLI stopped before the task ran: ${String(digest.final_text).slice(0, 300)}` };
+      }
+
+      // 3b. Contamination guard: a Workshop skill the config did not install
       //     (a user-level skill or plugin leaking past --setting-sources)
       //     would void the comparison, above all in the docs-only arm.
       const leaked = ((digest.init && digest.init.skills) || []).filter((n) => {
