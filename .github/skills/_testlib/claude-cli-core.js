@@ -105,10 +105,16 @@ const NONINTERACTIVE_DIRECTIVE = [
 // Returns the argv fragment. --disallowedTools is variadic, so the list is
 // passed as ONE comma-joined token and is immediately followed by another
 // flag; callers spread this before --allowedTools / the positional prompt.
-function nonInteractiveArgs() {
+// `extraDirective` (optional) is appended to the same --append-system-prompt
+// value, because the CLI keeps only one such flag: the agentic docs-only arm
+// uses it for its docs pointer.
+function nonInteractiveArgs(extraDirective = '') {
+  const directive = extraDirective && String(extraDirective).trim()
+    ? NONINTERACTIVE_DIRECTIVE + '\n\n' + String(extraDirective).trim()
+    : NONINTERACTIVE_DIRECTIVE;
   return [
     '--disallowedTools', NONINTERACTIVE_DISALLOWED.join(','),
-    '--append-system-prompt', NONINTERACTIVE_DIRECTIVE,
+    '--append-system-prompt', directive,
   ];
 }
 
@@ -273,7 +279,10 @@ function flattenStream(transcriptPath) {
   const lines = readSafe(transcriptPath).split('\n').filter(Boolean);
   const out = [];
   const digest = {
-    tokens: { total: 0, prompt: 0, completion: 0, cached: 0 },
+    // prompt = uncached input only; cached = cache reads; cache_write =
+    // cache creation. total is their sum plus completion (the CLI's result
+    // event carries no total_tokens, so reading one left total at 0).
+    tokens: { total: 0, prompt: 0, completion: 0, cached: 0, cache_write: 0 },
     cost: 0,
     bash_commands: [],
     tools_used: [],
@@ -298,6 +307,7 @@ function flattenStream(transcriptPath) {
         mcp_servers: evt.mcp_servers || [],
         plugins: evt.plugins || evt.enabledPlugins || [],
         slash_commands: Array.isArray(evt.slash_commands) ? evt.slash_commands.length : null,
+        skills: Array.isArray(evt.skills) ? evt.skills : null,
       };
     } else if (evt.type === 'assistant') {
       digest.num_turns++;
@@ -337,10 +347,13 @@ function flattenStream(transcriptPath) {
       digest.final_text = evt.result || '';
       digest.cost = evt.total_cost_usd || 0;
       const usage = evt.usage || {};
-      digest.tokens.total = usage.total_tokens || 0;
       digest.tokens.prompt = usage.input_tokens || 0;
       digest.tokens.completion = usage.output_tokens || 0;
       digest.tokens.cached = usage.cache_read_input_tokens || 0;
+      digest.tokens.cache_write = usage.cache_creation_input_tokens || 0;
+      digest.tokens.total = usage.total_tokens ||
+        (digest.tokens.prompt + digest.tokens.completion +
+         digest.tokens.cached + digest.tokens.cache_write);
       out.push('[RESULT is_error=' + digest.is_error + ' cost=$' + digest.cost.toFixed(4) + ']');
       if (digest.final_text) out.push('[FINAL TEXT]\n' + digest.final_text);
     }

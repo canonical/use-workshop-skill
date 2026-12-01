@@ -31,6 +31,12 @@ Two consumption patterns:
   `http_status`, `wait_for_port`, `persists_across_refresh`), run after the
   agent exits and before teardown. Used by design-sdk's full-tier
   reconstruction.
+- **Docs-only control arm** — `docs_only_tests.py` is a promptfoo test
+  generator: it derives a suite's agentic tasks with the skill's name
+  rewritten out, for a config with `skills: []`; `compare-agentic.py` sets
+  the two arms' summaries side by side per task. `run-agentic.sh
+  --docs-only` wires them up and records a docs snapshot hash. Only
+  use-workshop uses it today.
 - **Non-interactive mode** — every provider that runs an agent (agentic,
   both reconstructions; never the judge or the routing candidate) adds
   `claude-cli-core.js` `nonInteractiveArgs()`: AskUserQuestion,

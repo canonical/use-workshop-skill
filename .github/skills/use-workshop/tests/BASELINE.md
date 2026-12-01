@@ -725,6 +725,18 @@ refresh + verification work around plug/slot wiring. Everything else
 LXD's image cache being warm after the first launch; the full 8-task
 suite lands in ~7 minutes at concurrency 2.
 
+### Docs-only control arm
+
+The same 9 tasks with no skill installed and the live docs via WebFetch
+(`make eval-agentic-docs-only`, then `make eval-agentic-compare`; see
+`agentic/README.md`). Not a gate: a comparison row, pinned per round beside
+the skill row above. A task where the skill fails and docs-only passes is
+treated as a skill bug.
+
+| Model | Docs snapshot (`llms-full.txt`) | Pass rate | Notes |
+|-------|---------------------------------|-----------|-------|
+| `claude-sonnet-4-6` | 865,138 B, sha256 `283f35888ebc` | **7/9 (77.78%)** | **2026-12-01, first full run**, beside a same-day skill run of 9/9 (`results/2026-12-01-agentic-claude-sonnet-4-6.json`, 10m22s, 0 errors, no skill file changed since the 2026-10-24 row). 0 errors. Both misses are procedural: each workshop reached Ready and each llm-rubric passed. `bootstrap-project` (0.83) chose the `uv` SDK from the docs and never ran `sdk find`/`sdk info`. `troubleshoot` (0.80) fixed the bogus SDK from `workshop launch`'s own error and never ran `workshop changes`/`tasks`. Both assertions encode skill doctrine, so these are the tasks where the skill changes behaviour. **No task where the skill loses.** Efficiency (`make eval-agentic-compare`): docs-only cost $2.46 vs $3.22 nominal (-24%, all models incl. subagents and WebFetch) but took 1165 s vs 811 s of agent wall time (+44%). `daily-ops` was the only `docs suffice` task (-51% cost, -23% time, no docs fetched at all). The skill was both cheaper and faster on `author-in-project-sdk` (docs: 13 WebFetches, 2x the time) and `manage-interfaces`. The other five were `mixed`: docs-only cheaper but slower, and the skill arm read 2-7 skill files per task even for `daily-ops`/`customize-actions`/`multi-workshop-projects`, where docs-only cost about half. Single run per arm; treat the efficiency deltas as directional. Summary: `results/2026-12-01-agentic-docs-only-claude-sonnet-4-6.json`. |
+
 Coverage gaps (workflows not yet wired into the agentic suite, only
 the routing eval covers them):
 

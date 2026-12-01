@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Canonical Ltd.
+
+description: |
+  Docs-only control arm of the use-workshop agentic eval.
+  The same tasks as promptfooconfig.yaml (derived by
+  _testlib/docs_only_tests.py, which rewrites only the wording that names
+  the skill), run with NO skill installed. The agent gets the published
+  Workshop docs instead: WebFetch on ubuntu.com plus a short pointer to the
+  docs index, the "docs via llms.txt" baseline of Wix's skills-vs-docs
+  study. Compare against the skill arm with `make eval-agentic-compare`:
+  a task where this arm matches the skill at lower cost marks skill
+  content to trim or to fix upstream in the docs.
+
+prompts:
+  - "{{task}}"
+
+providers:
+  - id: file://../../../_testlib/provider-agentic.js
+    label: docs-only
+    config:
+      skills: []
+      extra_allowed_tools: ["WebFetch(domain:ubuntu.com)"]
+      # The same facts as the skill's own <docs> block: the docs-only agent
+      # knows where the docs live and nothing else about Workshop.
+      append_system_prompt: |
+        The Workshop documentation is published at https://ubuntu.com/workshop/docs/ and is the reference for every Workshop task.
+        - Index of every page: https://ubuntu.com/workshop/docs/llms.txt
+        - The whole docs tree as one file: https://ubuntu.com/workshop/docs/llms-full.txt
+        - Each page is also served as Markdown: append the page's relative path with a `.md` suffix to the base URL, e.g. https://ubuntu.com/workshop/docs/reference/cli/workshop.md
+        Read these with WebFetch.
+      model: claude-sonnet-4-6
+      agent_timeout_ms: 900000
+      max_budget_usd: 3
+      sandbox_prefix: agentic-docs-only-
+
+defaultTest:
+  options:
+    cache: false
+    provider: file://../../../_testlib/provider-judge-cli.js
+
+tests: file://../../../_testlib/docs_only_tests.py:generate_tests

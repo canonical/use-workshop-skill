@@ -5,7 +5,9 @@
 
 Drops full model outputs and prompts (multi-MB). Keeps:
   - meta: model, date, provider, totals, tokens, cost
-  - cases: per-case description, pass/fail, failed-assertion details only
+  - cases: per-case description, pass/fail, failed-assertion details only,
+    plus (agentic runs only) turns, tokens, wall time and tool counts from
+    the provider's metadata, which compare-agentic.py sets side by side
 """
 
 from __future__ import annotations
@@ -52,6 +54,22 @@ def slim_case(result: dict) -> dict:
     # otherwise `failure_reason` above already covers it.
     if result.get("error") and not components:
         out["error"] = (result.get("error") or "")[:500]
+    # Agentic provider metadata: the efficiency side of a skill-vs-docs
+    # comparison (completion alone hides a skill that costs more than it saves).
+    meta = (result.get("response") or {}).get("metadata") or {}
+    digest = meta.get("digest")
+    if isinstance(digest, dict):
+        tools: dict[str, int] = {}
+        for name in digest.get("tools_used") or []:
+            tools[name] = tools.get(name, 0) + 1
+        out["agent"] = {
+            "duration_ms": meta.get("duration_ms"),
+            "timed_out": meta.get("timed_out"),
+            "num_turns": digest.get("num_turns"),
+            "tokens": digest.get("tokens"),
+            "tool_calls": dict(sorted(tools.items())),
+            "skills": meta.get("skills"),
+        }
     return out
 
 
@@ -65,6 +83,11 @@ def main() -> int:
         help="Provider namespace for the meta block (e.g. openrouter)",
     )
     p.add_argument("--out", required=True, help="Slim summary output path")
+    p.add_argument(
+        "--extra-meta",
+        default="{}",
+        help="JSON object merged into the meta block (e.g. the agentic arm)",
+    )
     args = p.parse_args()
 
     raw = json.loads(Path(args.raw).read_text())
@@ -118,6 +141,7 @@ def main() -> int:
         },
         "cases": [slim_case(c) for c in cases],
     }
+    summary["meta"].update(json.loads(args.extra_meta))
     if copilot_meta:
         summary["meta"]["copilot"] = {
             "served_models": sorted(

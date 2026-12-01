@@ -62,8 +62,15 @@ AI credits; `cost_usd` stays 0.
   `--filter-pattern` and run whole once the Lane 2 gate is green.
 - **Workflow/procedure changes** — the affected agentic suite
   (`make eval-agentic`; real LXD, ~15–20 min, $0).
+- **Docs-only control** (use-workshop only) — on a release / re-pin round,
+  run `make eval-agentic-docs-only` beside `make eval-agentic`, then
+  `make eval-agentic-compare`. The same tasks with no skill and the live
+  docs via WebFetch. A task where the skill fails and docs-only passes is a
+  skill bug; one where docs-only passes at no more tokens and time marks
+  skill content to trim or to fix upstream. Not a gate.
 - **Release / re-pin round** — the lot: all three Lane 2 routing gates, the
-  Lane 3 Copilot runs, all three agentic suites, reconstruction offline tier
+  Lane 3 Copilot runs, all three agentic suites (plus use-workshop's
+  docs-only control arm), reconstruction offline tier
   (`make eval-reconstruction`, 4 SHA-pinned public repos). New rates land in
   the `BASELINE.md` files in the same PR. design-sdk's SDK-reconstruction
   round is one-off calibration, not part of the re-pin set.
