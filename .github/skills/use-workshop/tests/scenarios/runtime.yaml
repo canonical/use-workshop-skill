@@ -111,7 +111,9 @@
         ssh-agent plug, the workshop has to run as a container (remove and
         launch it without `runtime: lxd-vm`, since the runtime is fixed at
         launch). It does NOT prescribe `workshop connect` or a
-        `connections:` entry as the fix, does NOT suggest a daemon restart
+        `connections:` entry as the fix inside the VM workshop (naming the
+        manual `workshop connect` for ssh-agent AFTER switching to a container
+        is correct, since that interface needs one there), does NOT suggest a daemon restart
         or reinstall, and does NOT claim the plugs will appear after a
         refresh.
 
@@ -269,8 +271,9 @@
     - type: llm-rubric
       value: |
         The response explains that `disk:` sets the workshop's root disk size
-        and that Workshop enforces a minimum of 2GiB for a container (10GiB
-        for a VM), so 1GiB is rejected regardless of the project's size. The
+        and that Workshop enforces a minimum of 2GiB for a container, so 1GiB
+        is rejected regardless of the project's size. (Mentioning the 10GiB
+        VM minimum is a plus, not required: the user runs a container.) The
         fix is to raise the value to at least `2GiB`, or to drop the key so
         the container is limited only by the storage pool. It does NOT treat
         this as a storage-pool problem, does NOT suggest resizing the LXD

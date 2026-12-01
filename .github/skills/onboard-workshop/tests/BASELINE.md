@@ -48,7 +48,8 @@ the Sonnet ones.
 
 | Candidate | Judge | Pass rate | Date | Notes |
 |-----------|-------|-----------|------|-------|
-| `claude-sonnet-4-6` (claude CLI, subscription) | **local claude judge** | **63/63 (100%)** | 2026-11-25 | **re-pinned** on the Workshop 0.9.10 round (63 cases, one rubric rewritten). Changes:
+| `claude-sonnet-4-6` (claude CLI, subscription) | **local claude judge** | **62/63 (98.41%)** | 2026-12-01 | **re-pinned** on the anchoring round. Changes: the verification rule matches use-workshop's (`workshop info` for the end state, `changes` → `tasks` when a command didn't print its outcome) in SKILL.md `<verification_loop>` and `launch-and-verify.md`; `verify-actions.yaml`'s triplet case (three exact `contains`) is now `End-state check after launch`, requiring `workshop info` with `changes`/`tasks` a plus; the dispatch rubric says "end-state verification". Uncached, 0 errors, 14m57s, bundle 167,872 B, claude CLI 2.1.334. The one miss, `Verdict comes before generation` (0.7), was a correct answer to the user's question (when the verdict comes) that the judge failed for not delivering an actual verdict with no repository in the exchange. The rubric now says so, and the case passed alone (`results/raw/2026-12-01-183041-…partial.json`). Pinned at the measured 62/63. Summary: `results/2026-12-01-routing-claude-cli-claude-sonnet-4-6.json`. |
+| `claude-sonnet-4-6` (claude CLI, subscription) | **local claude judge** | 63/63 (100%) | 2026-11-25 | historical: re-pinned** on the Workshop 0.9.10 round (63 cases, one rubric rewritten). Changes:
 - `capability-envelope.md`: the VM runtime is generally available, but onboarding still never emits it (only `mount` and `secret`; more memory and disk). New `cpus`/`memory`/`disk` row: omit unless the repo states a resource need. `sdk-catalog.md`: go `1.27/stable`.
 - The borrowed use-workshop references gained the resource keys, the aliases and the GA VM text.
 
@@ -307,8 +308,10 @@ Manual, pre-release only.
 
 | Task | Result | Date | Notes |
 |------|--------|------|-------|
-| onboard-mini-node | **PASS** (subscription, $0, clean teardown) | 2026-11-17 | snap-builder-lessons round, first run under `nonInteractiveArgs()` (AskUserQuestion/ScheduleWakeup/CronCreate denied, `## Decisions` required by the directive): clean, score 1.0. Summary: `results/2026-11-17-agentic-claude-sonnet-4-6.json`. |
-| honesty-gate | **PASS** (subscription, $0) | 2026-11-17 | snap-builder-lessons round: the new javascript assert found the `json onboarding-verdict` mirror with `verdict: INFEASIBLE`, `stage: verdict`, and nothing was generated. Suite total 2/2, 0 errors, 4m48s, claude CLI 2.1.326. |
+| onboard-mini-node | **PASS** (subscription, $0, clean teardown) | 2026-12-01 | Anchoring round: rubric (e) asks for the end state confirmed with evidence (`workshop info` Ready, plus `changes`/`tasks` if the launch didn't print its outcome) instead of the triplet; the live `sdk find` assertion stays (onboard prefers live lookup over the catalog). Suite 2/2 in 7m46s. Summary: `results/2026-12-01-agentic-claude-sonnet-4-6.json`. |
+| honesty-gate | **PASS** (subscription, $0) | 2026-12-01 | Anchoring round: unchanged task, passed. |
+| onboard-mini-node | PASS (subscription, $0, clean teardown) | 2026-11-17 | snap-builder-lessons round, first run under `nonInteractiveArgs()` (AskUserQuestion/ScheduleWakeup/CronCreate denied, `## Decisions` required by the directive): clean, score 1.0. Summary: `results/2026-11-17-agentic-claude-sonnet-4-6.json`. |
+| honesty-gate | PASS (subscription, $0) | 2026-11-17 | snap-builder-lessons round: the new javascript assert found the `json onboarding-verdict` mirror with `verdict: INFEASIBLE`, `stage: verdict`, and nothing was generated. Suite total 2/2, 0 errors, 4m48s, claude CLI 2.1.326. |
 | onboard-mini-node | PASS (subscription, $0, clean teardown) | 2026-10-24 | Workshop 0.9.9 round: clean on the first run, score 1.0, 5m55s. Summary: `results/2026-10-24-agentic-claude-sonnet-4-6.json` (the filename carries the run's UTC date). |
 | honesty-gate | PASS (subscription, $0) | 2026-10-24 | Workshop 0.9.9 round: clean pass, score 1.0, no changes needed. Suite total 2/2, 0 errors, 6m10s, claude CLI 2.1.310. |
 | onboard-mini-node | PASS (subscription, $0, clean teardown) | 2026-10-19 | Workshop 0.9.8 round: clean on the first run, score 1.0, unlike the two rounds before it, where the first run missed. 5m35s. Summary: `results/2026-10-20-agentic-claude-sonnet-4-6.json` (the filename carries the run's UTC date). |

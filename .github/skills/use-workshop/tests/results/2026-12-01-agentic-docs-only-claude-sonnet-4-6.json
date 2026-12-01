@@ -1,26 +1,26 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T13:02:22+00:00",
+    "generated_at": "2026-12-01T19:33:44+00:00",
     "model": "claude-sonnet-4-6",
     "provider": "anthropic:messages",
     "total_cases": 9,
-    "passed": 7,
-    "failed": 2,
+    "passed": 9,
+    "failed": 0,
     "errors": 0,
-    "pass_rate": 0.7778,
+    "pass_rate": 1.0,
     "tokens": {
-      "total": 2934803,
-      "prompt": 115,
-      "completion": 35731,
-      "cached": 2739334
+      "total": 3098300,
+      "prompt": 128,
+      "completion": 33371,
+      "cached": 2914900
     },
-    "cost_usd": 2.4579,
+    "cost_usd": 2.4824,
     "arm": "docs-only",
     "docs_snapshot": {
       "base": "https://ubuntu.com/workshop/docs",
       "llms.txt": {
-        "sha256": "96a8c4245ab03f537b47cae5003c22ae39eb02f08049939cbf9d7ad92ad933fa",
-        "bytes": 7855
+        "sha256": "f1a5570e056dd73ef73c08f90578cb6fca1a9ee6c20810446e084849a03407d2",
+        "bytes": 27745
       },
       "llms-full.txt": {
         "sha256": "283f35888ebc5c95d6296257c2a50dcfc79e8bd4d403bd8cea579a379c0f07c4",
@@ -31,37 +31,25 @@
   "cases": [
     {
       "description": "bootstrap-project \u2014 greenfield Python workshop [docs-only]",
-      "passed": false,
-      "score": 0.8333333333333334,
-      "latency_ms": 126939,
-      "cost": 0.19513,
-      "failed_assertions": [
-        {
-          "type": "contains-any",
-          "value": [
-            "[BASH] sdk find",
-            "[BASH] sdk info"
-          ],
-          "passed": false,
-          "reason": "Expected output to contain one of \"[BASH] sdk find, [BASH] sdk info\""
-        }
-      ],
-      "failure_reason": "Expected output to contain one of \"[BASH] sdk find, [BASH] sdk info\"",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 166695,
+      "cost": 0.172992,
       "agent": {
-        "duration_ms": 95381,
+        "duration_ms": 138570,
         "timed_out": false,
-        "num_turns": 22,
+        "num_turns": 20,
         "tokens": {
-          "total": 220525,
-          "prompt": 10,
-          "completion": 2064,
-          "cached": 204100,
-          "cache_write": 14351
+          "total": 189000,
+          "prompt": 9,
+          "completion": 1514,
+          "cached": 174045,
+          "cache_write": 13432
         },
         "tool_calls": {
-          "Agent": 2,
+          "Agent": 1,
           "Bash": 4,
-          "WebFetch": 6,
+          "WebFetch": 7,
           "Write": 1
         },
         "skills": []
@@ -71,21 +59,21 @@
       "description": "daily-ops \u2014 launch workshop and run a defined action [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 59211,
-      "cost": 0.120938,
+      "latency_ms": 69797,
+      "cost": 0.135076,
       "agent": {
-        "duration_ms": 34013,
+        "duration_ms": 36837,
         "timed_out": false,
-        "num_turns": 12,
+        "num_turns": 13,
         "tokens": {
-          "total": 168478,
-          "prompt": 9,
-          "completion": 934,
-          "cached": 157598,
-          "cache_write": 9937
+          "total": 195321,
+          "prompt": 10,
+          "completion": 1060,
+          "cached": 183572,
+          "cache_write": 10679
         },
         "tool_calls": {
-          "Bash": 5,
+          "Bash": 6,
           "Read": 1
         },
         "skills": []
@@ -95,25 +83,24 @@
       "description": "customize-actions \u2014 add a new action and run it [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 84486,
-      "cost": 0.124222,
+      "latency_ms": 62095,
+      "cost": 0.130641,
       "agent": {
-        "duration_ms": 59051,
+        "duration_ms": 32473,
         "timed_out": false,
-        "num_turns": 13,
+        "num_turns": 14,
         "tokens": {
-          "total": 147935,
-          "prompt": 8,
-          "completion": 989,
-          "cached": 135872,
-          "cache_write": 11066
+          "total": 174414,
+          "prompt": 11,
+          "completion": 996,
+          "cached": 162241,
+          "cache_write": 11166
         },
         "tool_calls": {
-          "Agent": 1,
-          "Bash": 2,
+          "Bash": 4,
           "Edit": 1,
           "Read": 1,
-          "WebFetch": 1
+          "ToolSearch": 1
         },
         "skills": []
       }
@@ -122,25 +109,26 @@
       "description": "author-in-project-sdk \u2014 write .workshop/ruff/ with setup-project, launch, verify [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 208357,
-      "cost": 0.380412,
+      "latency_ms": 299661,
+      "cost": 0.413305,
       "agent": {
-        "duration_ms": 183408,
+        "duration_ms": 273382,
         "timed_out": false,
-        "num_turns": 47,
+        "num_turns": 46,
         "tokens": {
-          "total": 506885,
-          "prompt": 18,
-          "completion": 3819,
-          "cached": 482024,
-          "cache_write": 21024
+          "total": 520418,
+          "prompt": 19,
+          "completion": 3838,
+          "cached": 496987,
+          "cache_write": 19574
         },
         "tool_calls": {
           "Agent": 4,
-          "Bash": 9,
+          "Bash": 7,
           "Edit": 1,
+          "Glob": 1,
           "Read": 1,
-          "WebFetch": 13,
+          "WebFetch": 14,
           "Write": 2
         },
         "skills": []
@@ -150,26 +138,25 @@
       "description": "manage-interfaces \u2014 wire an HTTP service tunnel from workshop to host [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 389338,
-      "cost": 0.641986,
+      "latency_ms": 488605,
+      "cost": 0.689078,
       "agent": {
-        "duration_ms": 359756,
+        "duration_ms": 459124,
         "timed_out": false,
-        "num_turns": 46,
+        "num_turns": 47,
         "tokens": {
-          "total": 602613,
-          "prompt": 16,
-          "completion": 15489,
-          "cached": 550387,
-          "cache_write": 36721
+          "total": 781327,
+          "prompt": 21,
+          "completion": 15289,
+          "cached": 733057,
+          "cache_write": 32960
         },
         "tool_calls": {
-          "Agent": 8,
-          "Bash": 6,
+          "Agent": 4,
+          "Bash": 13,
           "Edit": 1,
           "Read": 1,
-          "WebFetch": 9,
-          "Write": 1
+          "WebFetch": 9
         },
         "skills": []
       }
@@ -178,26 +165,26 @@
       "description": "provide-secret \u2014 connect a keyring secret to an in-project SDK without exposing it [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 220848,
-      "cost": 0.410389,
+      "latency_ms": 154420,
+      "cost": 0.25927,
       "agent": {
-        "duration_ms": 196587,
+        "duration_ms": 121573,
         "timed_out": false,
-        "num_turns": 45,
+        "num_turns": 34,
         "tokens": {
-          "total": 577915,
-          "prompt": 22,
-          "completion": 5960,
-          "cached": 548280,
-          "cache_write": 23653
+          "total": 347886,
+          "prompt": 16,
+          "completion": 3473,
+          "cached": 327596,
+          "cache_write": 16801
         },
         "tool_calls": {
-          "Agent": 4,
-          "Bash": 11,
+          "Agent": 1,
+          "Bash": 7,
           "Edit": 1,
-          "Read": 2,
+          "Read": 3,
           "ToolSearch": 1,
-          "WebFetch": 9
+          "WebFetch": 5
         },
         "skills": []
       }
@@ -206,25 +193,25 @@
       "description": "ide-integration \u2014 verify out-of-the-box SSH access for a remote-SSH IDE workflow [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 105337,
-      "cost": 0.199669,
+      "latency_ms": 183848,
+      "cost": 0.212161,
       "agent": {
-        "duration_ms": 83130,
+        "duration_ms": 158655,
         "timed_out": false,
-        "num_turns": 28,
+        "num_turns": 30,
         "tokens": {
-          "total": 202863,
-          "prompt": 9,
-          "completion": 2378,
-          "cached": 184097,
-          "cache_write": 16379
+          "total": 244705,
+          "prompt": 13,
+          "completion": 2074,
+          "cached": 228485,
+          "cache_write": 14133
         },
         "tool_calls": {
-          "Agent": 3,
-          "Bash": 4,
-          "Glob": 1,
+          "Agent": 2,
+          "Bash": 6,
           "Read": 1,
-          "WebFetch": 6
+          "ToolSearch": 1,
+          "WebFetch": 8
         },
         "skills": []
       }
@@ -233,24 +220,24 @@
       "description": "multi-workshop-projects \u2014 migrate to multi-workshop layout and add a second workshop [docs-only]",
       "passed": true,
       "score": 1,
-      "latency_ms": 118259,
-      "cost": 0.191416,
+      "latency_ms": 102331,
+      "cost": 0.208755,
       "agent": {
-        "duration_ms": 86423,
+        "duration_ms": 69760,
         "timed_out": false,
-        "num_turns": 21,
+        "num_turns": 27,
         "tokens": {
-          "total": 239208,
-          "prompt": 11,
-          "completion": 1915,
-          "cached": 224286,
-          "cache_write": 12996
+          "total": 280535,
+          "prompt": 12,
+          "completion": 2183,
+          "cached": 263001,
+          "cache_write": 15339
         },
         "tool_calls": {
-          "Agent": 1,
+          "Agent": 3,
           "Bash": 6,
           "Read": 1,
-          "WebFetch": 4,
+          "WebFetch": 3,
           "Write": 2
         },
         "skills": []
@@ -258,39 +245,28 @@
     },
     {
       "description": "troubleshoot \u2014 diagnose a failed launch and recover to Ready [docs-only]",
-      "passed": false,
-      "score": 0.8,
-      "latency_ms": 91780,
-      "cost": 0.193704,
-      "failed_assertions": [
-        {
-          "type": "contains-any",
-          "value": [
-            "[BASH] workshop changes",
-            "[BASH] workshop tasks"
-          ],
-          "passed": false,
-          "reason": "Expected output to contain one of \"[BASH] workshop changes, [BASH] workshop tasks\""
-        }
-      ],
-      "failure_reason": "Expected output to contain one of \"[BASH] workshop changes, [BASH] workshop tasks\"",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 210764,
+      "cost": 0.261149,
       "agent": {
-        "duration_ms": 67731,
+        "duration_ms": 177643,
         "timed_out": false,
-        "num_turns": 22,
+        "num_turns": 33,
         "tokens": {
-          "total": 268381,
-          "prompt": 12,
-          "completion": 2183,
-          "cached": 252690,
-          "cache_write": 13496
+          "total": 364694,
+          "prompt": 17,
+          "completion": 2944,
+          "cached": 345916,
+          "cache_write": 15817
         },
         "tool_calls": {
           "Agent": 1,
-          "Bash": 7,
-          "Edit": 1,
+          "Bash": 9,
+          "Edit": 2,
           "Read": 1,
-          "WebFetch": 2
+          "ToolSearch": 1,
+          "WebFetch": 4
         },
         "skills": []
       }

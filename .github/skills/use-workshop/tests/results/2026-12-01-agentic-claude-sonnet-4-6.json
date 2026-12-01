@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T12:49:12+00:00",
+    "generated_at": "2026-12-01T18:42:03+00:00",
     "model": "claude-sonnet-4-6",
     "provider": "anthropic:messages",
     "total_cases": 9,
@@ -9,12 +9,12 @@
     "errors": 0,
     "pass_rate": 1.0,
     "tokens": {
-      "total": 4354578,
-      "prompt": 139,
-      "completion": 29340,
-      "cached": 4065864
+      "total": 4323098,
+      "prompt": 138,
+      "completion": 29243,
+      "cached": 3985524
     },
-    "cost_usd": 3.2178,
+    "cost_usd": 3.4839,
     "arm": "skill"
   },
   "cases": [
@@ -22,23 +22,24 @@
       "description": "bootstrap-project \u2014 greenfield Python workshop",
       "passed": true,
       "score": 1,
-      "latency_ms": 108243,
-      "cost": 0.307758,
+      "latency_ms": 103265,
+      "cost": 0.429977,
       "agent": {
-        "duration_ms": 79019,
+        "duration_ms": 76615,
         "timed_out": false,
-        "num_turns": 26,
+        "num_turns": 23,
         "tokens": {
-          "total": 436219,
-          "prompt": 15,
-          "completion": 2219,
-          "cached": 408681,
-          "cache_write": 25304
+          "total": 423237,
+          "prompt": 13,
+          "completion": 1896,
+          "cached": 373065,
+          "cache_write": 48263
         },
         "tool_calls": {
-          "Bash": 9,
-          "Read": 3,
-          "Skill": 1
+          "Bash": 4,
+          "Read": 5,
+          "Skill": 1,
+          "Write": 1
         },
         "skills": [
           "use-workshop"
@@ -49,22 +50,22 @@
       "description": "daily-ops \u2014 launch workshop and run a defined action",
       "passed": true,
       "score": 1,
-      "latency_ms": 74275,
-      "cost": 0.245968,
+      "latency_ms": 77160,
+      "cost": 0.27359,
       "agent": {
-        "duration_ms": 43985,
+        "duration_ms": 48922,
         "timed_out": false,
-        "num_turns": 20,
+        "num_turns": 18,
         "tokens": {
-          "total": 284669,
-          "prompt": 11,
-          "completion": 1291,
-          "cached": 258532,
-          "cache_write": 24835
+          "total": 261060,
+          "prompt": 13,
+          "completion": 1522,
+          "cached": 229198,
+          "cache_write": 30327
         },
         "tool_calls": {
-          "Bash": 5,
-          "Read": 3,
+          "Bash": 7,
+          "Read": 1,
           "Skill": 1
         },
         "skills": [
@@ -76,22 +77,23 @@
       "description": "customize-actions \u2014 add a new action and run it",
       "passed": true,
       "score": 1,
-      "latency_ms": 77109,
-      "cost": 0.276241,
+      "latency_ms": 70469,
+      "cost": 0.242499,
       "agent": {
-        "duration_ms": 47839,
+        "duration_ms": 41486,
         "timed_out": false,
         "num_turns": 22,
         "tokens": {
-          "total": 375116,
-          "prompt": 14,
-          "completion": 1561,
-          "cached": 348853,
-          "cache_write": 24688
+          "total": 279953,
+          "prompt": 12,
+          "completion": 1326,
+          "cached": 254231,
+          "cache_write": 24384
         },
         "tool_calls": {
-          "Bash": 6,
+          "Bash": 3,
           "Edit": 1,
+          "Glob": 2,
           "Read": 3,
           "Skill": 1
         },
@@ -104,22 +106,23 @@
       "description": "author-in-project-sdk \u2014 write .workshop/ruff/ with setup-project, launch, verify",
       "passed": true,
       "score": 1,
-      "latency_ms": 117801,
-      "cost": 0.315939,
+      "latency_ms": 163755,
+      "cost": 0.358615,
       "agent": {
-        "duration_ms": 89339,
+        "duration_ms": 130895,
         "timed_out": false,
-        "num_turns": 28,
+        "num_turns": 35,
         "tokens": {
-          "total": 468103,
-          "prompt": 16,
-          "completion": 2329,
-          "cached": 440981,
-          "cache_write": 24777
+          "total": 554205,
+          "prompt": 19,
+          "completion": 3170,
+          "cached": 525454,
+          "cache_write": 25562
         },
         "tool_calls": {
-          "Bash": 8,
+          "Bash": 10,
           "Edit": 1,
+          "Glob": 1,
           "Read": 3,
           "Skill": 1,
           "Write": 2
@@ -133,27 +136,25 @@
       "description": "manage-interfaces \u2014 wire an HTTP service tunnel from workshop to host",
       "passed": true,
       "score": 1,
-      "latency_ms": 256843,
-      "cost": 0.606006,
+      "latency_ms": 205250,
+      "cost": 0.594101,
       "agent": {
-        "duration_ms": 224166,
+        "duration_ms": 160134,
         "timed_out": false,
-        "num_turns": 37,
+        "num_turns": 36,
         "tokens": {
-          "total": 683732,
-          "prompt": 17,
-          "completion": 10162,
-          "cached": 629604,
-          "cache_write": 43949
+          "total": 648165,
+          "prompt": 16,
+          "completion": 7781,
+          "cached": 590328,
+          "cache_write": 50040
         },
         "tool_calls": {
-          "Agent": 1,
-          "Bash": 6,
+          "Bash": 4,
           "Edit": 1,
           "Glob": 1,
-          "Read": 7,
+          "Read": 8,
           "Skill": 1,
-          "WebFetch": 2,
           "Write": 1
         },
         "skills": [
@@ -165,26 +166,24 @@
       "description": "provide-secret \u2014 connect a keyring secret to an in-project SDK without exposing it",
       "passed": true,
       "score": 1,
-      "latency_ms": 145919,
-      "cost": 0.457419,
+      "latency_ms": 216459,
+      "cost": 0.582726,
       "agent": {
-        "duration_ms": 114295,
+        "duration_ms": 189486,
         "timed_out": false,
-        "num_turns": 42,
+        "num_turns": 44,
         "tokens": {
-          "total": 756675,
+          "total": 884323,
           "prompt": 22,
-          "completion": 4290,
-          "cached": 723082,
-          "cache_write": 29281
+          "completion": 6743,
+          "cached": 839269,
+          "cache_write": 38289
         },
         "tool_calls": {
-          "Agent": 1,
-          "Bash": 17,
+          "Bash": 16,
           "Edit": 1,
-          "Read": 4,
-          "Skill": 1,
-          "WebFetch": 1
+          "Read": 5,
+          "Skill": 1
         },
         "skills": [
           "use-workshop"
@@ -195,23 +194,22 @@
       "description": "ide-integration \u2014 verify out-of-the-box SSH access for a remote-SSH IDE workflow",
       "passed": true,
       "score": 1,
-      "latency_ms": 91250,
-      "cost": 0.214507,
+      "latency_ms": 78261,
+      "cost": 0.243954,
       "agent": {
-        "duration_ms": 65143,
+        "duration_ms": 49746,
         "timed_out": false,
-        "num_turns": 19,
+        "num_turns": 18,
         "tokens": {
-          "total": 279623,
-          "prompt": 13,
-          "completion": 1718,
-          "cached": 259413,
-          "cache_write": 18479
+          "total": 244794,
+          "prompt": 10,
+          "completion": 1581,
+          "cached": 217370,
+          "cache_write": 25833
         },
         "tool_calls": {
-          "Bash": 6,
-          "Glob": 1,
-          "Read": 2,
+          "Bash": 4,
+          "Read": 3,
           "Skill": 1
         },
         "skills": [
@@ -223,26 +221,24 @@
       "description": "multi-workshop-projects \u2014 migrate to multi-workshop layout and add a second workshop",
       "passed": true,
       "score": 1,
-      "latency_ms": 109024,
-      "cost": 0.428982,
+      "latency_ms": 100629,
+      "cost": 0.367503,
       "agent": {
-        "duration_ms": 72763,
+        "duration_ms": 57243,
         "timed_out": false,
-        "num_turns": 34,
+        "num_turns": 31,
         "tokens": {
-          "total": 603648,
-          "prompt": 17,
-          "completion": 3144,
-          "cached": 565191,
-          "cache_write": 35296
+          "total": 493438,
+          "prompt": 15,
+          "completion": 2238,
+          "cached": 458460,
+          "cache_write": 32725
         },
         "tool_calls": {
-          "Agent": 1,
-          "Bash": 8,
+          "Bash": 6,
           "Glob": 1,
           "Read": 5,
           "Skill": 1,
-          "WebFetch": 1,
           "Write": 2
         },
         "skills": [
@@ -254,26 +250,25 @@
       "description": "troubleshoot \u2014 diagnose a failed launch and recover to Ready",
       "passed": true,
       "score": 1,
-      "latency_ms": 100777,
-      "cost": 0.364969,
+      "latency_ms": 114525,
+      "cost": 0.390909,
       "agent": {
-        "duration_ms": 74874,
+        "duration_ms": 87669,
         "timed_out": false,
-        "num_turns": 26,
+        "num_turns": 29,
         "tokens": {
-          "total": 466793,
-          "prompt": 14,
-          "completion": 2626,
-          "cached": 431527,
-          "cache_write": 32626
+          "total": 533923,
+          "prompt": 18,
+          "completion": 2986,
+          "cached": 498149,
+          "cache_write": 32770
         },
         "tool_calls": {
-          "Agent": 1,
-          "Bash": 7,
+          "Bash": 9,
           "Edit": 1,
+          "Glob": 1,
           "Read": 3,
-          "Skill": 1,
-          "WebFetch": 1
+          "Skill": 1
         },
         "skills": [
           "use-workshop"

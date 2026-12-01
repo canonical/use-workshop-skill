@@ -1,0 +1,402 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T19:16:45+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "anthropic:messages",
+    "total_cases": 13,
+    "passed": 13,
+    "failed": 0,
+    "errors": 0,
+    "pass_rate": 1.0,
+    "tokens": {
+      "total": 10098292,
+      "prompt": 263,
+      "completion": 124095,
+      "cached": 9511028
+    },
+    "cost_usd": 7.493,
+    "arm": "skill"
+  },
+  "cases": [
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 211755,
+      "cost": 0.723839,
+      "agent": {
+        "duration_ms": 194714,
+        "timed_out": false,
+        "num_turns": 62,
+        "tokens": {
+          "total": 1251437,
+          "prompt": 34,
+          "completion": 11464,
+          "cached": 1208396,
+          "cache_write": 31543
+        },
+        "tool_calls": {
+          "Bash": 16,
+          "Read": 13,
+          "Skill": 1,
+          "Write": 9
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 186850,
+      "cost": 0.497914,
+      "agent": {
+        "duration_ms": 169164,
+        "timed_out": false,
+        "num_turns": 42,
+        "tokens": {
+          "total": 574405,
+          "prompt": 17,
+          "completion": 9689,
+          "cached": 532573,
+          "cache_write": 32126
+        },
+        "tool_calls": {
+          "Bash": 6,
+          "Read": 12,
+          "Skill": 1,
+          "Write": 6
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 189891,
+      "cost": 0.485736,
+      "agent": {
+        "duration_ms": 172953,
+        "timed_out": false,
+        "num_turns": 46,
+        "tokens": {
+          "total": 555562,
+          "prompt": 17,
+          "completion": 9439,
+          "cached": 514480,
+          "cache_write": 31626
+        },
+        "tool_calls": {
+          "Bash": 9,
+          "Read": 11,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 159812,
+      "cost": 0.487663,
+      "agent": {
+        "duration_ms": 143058,
+        "timed_out": false,
+        "num_turns": 41,
+        "tokens": {
+          "total": 631971,
+          "prompt": 19,
+          "completion": 8148,
+          "cached": 592533,
+          "cache_write": 31271
+        },
+        "tool_calls": {
+          "Bash": 4,
+          "Read": 12,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 144018,
+      "cost": 0.449994,
+      "agent": {
+        "duration_ms": 127002,
+        "timed_out": false,
+        "num_turns": 38,
+        "tokens": {
+          "total": 541618,
+          "prompt": 17,
+          "completion": 7524,
+          "cached": 503049,
+          "cache_write": 31028
+        },
+        "tool_calls": {
+          "Bash": 5,
+          "Read": 12,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 197797,
+      "cost": 0.579586,
+      "agent": {
+        "duration_ms": 180923,
+        "timed_out": false,
+        "num_turns": 50,
+        "tokens": {
+          "total": 780314,
+          "prompt": 22,
+          "completion": 10502,
+          "cached": 736272,
+          "cache_write": 33518
+        },
+        "tool_calls": {
+          "Bash": 8,
+          "Glob": 2,
+          "Read": 13,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 152268,
+      "cost": 0.42142,
+      "agent": {
+        "duration_ms": 135455,
+        "timed_out": false,
+        "num_turns": 40,
+        "tokens": {
+          "total": 433776,
+          "prompt": 14,
+          "completion": 7934,
+          "cached": 395193,
+          "cache_write": 30635
+        },
+        "tool_calls": {
+          "Bash": 5,
+          "Read": 11,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 128429,
+      "cost": 0.357292,
+      "agent": {
+        "duration_ms": 111264,
+        "timed_out": false,
+        "num_turns": 34,
+        "tokens": {
+          "total": 369586,
+          "prompt": 13,
+          "completion": 6945,
+          "cached": 337314,
+          "cache_write": 25314
+        },
+        "tool_calls": {
+          "Bash": 4,
+          "Read": 11,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 158575,
+      "cost": 0.449379,
+      "agent": {
+        "duration_ms": 141579,
+        "timed_out": false,
+        "num_turns": 40,
+        "tokens": {
+          "total": 487912,
+          "prompt": 15,
+          "completion": 8337,
+          "cached": 447909,
+          "cache_write": 31651
+        },
+        "tool_calls": {
+          "Bash": 7,
+          "Read": 11,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 174492,
+      "cost": 0.529287,
+      "agent": {
+        "duration_ms": 157736,
+        "timed_out": false,
+        "num_turns": 47,
+        "tokens": {
+          "total": 703797,
+          "prompt": 21,
+          "completion": 9347,
+          "cached": 662729,
+          "cache_write": 31700
+        },
+        "tool_calls": {
+          "Bash": 11,
+          "Read": 11,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "onboard-sdk-repo \u2014 repo automation for a working SDK (no LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 156295,
+      "cost": 0.43515,
+      "agent": {
+        "duration_ms": 139109,
+        "timed_out": false,
+        "num_turns": 39,
+        "tokens": {
+          "total": 437778,
+          "prompt": 14,
+          "completion": 8328,
+          "cached": 397619,
+          "cache_write": 31817
+        },
+        "tool_calls": {
+          "Bash": 5,
+          "Read": 11,
+          "Skill": 1,
+          "Write": 7
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "design-pack-mini \u2014 design + generate + sdkcraft pack for a local tool",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 342005,
+      "cost": 1.084529,
+      "agent": {
+        "duration_ms": 324904,
+        "timed_out": false,
+        "num_turns": 63,
+        "tokens": {
+          "total": 1687447,
+          "prompt": 28,
+          "completion": 14433,
+          "cached": 1608766,
+          "cache_write": 64220
+        },
+        "tool_calls": {
+          "Bash": 11,
+          "Edit": 2,
+          "Read": 20,
+          "Skill": 1,
+          "Write": 6
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "try-verify \u2014 fix a defective SDK, then prove it via try + launch (real LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 530138,
+      "cost": 0.991172,
+      "agent": {
+        "duration_ms": 498972,
+        "timed_out": false,
+        "num_turns": 69,
+        "tokens": {
+          "total": 1642689,
+          "prompt": 32,
+          "completion": 12005,
+          "cached": 1574195,
+          "cache_write": 56457
+        },
+        "tool_calls": {
+          "Bash": 20,
+          "Edit": 1,
+          "Glob": 1,
+          "Read": 11,
+          "Skill": 1,
+          "Write": 1
+        },
+        "skills": [
+          "design-sdk",
+          "use-workshop"
+        ]
+      }
+    }
+  ]
+}

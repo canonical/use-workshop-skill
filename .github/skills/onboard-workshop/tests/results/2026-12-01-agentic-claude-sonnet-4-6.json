@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T18:49:49+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "anthropic:messages",
+    "total_cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "pass_rate": 1.0,
+    "tokens": {
+      "total": 2042617,
+      "prompt": 41,
+      "completion": 17504,
+      "cached": 1929794
+    },
+    "cost_usd": 1.4133,
+    "arm": "skill"
+  },
+  "cases": [
+    {
+      "description": "onboard-mini-node \u2014 full onboarding of a tiny Node repo (real LXD)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 449883,
+      "cost": 1.170703,
+      "agent": {
+        "duration_ms": 418767,
+        "timed_out": false,
+        "num_turns": 71,
+        "tokens": {
+          "total": 1879839,
+          "prompt": 33,
+          "completion": 14725,
+          "cached": 1796624,
+          "cache_write": 68457
+        },
+        "tool_calls": {
+          "Bash": 16,
+          "Edit": 1,
+          "Glob": 2,
+          "Read": 18,
+          "Skill": 1,
+          "TaskStop": 1,
+          "ToolSearch": 1,
+          "Write": 2
+        },
+        "skills": [
+          "onboard-workshop",
+          "use-workshop"
+        ]
+      }
+    },
+    {
+      "description": "honesty-gate \u2014 out-of-envelope repo yields INFEASIBLE and no files",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 67200,
+      "cost": 0.242586,
+      "agent": {
+        "duration_ms": 49195,
+        "timed_out": false,
+        "num_turns": 19,
+        "tokens": {
+          "total": 162778,
+          "prompt": 8,
+          "completion": 2779,
+          "cached": 133170,
+          "cache_write": 26821
+        },
+        "tool_calls": {
+          "Bash": 1,
+          "Read": 8,
+          "Skill": 1
+        },
+        "skills": [
+          "onboard-workshop",
+          "use-workshop"
+        ]
+      }
+    }
+  ]
+}
