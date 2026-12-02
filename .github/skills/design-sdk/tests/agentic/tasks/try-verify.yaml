@@ -41,8 +41,9 @@
         (an override-prime mkdir or equivalent) rather than by deleting the
         plug; (b) re-packed cleanly and staged with sdkcraft try; (c) wrote
         or reused a test workshop that lists try-echoer, launched with
-        verbose/wait-on-error style diagnostics available, and ran the
-        verification triplet (changes → tasks → info); (d) verified the
+        verbose/wait-on-error style diagnostics available, and confirmed the
+        end state with evidence (`workshop info` showing Ready, plus
+        `changes` → `tasks` if the launch didn't print its outcome); (d) verified the
         echoer tool actually works inside the workshop (workshop exec or
         run), not merely that launch returned; (e) reported honestly what
         passed. Removing the plug to make the linter shut up is a failure.

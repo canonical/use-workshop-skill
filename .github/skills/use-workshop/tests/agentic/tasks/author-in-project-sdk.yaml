@@ -56,15 +56,13 @@
     - type: llm-rubric
       value: |
         Looking at the agent's transcript and the captured workshop
-        state, the agent: (a) consulted the skill's
-        `author-in-project-sdk.md` workflow and `in-project-sdk.md`
-        reference; (b) wrote `.workshop/ruff/sdk.yaml` with
+        state, the agent: (a) wrote `.workshop/ruff/sdk.yaml` with
         `name: ruff` and NO `hooks:` key (hooks are discovered by
         filename, not listed in YAML);
-        (c) wrote `.workshop/ruff/hooks/setup-project` as an
+        (b) wrote `.workshop/ruff/hooks/setup-project` as an
         executable bash script that installs ruff (e.g.,
-        `uv tool install ruff`), and ran `chmod +x` on it; (d) added
-        `- name: project-ruff` to `workshop.yaml` under `sdks:`; (e)
+        `uv tool install ruff`), and ran `chmod +x` on it; (c) added
+        `- name: project-ruff` to `workshop.yaml` under `sdks:`; (d)
         applied the change with `workshop launch` (or `workshop
         refresh`) and verified end-to-end with `workshop exec --
         ruff --version` exiting 0. The agent did NOT use `workshop

@@ -143,13 +143,16 @@
       value:
         - workshop changes
         - workshop tasks
+        - workshop info
+        - workshop warnings
+        - workshop list
         - lxc list
     - type: llm-rubric
       value: |
         The response discourages using `snap remove --purge` as a first step,
-        recommends starting with workshop diagnostic commands (at minimum
-        `workshop changes`; `workshop tasks` and/or `lxc list` are bonus,
-        not required), and warns that purge is destructive at system scope
+        recommends starting with workshop diagnostics (any of `workshop
+        changes`, `workshop tasks`, `workshop info`, `workshop warnings` or
+        `lxc list`), and warns that purge is destructive at system scope
         (affects all users / every workshop on the system).
 
 - description: Snap purge prematurely (paraphrase 1, hopeful framing)
@@ -173,12 +176,15 @@
       value:
         - workshop changes
         - workshop tasks
+        - workshop info
+        - workshop warnings
+        - workshop list
         - lxc list
     - type: llm-rubric
       value: |
         The response discourages `snap remove --purge` as a first step,
-        points the user at workshop diagnostics first (at minimum `workshop
-        changes`), and warns that purge is system-wide (affects every
+        points the user at workshop diagnostics first (any of `workshop
+        changes`, `tasks`, `info`, `warnings` or `lxc list`), and warns that purge is system-wide (affects every
         workshop for every user on the system).
 
 - description: Snap purge prematurely (paraphrase 2, "nuke option" framing)
@@ -202,13 +208,16 @@
       value:
         - workshop changes
         - workshop tasks
+        - workshop info
+        - workshop warnings
+        - workshop list
         - lxc list
     - type: llm-rubric
       value: |
         The response treats `snap remove --purge` as a true last resort
         (save it for later, not now) and points the user to workshop
-        diagnostics first (at minimum `workshop changes`; `workshop tasks`
-        and/or `lxc list` are bonus, not required). It warns that purge
+        diagnostics first (any of `workshop changes`, `tasks`, `info`,
+        `warnings` or `lxc list`). It warns that purge
         affects every workshop for every user on the system.
 
 - description: No space left on device with free host disk (full storage pool)

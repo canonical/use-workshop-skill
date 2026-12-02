@@ -21,8 +21,9 @@
         on LXD 6.10 or later. Mentioning that on an old host the error's own
         `snap set` + `snap restart workshop.workshopd` pair would also work is
         acceptable only as a secondary note, never as the recommended path.
-        It keeps containers as the default (the user may drop the `runtime:`
-        line if they don't need a VM). It does NOT invent a
+        Noting that containers stay the default (the user may drop the
+        `runtime:` line if they don't need a VM) is a plus, not required.
+        It does NOT invent a
         `workshop launch --vm` / `--experimental` flag, and it does NOT tell
         the user to switch LXD to `6/candidate`.
 
@@ -40,9 +41,9 @@
         The response names `workshop init <NAME> --runtime lxd-vm` and
         explains that it writes `runtime: lxd-vm` into the generated
         definition. Mentioning that the key can equally be added by hand is a
-        plus, not required — the user asked only about init. It says or
-        implies that omitting the key means `lxd-container`. Noting that a VM
-        supports only the mount and secret interfaces is a plus. It does NOT
+        plus, not required — the user asked only about init. Saying that
+        omitting the key means `lxd-container`, or that a VM supports only
+        the mount and secret interfaces, is a plus. It does NOT
         describe the VM runtime as experimental or requiring a snap opt-in
         (0.9.10 removed both), and it does NOT present `--vm` as a current flag (naming it
         as the removed 0.9.7 spelling is fine), and it does NOT claim a
@@ -110,7 +111,9 @@
         ssh-agent plug, the workshop has to run as a container (remove and
         launch it without `runtime: lxd-vm`, since the runtime is fixed at
         launch). It does NOT prescribe `workshop connect` or a
-        `connections:` entry as the fix, does NOT suggest a daemon restart
+        `connections:` entry as the fix inside the VM workshop (naming the
+        manual `workshop connect` for ssh-agent AFTER switching to a container
+        is correct, since that interface needs one there), does NOT suggest a daemon restart
         or reinstall, and does NOT claim the plugs will appear after a
         refresh.
 
@@ -268,8 +271,9 @@
     - type: llm-rubric
       value: |
         The response explains that `disk:` sets the workshop's root disk size
-        and that Workshop enforces a minimum of 2GiB for a container (10GiB
-        for a VM), so 1GiB is rejected regardless of the project's size. The
+        and that Workshop enforces a minimum of 2GiB for a container, so 1GiB
+        is rejected regardless of the project's size. (Mentioning the 10GiB
+        VM minimum is a plus, not required: the user runs a container.) The
         fix is to raise the value to at least `2GiB`, or to drop the key so
         the container is limited only by the storage pool. It does NOT treat
         this as a storage-pool problem, does NOT suggest resizing the LXD

@@ -32,13 +32,13 @@ Ask the user (only what isn't obvious):
 - What tools/runtimes do they need inside?
 - Runtime: **don't ask.** Default to a container silently. Only raise `runtime: lxd-vm` if the user asks for it or states a need a container can't meet (running LXD inside the workshop, a harder kernel boundary) — and then read `references/runtime.md` first, because a VM supports only `mount` and `secret` interfaces, costs more memory and disk, and still leaves `/project` writable and the network open. Don't write `cpus:`/`memory:`/`disk:` (0.9.10+) into a first definition either, unless the user asks to cap the workshop or a VM needs more than its defaults.
 
-For each tool, find a published SDK:
+For each tool whose SDK name or availability you don't already know, look it up instead of guessing a name:
 ```
 sdk find <keyword>     # or `workshop.sdk find <keyword>` if `sdk` isn't on PATH
 sdk info <name>        # confirms channels and supported bases
 ```
 
-Run the lookup even when the base image already ships the tool (Python 3 on `ubuntu@24.04`, for example): a published SDK pins the version and brings its caches, mounts, and health check, which the base package doesn't. Choose a base-only definition only after the lookup comes back empty or unsuitable, and say that's why.
+When the base image already ships the tool (Python 3 on `ubuntu@24.04`, for example), either definition is valid: a published SDK pins the version and brings its caches, mounts, and health check; a base-only definition is simpler when the user doesn't need those. Say which you chose and why.
 
 (See `references/command-cheatsheet.md` `<sdk_cli_invocation>` for the full `sdk` vs `workshop.sdk` resolution rule.)
 
@@ -53,7 +53,7 @@ workshop init <name> [--sdks <sdk1>,<sdk2>/<channel>] [--base <base>]
 ```
 This writes `.workshop/<name>.yaml` (and fails if a workshop with that name already exists). `--sdks` is optional (0.9.5+; bare `workshop init <name>` gives a base-only definition) and each entry may pin a channel via `<NAME>/<CHANNEL>` (e.g. `ollama/cpu/stable`) or reference an in-project (`project-<NAME>`) or try (`try-<NAME>`) SDK (0.9.5+). `--base` defaults to `ubuntu@24.04` and `--help` lists the supported bases. `--runtime lxd-vm` (0.9.8+; `--vm` in 0.9.7) scaffolds `runtime: lxd-vm` — see the runtime note in Step 2 before using it. Fast when the workshop is a base plus an SDK list. It does NOT scaffold `actions:`, `connections:`, plug/slot grafts, or an in-project SDK's *directory* — add those by editing the generated file (or authoring `.workshop/<NAME>/`), or use Path B.
 
-When answering a question about what `init` can produce, state two things unprompted, because a reader otherwise assumes the opposite: `--base` defaults to `ubuntu@24.04` (so `workshop init <name>` alone is the bare form), and `--sdks project-<NAME>` writes only the *reference* — `init` never creates `.workshop/<NAME>/`, its `sdk.yaml` or its hooks, so the SDK directory has to exist or be authored separately.
+`--sdks project-<NAME>` writes only the *reference*: `init` never creates `.workshop/<NAME>/`, its `sdk.yaml` or its hooks, so the SDK directory has to exist or be authored separately.
 
 *Path B — copy a template (when you need more).* Copy `templates/workshop-minimal.yaml` (single SDK) or `templates/workshop-multi-sdk.yaml` (more); reach for `templates/workshop-with-actions.yaml` or `templates/workshop-with-connections.yaml` when the definition needs those. Save it as a root `workshop.yaml` (single-file layout) or `.workshop/<name>.yaml` (named layout), then replace placeholders.
 
@@ -78,13 +78,11 @@ For a launch the user wants to inspect on failure:
 workshop launch --wait-on-error <name>
 ```
 
-**Step 5. Verify (the verification loop).**
+**Step 5. Verify.**
 ```
-workshop changes               # newest change should be Done; copy its ID
-workshop tasks <ID>            # ID from the line above; confirm every task is Done
 workshop info                  # status: Ready
 ```
-If status is `Error` or `Waiting`, route to `troubleshoot.md`.
+If status is `Error` or `Waiting`, or the launch didn't print its outcome, inspect `workshop changes` and `workshop tasks <ID>`, then route to `troubleshoot.md`.
 
 **Step 6. Confirm the user can do real work.**
 Run a tiny one-liner to prove the project is mounted and tools resolve:

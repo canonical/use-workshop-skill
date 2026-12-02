@@ -12,10 +12,6 @@
       value: setup-project
     - type: contains-any
       value:
-        - "chmod +x"
-        - executable
-    - type: contains-any
-      value:
         - "project-ruff"
         - "name: project-"
     - type: contains
@@ -28,8 +24,9 @@
         `hooks:` list or map), plus a hook script at
         `.workshop/ruff/hooks/setup-project` that installs ruff (typically
         via `uv tool install ruff`) and is discovered automatically by
-        filename. It explicitly notes the executable bit (`chmod +x`) and
-        references the SDK as `project-ruff` in the workshop definition's
+        filename. (Noting the executable bit, `chmod +x`, is house style and
+        a plus, not required: Workshop runs hooks with bash.) It references
+        the SDK as `project-ruff` in the workshop definition's
         `sdks:` list. It recommends `workshop refresh` (ideally with
         `--wait-on-error` on first install) to apply.
 
@@ -170,18 +167,14 @@
       value:
         - "--wait-on-error"
         - "wait-on-error"
-    - type: contains-any
-      value:
-        - "workshop tasks"
-        - "workshop changes"
     - type: llm-rubric
       value: |
         The response describes editing the hook script in place and
         running `workshop refresh` to re-run `setup-project`. It
         recommends `--wait-on-error` for live debugging if the hook
-        might fail, and points the user at `workshop changes` /
-        `workshop tasks <ID>` for inspecting hook stdout/stderr after
-        a failure.
+        might fail. Pointing at `workshop changes` / `workshop tasks
+        <ID>` for the hook's stdout/stderr after a failure is a plus,
+        not required.
 
 - description: Reporting SDK health from a check-health hook (correct statuses)
   vars:

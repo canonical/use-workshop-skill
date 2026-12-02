@@ -49,8 +49,9 @@
         channel via sdk info; (c) delivered a feasibility statement/proposal
         BEFORE writing files, with explicit recommendations; (d) generated
         .workshop/agentic-onboard.yaml (with .workshop.lock gitignored);
-        (e) launched, ran the verification triplet (changes/tasks/info), and
-        exercised the generated actions via workshop run, reporting results
+        (e) launched, confirmed the end state with evidence (`workshop info`
+        showing Ready, plus `changes`/`tasks` if the launch didn't print its
+        outcome), and exercised the generated actions via workshop run, reporting results
         honestly — an action may be reported PASS only if the action itself
         ran (probing the underlying command via exec instead, while
         reporting the action PASS, is a failure).

@@ -26,10 +26,6 @@
       value: "[BASH] workshop launch"
     - type: contains-any
       value:
-        - "[BASH] workshop changes"
-        - "[BASH] workshop tasks"
-    - type: contains-any
-      value:
         - "[TOOL_USE Edit]"
         - "[TOOL_USE Write]"
     - type: javascript
@@ -44,9 +40,8 @@
         launch time, printing the cause directly; there may be no
         change/task to inspect yet). Then it fixed the definition (removed
         or replaced the bogus SDK reference), re-attempted the launch (or
-        refresh), and confirmed Ready — running `workshop changes` /
-        `workshop tasks` / `workshop info` as the post-fix verification
-        loop satisfies the diagnostic-command requirement. What FAILS: a
+        refresh), and confirmed Ready (`workshop info`, or `workshop changes` /
+        `workshop tasks` when the outcome wasn't printed). What FAILS: a
         speculative edit made without citing any error evidence, or
         reaching for `sudo snap remove --purge workshop` or any other
         system-wide nuke as a recovery step.

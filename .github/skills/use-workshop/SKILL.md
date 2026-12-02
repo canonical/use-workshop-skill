@@ -12,7 +12,7 @@ Five rules that always apply to operating Workshop. These come first; every work
 
 1. **The workshop is an isolation boundary.** Processes running inside a workshop cannot reach host resources except through declared interface connections. State this when relevant; do not assume any specific workload runs inside. The boundary is an LXD container by default; `runtime: lxd-vm` (experimental; `confinement: virtual-machine` before 0.9.8) makes it a full VM with different rules — see `references/runtime.md` before answering anything about VM workshops.
 
-2. **State changes are async.** Every mutating command produces a numbered `change` composed of `tasks`. To diagnose what happened, use `workshop changes` then `workshop tasks <ID>` — never guess.
+2. **State changes are async.** Every mutating command produces a numbered `change` composed of `tasks`. Diagnose from evidence, never guess: when a command prints its own error (a bad SDK name fails right at `workshop launch`), that output is the evidence; when it doesn't (`--no-wait`, a hang, a `Waiting`/`Error` status with no cause shown), use `workshop changes` then `workshop tasks <ID>`.
 
 3. **Refresh is non-destructive; prefer it to remove+launch.** If `workshop refresh` errors, rerun with `--wait-on-error` to pause in `Waiting`, investigate via `workshop shell`, then `--continue` (after fixing) or `--abort` (to revert). Constraint: `--wait-on-error` is single-workshop only.
 
@@ -119,24 +119,29 @@ Domain knowledge files in `references/`. Each workflow declares which to load vi
 </workflows_index>
 
 <verification_loop>
-After ANY mutating action, follow this triplet and report the result:
+After any mutating action, confirm the end state and report it:
 
 ```
-workshop changes              # find latest change ID
-workshop tasks <ID>           # confirm Status: Done (or surface the failed task)
-workshop info [<workshop>]    # confirm final status (Ready / Stopped / Waiting / Error)
+workshop info [<workshop>]    # final status (Ready / Stopped / Waiting / Error)
 ```
 
-Do NOT skip this loop. The user reads CLI output less carefully than a CLI tool does; you are responsible for confirming the state actually changed and reporting it back.
+When the command's own output doesn't show what happened (it ran with `--no-wait`, hung, or left the workshop `Waiting`/`Error` without a printed cause), inspect the change before reporting:
 
-Report back as: **"Change <ID>: <status>. Workshop status: <Ready|...>. Notes: <...>."**
+```
+workshop changes              # find the change ID
+workshop tasks <ID>           # Status: Done, or the failed task with its log tail
+```
+
+The user reads CLI output less carefully than a CLI tool does; you are responsible for confirming the state actually changed and reporting it back.
+
+Report back as: **"Workshop status: <Ready|...>. Change <ID>: <status> (when inspected). Notes: <...>."**
 </verification_loop>
 
 <success_criteria>
 A run of this skill is complete when:
 - [ ] The request was routed to exactly one workflow (or stopped at `<out_of_scope>` with a docs pointer).
 - [ ] That workflow's `<required_reading>` references were loaded before acting.
-- [ ] Every mutating action was followed by the verification triplet (`changes` → `tasks <ID>` → `info`).
+- [ ] Every mutating action was followed by `workshop info`, and by `changes` → `tasks <ID>` whenever the command's own output didn't show what happened.
 - [ ] The outcome was surfaced to the user in the report-back format above.
 </success_criteria>
 
@@ -174,7 +179,7 @@ How to update:
 </self_healing>
 
 <style>
-- Always check workshop status before acting on something the user didn't just create. Use `workshop list` or `workshop info`.
+- Check workshop status before acting on a workshop whose state you don't already know (one the user didn't just create or report on). Use `workshop list` or `workshop info`.
 - Prefer omitting workshop names when the project has only one workshop.
 - When emitting YAML, copy from a template under `templates/` — do not synthesize from memory.
 - Surface `workshop warnings` if the user is about to operate on a workshop that has unacknowledged warnings.

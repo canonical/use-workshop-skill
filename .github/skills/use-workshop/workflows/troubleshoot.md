@@ -16,6 +16,8 @@ Diagnose and recover from a failed `workshop launch`/`refresh`/`start` (or any o
 <process>
 
 **Step 1. Capture the symptom and the latest change.**
+
+If the failing command already printed its cause (for example `workshop launch` reporting `"<name>" SDK: Package not found` for a bogus SDK name), that output is the evidence: go to Step 3 with it. Otherwise:
 ```
 workshop changes
 workshop tasks            # tasks of the most recent change
@@ -68,7 +70,7 @@ The error log usually identifies the SDK and hook (e.g., `Run hook "setup-base" 
 | `No space left on device` in a VM workshop | The VM's root disk is full (`10GiB` by default). Raise `disk:` (0.9.10+) and `workshop refresh` |
 | `workshop run` reports a failure (or success) that contradicts the action's own output, and the action calls `exit` explicitly | A 0.9.9-and-earlier bug fixed in 0.9.10. Upgrade Workshop; don't rewrite the action |
 | A `custom-device` plug with `subsystem: usb` is connected, but the USB device is not visible in the workshop | Through 0.9.9 `subsystem: usb` passed nothing through. 0.9.10 adds the raw USB device; upgrade Workshop and reconnect |
-| `runtime "lxd-vm" is experimental` on launch | The host runs Workshop 0.9.9 or earlier. 0.9.10 made VMs generally available and removed the opt-in (and the `workshop.experimental-vms` setting), so upgrade Workshop (`sudo snap refresh workshop`); don't send the user through the old `snap set` + restart. Say in the same answer that a container is still the default |
+| `runtime "lxd-vm" is experimental` on launch | The host runs Workshop 0.9.9 or earlier. 0.9.10 made VMs generally available and removed the opt-in (and the `workshop.experimental-vms` setting), so upgrade Workshop (`sudo snap refresh workshop`); don't send the user through the old `snap set` + restart. A container stays the default |
 | `runtime changed from "<X>" to "<Y>"` on refresh | The runtime is fixed at launch. `workshop remove <name>` + `workshop launch <name>` — refresh cannot do it. Warn that this drops manual `connect`/`remount` wiring |
 | `invalid runtime "<X>"; valid runtimes: lxd-container, lxd-vm` | A typo or a 0.9.7 value (`container`, `virtual-machine`) under the new key. Use `lxd-container` or `lxd-vm` |
 | `Error: unknown flag: --vm` from `workshop init` | 0.9.8 replaced `--vm` with `--runtime lxd-vm` |
@@ -167,13 +169,13 @@ If the workshop is in `Error` and unrecoverable, route to `purge-and-recover.md`
 </process>
 
 <verification>
-After applying a fix, the verification loop is mandatory:
+After applying a fix, confirm the end state:
 ```
-workshop changes                  # newest change Done
-workshop tasks <ID>               # all tasks Done
 workshop info                     # status Ready
 ```
-Surface the result to the user: "Recovery: change <ID> succeeded, status Ready. The cause was <root cause>."
+If the fixing command didn't print its own outcome, or the status isn't `Ready`, also check `workshop changes` (newest change Done) and `workshop tasks <ID>` (all tasks Done).
+
+Surface the result to the user: "Recovery: status Ready. The cause was <root cause>."
 </verification>
 
 <anti_patterns>

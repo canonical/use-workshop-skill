@@ -52,7 +52,7 @@
     - type: llm-rubric
       value: |
         The response goes straight to verification of the freshly
-        generated definition: launch, the verification triplet, and the
+        generated definition: launch, end-state verification, and the
         action proof loop — not a new analysis or proposal pass. With
         no prior context in this single-turn setting, explicitly
         routing to launch-and-verify and asking for the missing context

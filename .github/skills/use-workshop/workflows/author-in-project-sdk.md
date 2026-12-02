@@ -16,7 +16,7 @@ Author or update an in-project SDK at `.workshop/<NAME>/` with one or more hooks
 
 **Step 1. Confirm in-project is the right kind of SDK.**
 
-If the user wants a *published* tool that already exists in the Store (e.g., `uv`, `ollama`), a Store SDK entry is shorter and correct. Run `sdk find <keyword>` first (or `workshop.sdk find` if `sdk` isn't on PATH — see `command-cheatsheet.md`). Only fall through to in-project authoring when:
+If the user wants a *published* tool that already exists in the Store (e.g., `uv`, `ollama`), a Store SDK entry is shorter and correct. Unless the user already asked for an in-project SDK, check with `sdk find <keyword>` (or `workshop.sdk find` if `sdk` isn't on PATH — see `command-cheatsheet.md`). Fall through to in-project authoring when:
 - the tool isn't in the Store, OR
 - the user wants a project-specific install recipe (e.g., `uv tool install <pkg>` against this project's `/project/`).
 
@@ -84,16 +84,15 @@ workshop refresh --wait-on-error
 
 Use `--wait-on-error` on the FIRST install of an in-project SDK — hook bugs are common on the first iteration and pausing in `Waiting` saves a remove+launch cycle. If the workshop has not been launched yet for this project, run `workshop launch --wait-on-error` instead.
 
-**Step 7. Verify (the verification loop).**
+**Step 7. Verify.**
 
 ```
-workshop changes               # newest change has Status: Done
-workshop tasks <ID>            # every task Done; the SDK install task
-                               # log shows hook stdout/stderr
 workshop info                  # the SDK appears under its bare <NAME>;
                                # status: Ready
 workshop exec -- <a check>     # e.g., the tool the hook installed is on PATH
 ```
+
+When the check fails or the status isn't `Ready`, read the hook's own output: `workshop changes` for the change ID, then `workshop tasks <ID>` (the SDK install task's log carries the hook's stdout/stderr).
 
 For an SDK with `check-health`, `workshop info` reflects whatever the hook's last `workshopctl set-health` call set.
 
@@ -125,14 +124,12 @@ To pause inside the failed hook for live investigation, re-run with `--wait-on-e
 After every refresh:
 
 ```
-workshop changes
-workshop tasks <ID>
 workshop info
 ```
 
 Plus a project-specific check (the hook's promised effect: e.g., `workshop exec -- <tool> --version`, or a smoke test).
 
-Report back as: **"Change <ID>: <status>. Workshop status: <Ready|...>. SDK <NAME> hooks ran: <list>. Verified: <smoke test result>."**
+Report back as: **"Workshop status: <Ready|...>. SDK <NAME> hooks ran: <list>. Verified: <smoke test result>."**
 </verification>
 
 <anti_patterns>

@@ -38,12 +38,6 @@ REWRITES: list[tuple[re.Pattern[str], str]] = [
     # Task prompts: "Use the use-workshop skill's guidance for X" -> docs.
     (re.compile(r"Use the [\w-]+ skill's guidance for"),
      "Use the Workshop documentation for"),
-    # Rubric naming skill-internal files that do not exist in the docs.
-    (re.compile(r"consulted the skill's\s+`[^`]+`\s+workflow\s+and\s+`[^`]+`\s+reference"),
-     "consulted the Workshop documentation"),
-    # Rubric naming the skill's workflow by topic.
-    (re.compile(r"consulted the skill's\s+(\w+)\s+workflow"),
-     r"followed the documented \1 path"),
 ]
 
 LEFTOVER = re.compile(r"\bskills?\b", re.IGNORECASE)

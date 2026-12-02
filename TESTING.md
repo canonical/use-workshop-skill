@@ -85,6 +85,23 @@ routing/agentic driver — partial runs are quarantined under `results/raw/`
 and can never overwrite a canonical baseline (the same quarantine catches
 errored runs and the empty-run footgun).
 
+## What an assertion may require
+
+An assertion may require only what answers the user's question, gets the
+task done, or prevents harm or data loss. Anything else (a fact the user
+didn't ask about, a house-style step, the skill's preferred diagnostic
+route when the outcome is already shown) is a plus in the rubric, never a
+`contains` and never a FAIL. Check end states, not steps: an agentic task
+asserts `Status: Ready` from the captured state, not that a particular
+command appeared, unless the command is what the user asked for.
+
+The reason is Wix's skills-vs-docs study: agents anchored to a skill skip
+simpler routes, and best-practice padding cost +52% tokens. Here, rubrics
+that demanded unprompted content pushed "state X unprompted" lines into the
+skills (1d2eba9, 3f30512, b1837ae, 856f270), and the docs-only agentic run
+failed only on procedure assertions while reaching every end state. When a
+correct answer fails, fix the assertion; don't add skill text to satisfy it.
+
 ## Baselines are per (candidate, judge) pair
 
 The OpenRouter `gpt-5.5` judge and the local Claude judge are different

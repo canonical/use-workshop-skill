@@ -20,7 +20,7 @@ By default the CLI blocks until the change reaches `Done` or `Error`. With `--no
 3. `workshop tasks` (no ID) — lists tasks for the most recent change. Convenient right after a failed command.
 4. `workshop info` — current workshop status, useful to confirm whether the change auto-reverted (still `Ready`) or left the workshop `Error`/`Waiting`.
 
-Always use this triplet — `changes` → `tasks <ID>` → `info` — as the verification loop after any mutating action.
+After any mutating action, `info` confirms the end state. Add `changes` → `tasks <ID>` whenever the command's own output didn't show what happened: `--no-wait` runs, hangs, or a `Waiting`/`Error` status with no printed cause.
 </inspecting_changes>
 
 <wait_on_error_recovery>

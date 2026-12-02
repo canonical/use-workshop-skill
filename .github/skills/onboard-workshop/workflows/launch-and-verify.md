@@ -18,12 +18,12 @@ with the final onboarding report.
 
 **Step 1. Launch:** `workshop launch --wait-on-error <name>`.
 
-**Step 2. Verification triplet:**
+**Step 2. Verify the end state:**
 ```
-workshop changes              # newest change ID
-workshop tasks <ID>           # every task Done
 workshop info <name>          # Status: Ready
 ```
+If the launch didn't print its outcome, or the status isn't `Ready`, inspect
+`workshop changes` (newest change ID) and `workshop tasks <ID>`.
 `Error`/`Waiting` → investigate via `workshop shell`, fix (typically
 setup-base package list or a bad channel), `--continue`/`--abort`; deeper
 issues → `../use-workshop/workflows/troubleshoot.md`.
@@ -99,7 +99,9 @@ table:
 </process>
 
 <verification>
-- Triplet run after launch AND after every refresh performed while fixing.
+- End state confirmed with `workshop info` after launch AND after every
+  refresh performed while fixing (plus `changes`/`tasks` wherever the
+  command didn't print its outcome).
 - Every action appears in the proof table; no silent deletions from the
   definition to make the table green.
 </verification>
