@@ -18,12 +18,19 @@ the same judge):
    One `make update-docs-manifest` run in the sibling's tests dir refreshes
    both skills' ground truth.
 2. **Routing eval** (`make eval-routing`, $0 — claude CLI Sonnet candidate +
-   local judge): 62 promptfoo cases. The
+   local judge): 63 promptfoo cases. The
    bundle appends the borrowed sibling references (see
    `scripts/bundle-extras.txt`) so the eval simulates required reading being
    satisfied. `scenarios/skill-selection.yaml` overrides `vars.skill` with
    `skill-selection-context.md` (both skills' frontmatter only) — the
    automated guard on the two skills' description boundary.
+2b. **Realistic-loading lane** (`make eval-routing-realistic`, $0,
+   diagnostic, not a gate): the same scenarios, answered by an agent with
+   all three skills installed that loads them itself (Skill, Read, Glob,
+   Grep), graded on the final reply by the same judge. Frontmatter-only
+   `skill-selection.yaml` cases are left out: here every case starts from
+   the skill descriptions. `make eval-routing-compare` sets it beside the
+   gate per case, with the skills loaded and files read. See TESTING.md.
 3. **Reconstruction eval** (`make eval-reconstruction[-full]`, $0 on the
    subscription login, local-only): the guinea-pig harness — see
    `reconstruction/README.md`.

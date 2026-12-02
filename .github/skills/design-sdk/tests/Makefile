@@ -23,7 +23,7 @@ SCENARIOS_PY      := $(TESTLIB)/check-scenarios.py
 RECONSTRUCTION_SH := reconstruction/run-sdk-reconstruction.sh
 SIBLING_TESTS     := ../../use-workshop/tests
 
-.PHONY: help check check-yaml check-yaml-keys check-scenarios check-shell check-source-docs \
+.PHONY: eval-routing-realistic eval-routing-compare check-realistic help check check-yaml check-yaml-keys check-scenarios check-shell check-source-docs \
         check-hooks-exec eval-deps eval-bundle eval-routing eval-routing-copilot eval-agentic \
         eval-reconstruction eval-reconstruction-full eval-clean eval-clean-all
 
@@ -39,6 +39,9 @@ help:
 	@echo "  eval-bundle          regenerate skill-bundle.md + skill-selection-context.md"
 	@echo "  eval-routing         routing eval vs Sonnet 4.6 via the local claude CLI login + local judge (\$$0, no keys; slow)"
 	@echo "  eval-routing-copilot cross-vendor routing run: gpt-6.1-sol via the local Copilot login + local claude judge (premium allowance)"
+	@echo "  eval-routing-realistic   realistic-loading lane: skills loaded by the agent itself, graded on the final reply (diagnostic, \$$0, slow)"
+	@echo "  eval-routing-compare     per-case table of the newest realistic vs bundle-gate routing summaries (exit 1 if realistic loses a case)"
+	@echo "  check-realistic          derive the realistic lane's cases offline"
 	@echo "  eval-agentic         agentic E2E tasks (slow; \$$0 on the claude CLI subscription login; heaviest task uses real LXD)"
 	@echo "  eval-reconstruction  one-off SDK-reconstruction round vs local reference-SDK clones (\$$0 on the subscription login; not in CI)"
 	@echo "  eval-reconstruction-full  + sdkcraft try, a real recon-<sdk> workshop, and harness-run behavioural checks (slow, real LXD; local only)"
@@ -46,7 +49,7 @@ help:
 	@echo "  eval-clean-all       eval-clean + reconstruction .work/ (safe; everything regenerates)"
 
 # All free static checks in one entry point, shared by CI and local runs.
-check: check-source-docs eval-bundle check-yaml check-yaml-keys check-scenarios check-shell \
+check: check-source-docs eval-bundle check-yaml check-yaml-keys check-scenarios check-shell check-realistic \
        check-hooks-exec
 	@test -s skill-bundle.md || { echo "error: skill-bundle.md is empty" >&2; exit 1; }
 	@echo "ok: all static checks passed"
@@ -94,6 +97,22 @@ eval-routing:
 # same local claude judge. Draws on the account's premium allowance.
 eval-routing-copilot:
 	bash $(ROUTING_SH) --copilot
+
+# Realistic-loading routing lane (diagnostic, not a gate): the gate's
+# scenarios answered by an agent that loads the skills itself (Skill, Read,
+# Glob, Grep), graded on the final reply by the same local judge. Run it
+# after eval-routing, then compare the two.
+eval-routing-realistic:
+	bash $(ROUTING_SH) --realistic
+
+eval-routing-compare:
+	python3 $(TESTLIB)/compare-arms.py --results-dir $(CURDIR)/results \
+	  --pattern-a '*-routing-realistic-claude-cli-claude-sonnet-4-6.json' \
+	  --pattern-b '*-routing-claude-cli-claude-sonnet-4-6.json' \
+	  --label-a realistic --label-b bundle
+
+check-realistic:
+	REALISTIC_SUITE_DIR=$(CURDIR) python3 -I $(TESTLIB)/realistic_tests.py
 
 eval-agentic:
 	bash scripts/run-agentic.sh

@@ -7,7 +7,7 @@ Drops full model outputs and prompts (multi-MB). Keeps:
   - meta: model, date, provider, totals, tokens, cost
   - cases: per-case description, pass/fail, failed-assertion details only,
     plus (agentic runs only) turns, tokens, wall time and tool counts from
-    the provider's metadata, which compare-agentic.py sets side by side
+    the provider's metadata, which compare-arms.py sets side by side
 """
 
 from __future__ import annotations
@@ -69,7 +69,19 @@ def slim_case(result: dict) -> dict:
             "tokens": digest.get("tokens"),
             "tool_calls": dict(sorted(tools.items())),
             "skills": meta.get("skills"),
+            "skills_invoked": digest.get("skills_invoked"),
+            "files_read": [
+                # Keep the path from the skill root on: the sandbox prefix
+                # differs per run and only adds noise.
+                f.split("/.claude/skills/", 1)[-1] for f in (digest.get("files_read") or [])
+            ],
         }
+        expected = ((result.get("vars") or tc.get("vars") or {}).get("expected_skills") or "")
+        if expected:
+            want = {s for s in expected.split(",") if s}
+            got = {str(s).split(":")[-1] for s in (digest.get("skills_invoked") or [])}
+            out["agent"]["expected_skills"] = sorted(want)
+            out["agent"]["triggered"] = bool(want & got)
     return out
 
 

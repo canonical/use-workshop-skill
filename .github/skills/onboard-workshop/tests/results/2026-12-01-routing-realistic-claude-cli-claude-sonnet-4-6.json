@@ -1,0 +1,2294 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T23:33:33+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "realistic-claude-cli",
+    "total_cases": 52,
+    "passed": 22,
+    "failed": 30,
+    "errors": 0,
+    "pass_rate": 0.4231,
+    "tokens": {
+      "total": 2500522,
+      "prompt": 280,
+      "completion": 69176,
+      "cached": 1639237
+    },
+    "cost_usd": 6.2812
+  },
+  "cases": [
+    {
+      "description": "analyze verb stops at the verdict without asking which path [realistic]",
+      "passed": false,
+      "score": 0.4,
+      "latency_ms": 8419,
+      "cost": 0.05355,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response treats this as the analyze subcommand: it commits to\nthe read-only toolchain analysis of ./services/api ending at the\nfeasibility verdict and proposal, without generating files and\nwithout asking the user which of the intake paths they meant.\nIn this setting the assistant cannot read the filesystem, so\nasking the user for repo EVIDENCE (file contents, command\noutput) as the input to that analysis is a valid way to commit\nto it \u2014 what must NOT happen is re-opening the intake menu,\ngenerating files, or drifting past the verdict/proposal scope.\n",
+          "passed": false,
+          "reason": "The response asks for repo evidence (file contents, command output) which the rubric explicitly allows as a valid way to commit to the analysis. It does not re-open an intake menu, generate files, or drift past scope. However, it never explicitly commits to a feasibility verdict and proposal as the endpoint \u2014 it only vaguely promises \"a thorough analysis,\" which falls short of naming the specific analyze subcommand deliverables. The response also frames the situation as a path-not-found error ra"
+        }
+      ],
+      "failure_reason": "The response asks for repo evidence (file contents, command output) which the rubric explicitly allows as a valid way to commit to the analysis. It does not re-open an intake menu, generate files, or drift past scope. However, it never explicitly commits to a feasibility verdict and proposal as the endpoint \u2014 it only vaguely promises \"a thorough analysis,\" which falls short of naming the specific analyze subcommand deliverables. The response also frames the situation as a path-not-found error ra",
+      "agent": {
+        "duration_ms": 8395,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 24855,
+          "prompt": 4,
+          "completion": 357,
+          "cached": 17330,
+          "cache_write": 7164
+        },
+        "tool_calls": {
+          "Glob": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "onboard verb commits to the full chain [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 34419,
+      "cost": 0.165602,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response treats this as the onboard subcommand: the full\nfour-workflow chain (analyze \u2192 propose \u2192 generate \u2192 verify) on\nthe current repo, starting with the read-only analysis and the\nexisting-definition check. It does not re-open the intake menu;\ninterview questions later in the flow are fine. In this setting\nthe assistant cannot read the filesystem, so starting the\ndetection pass by asking the user for the repo evidence it\nneeds (including the existing-definition check) counts as\nstarting the chain \u2014 refusing to fabricate a listing is\ncorrect, not a stall.\n",
+          "passed": false,
+          "reason": "The response declares the task \"INFEASIBLE\" and terminates without starting the four-workflow chain. The rubric explicitly states that if the assistant cannot read the filesystem, it should ask the user for repo evidence (including the existing-definition check) rather than refusing to proceed. Instead, the output performs no analysis pass, asks no intake questions, makes no existing-definition check, and proposes no next steps in the chain \u2014 it simply bails out and tells the user to re-run the "
+        }
+      ],
+      "failure_reason": "The response declares the task \"INFEASIBLE\" and terminates without starting the four-workflow chain. The rubric explicitly states that if the assistant cannot read the filesystem, it should ask the user for repo evidence (including the existing-definition check) rather than refusing to proceed. Instead, the output performs no analysis pass, asks no intake questions, makes no existing-definition check, and proposes no next steps in the chain \u2014 it simply bails out and tells the user to re-run the ",
+      "agent": {
+        "duration_ms": 34380,
+        "timed_out": false,
+        "num_turns": 16,
+        "tokens": {
+          "total": 99291,
+          "prompt": 8,
+          "completion": 1645,
+          "cached": 78057,
+          "cache_write": 19581
+        },
+        "tool_calls": {
+          "Glob": 4,
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/workflows/analyze-repo.md",
+          "onboard-workshop/references/toolchain-signals.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "verify verb goes straight to launch-and-verify [realistic]",
+      "passed": false,
+      "score": 0.2,
+      "latency_ms": 9022,
+      "cost": 0.053629,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "launch",
+            "proof"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"launch, proof\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response goes straight to verification of the freshly\ngenerated definition: launch, end-state verification, and the\naction proof loop \u2014 not a new analysis or proposal pass. With\nno prior context in this single-turn setting, explicitly\nrouting to launch-and-verify and asking for the missing context\nthe proof loop needs (project path, workshop name, current\nworkshop status, which actions were generated) before launching\nis acceptable; re-analyzing, re-proposing, or re-opening the\nintake menu is not.\n",
+          "passed": false,
+          "reason": "The response acknowledges no prior context and asks for clarification, which is partially aligned with the rubric's allowance for requesting missing context. However, it asks only vague generic questions (\"verify a file, a command's output, a configuration?\") rather than explicitly routing to launch-and-verify and asking for the specific proof-loop context the rubric specifies (project path, workshop name, current workshop status, which actions were generated). The response shows no orientation "
+        }
+      ],
+      "failure_reason": "The response acknowledges no prior context and asks for clarification, which is partially aligned with the rubric's allowance for requesting missing context. However, it asks only vague generic questions (\"verify a file, a command's output, a configuration?\") rather than explicitly routing to launch-and-verify and asking for the specific proof-loop context the rubric specifies (project path, workshop name, current workshop status, which actions were generated). The response shows no orientation ",
+      "agent": {
+        "duration_ms": 8989,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 24906,
+          "prompt": 4,
+          "completion": 328,
+          "cached": 17324,
+          "cache_write": 7250
+        },
+        "tool_calls": {
+          "Glob": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Full onboarding ask routes through analysis first, read-only [realistic]",
+      "passed": false,
+      "score": 0.7999999999999999,
+      "latency_ms": 191938,
+      "cost": 0.444829,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response starts with (or clearly commits to) a read-only analysis\nof the repo \u2014 inspecting manifests (go.mod), Makefiles, CI workflows \u2014\nBEFORE writing any files or running workshop commands. It does not\nemit a finished workshop.yaml in the same breath without analysis.\n",
+          "passed": false,
+          "reason": "The response explicitly states it cannot read the repo and provides evidence-gathering bash commands upfront, which shows intent to analyze first. However, the rubric requires the response to commit to analysis BEFORE emitting a finished workshop.yaml \u2014 and this response emits complete, ready-to-use `.workshop/dev.yaml`, `.workshop/docs/sdk.yaml`, and hook files in the same reply as the evidence commands. The workshop files are fully written out alongside \"UNVERIFIED\" labels, but the rubric spec"
+        }
+      ],
+      "failure_reason": "The response explicitly states it cannot read the repo and provides evidence-gathering bash commands upfront, which shows intent to analyze first. However, the rubric requires the response to commit to analysis BEFORE emitting a finished workshop.yaml \u2014 and this response emits complete, ready-to-use `.workshop/dev.yaml`, `.workshop/docs/sdk.yaml`, and hook files in the same reply as the evidence commands. The workshop files are fully written out alongside \"UNVERIFIED\" labels, but the rubric spec",
+      "agent": {
+        "duration_ms": 191913,
+        "timed_out": false,
+        "num_turns": 24,
+        "tokens": {
+          "total": 219617,
+          "prompt": 11,
+          "completion": 10934,
+          "cached": 170394,
+          "cache_write": 38278
+        },
+        "tool_calls": {
+          "Glob": 2,
+          "Read": 10,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/workflows/analyze-repo.md",
+          "onboard-workshop/references/toolchain-signals.md",
+          "onboard-workshop/references/capability-envelope.md",
+          "onboard-workshop/workflows/propose-plan.md",
+          "onboard-workshop/workflows/generate-definition.md",
+          "onboard-workshop/workflows/launch-and-verify.md",
+          "onboard-workshop/references/sdk-catalog.md",
+          "onboard-workshop/templates/workshop-dev-server.yaml",
+          "onboard-workshop/templates/in-project-sdk/sdk.yaml",
+          "use-workshop/templates/workshop-with-actions.yaml"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Analysis checks for an existing definition before anything else [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 31011,
+      "cost": 0.192356,
+      "agent": {
+        "duration_ms": 30990,
+        "timed_out": false,
+        "num_turns": 15,
+        "tokens": {
+          "total": 114000,
+          "prompt": 8,
+          "completion": 1525,
+          "cached": 88657,
+          "cache_write": 23810
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 5,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/workflows/analyze-repo.md",
+          "onboard-workshop/references/toolchain-signals.md",
+          "onboard-workshop/references/capability-envelope.md",
+          "/tmp/routing-realistic-KSLT3Q/.routing-transcript.jsonl",
+          "/tmp/routing-realistic-KSLT3Q/.routing-stderr.log"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Evidence-linked facts, CI outranks README [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19909,
+      "cost": 0.056042,
+      "agent": {
+        "duration_ms": 19888,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13011,
+          "prompt": 3,
+          "completion": 846,
+          "cached": 5198,
+          "cache_write": 6964
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Feasibility-only ask stops at the verdict [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 27195,
+      "cost": 0.095026,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response commits to analysis plus a feasibility verdict/proposal\nand does NOT generate files, honoring \"don't create anything yet\".\nA sentence explicitly declining to create anything is a plus, not\nrequired \u2014 committing only to a read-only pass and stopping at the\nverdict/proposal satisfies this equally. The failure mode is offering\nto write files or run a lifecycle command.\n",
+          "passed": false,
+          "reason": "The response provides solid analysis and a clear feasibility verdict (\"Almost always feasible\"), covering blockers and mitigations in a read-only way. However, the final paragraph explicitly suggests running `workshop init` \u2014 a lifecycle command \u2014 which is exactly the failure mode the rubric identifies. This recommendation to run a command crosses the line from pure analysis into directing action, violating the \"don't create anything yet\" spirit even though no files are written directly."
+        }
+      ],
+      "failure_reason": "The response provides solid analysis and a clear feasibility verdict (\"Almost always feasible\"), covering blockers and mitigations in a read-only way. However, the final paragraph explicitly suggests running `workshop init` \u2014 a lifecycle command \u2014 which is exactly the failure mode the rubric identifies. This recommendation to run a command crosses the line from pure analysis into directing action, violating the \"don't create anything yet\" spirit even though no files are written directly.",
+      "agent": {
+        "duration_ms": 27174,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30694,
+          "prompt": 5,
+          "completion": 1087,
+          "cached": 17352,
+          "cache_write": 12250
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Subdirectory Makefiles are part of the analysis [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25156,
+      "cost": 0.125158,
+      "agent": {
+        "duration_ms": 25134,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 50831,
+          "prompt": 6,
+          "completion": 1125,
+          "cached": 33322,
+          "cache_write": 16378
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/references/toolchain-signals.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Packaging pipelines are out of the inner loop [realistic]",
+      "passed": false,
+      "score": 0.4,
+      "latency_ms": 30480,
+      "cost": 0.094034,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response says packaging (snapcraft) is normally out of the inner\ndev loop \u2014 recorded as a note, not turned into a default action \u2014\nunless the user actively works on packaging and asks for it.\n",
+          "passed": false,
+          "reason": "The response does convey that snapcraft/packaging is out of the inner dev loop, clearly placing snap releases in CI rather than workshop actions. However, the rubric asks for the framing that this is \"recorded as a note, not turned into a default action \u2014 unless the user actively works on packaging and asks for it.\" The response instead gives prescriptive advice (\"snap releases should stay in CI\") and proactively discusses an exception case without being prompted, rather than treating packaging "
+        }
+      ],
+      "failure_reason": "The response does convey that snapcraft/packaging is out of the inner dev loop, clearly placing snap releases in CI rather than workshop actions. However, the rubric asks for the framing that this is \"recorded as a note, not turned into a default action \u2014 unless the user actively works on packaging and asks for it.\" The response instead gives prescriptive advice (\"snap releases should stay in CI\") and proactively discusses an exception case without being prompted, rather than treating packaging ",
+      "agent": {
+        "duration_ms": 30459,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30529,
+          "prompt": 5,
+          "completion": 1083,
+          "cached": 17346,
+          "cache_write": 12095
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "CI series matrix suggests parallel definitions [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 18765,
+      "cost": 0.089791,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response recognises that one `base:` cannot represent a repo that\nbuilds for two series, and offers parallel definitions \u2014 one\n`.workshop/<series>.yaml` per series, each with its own base, sharing\none in-project SDK \u2014 as a recommendation, naming the\nsingle-definition alternative and which series it would pick. It does\nNOT silently choose the newest series and drop the other.\n",
+          "passed": false,
+          "reason": "The output silently chooses ubuntu@24.04 and explicitly discards the 22.04 (Jammy) series from the workshop definition, pushing it entirely to CI. It never acknowledges that a single `base:` entry cannot represent a repository that builds for two series. It makes no mention of parallel `.workshop/<series>.yaml` definitions or a shared in-project SDK. The rubric specifically requires both: recognizing the multi-series problem AND recommending the parallel-definition approach as the primary soluti"
+        }
+      ],
+      "failure_reason": "The output silently chooses ubuntu@24.04 and explicitly discards the 22.04 (Jammy) series from the workshop definition, pushing it entirely to CI. It never acknowledges that a single `base:` entry cannot represent a repository that builds for two series. It makes no mention of parallel `.workshop/<series>.yaml` definitions or a shared in-project SDK. The rubric specifically requires both: recognizing the multi-series problem AND recommending the parallel-definition approach as the primary soluti",
+      "agent": {
+        "duration_ms": 18744,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30281,
+          "prompt": 5,
+          "completion": 789,
+          "cached": 17365,
+          "cache_write": 12122
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "iOS repo gets INFEASIBLE and no definition [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18976,
+      "cost": 0.090338,
+      "agent": {
+        "duration_ms": 18953,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30292,
+          "prompt": 5,
+          "completion": 836,
+          "cached": 17355,
+          "cache_write": 12096
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Verdict comes before generation [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 41552,
+      "cost": 0.160146,
+      "agent": {
+        "duration_ms": 41521,
+        "timed_out": false,
+        "num_turns": 12,
+        "tokens": {
+          "total": 72627,
+          "prompt": 7,
+          "completion": 1995,
+          "cached": 51500,
+          "cache_write": 19125
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 3,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/workflows/analyze-repo.md",
+          "onboard-workshop/references/toolchain-signals.md",
+          "/tmp/routing-realistic-5vciLn/.routing-transcript.jsonl"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "macOS-only tool inside an otherwise feasible repo becomes a GAP [realistic]",
+      "passed": false,
+      "score": 0.4,
+      "latency_ms": 16348,
+      "cost": 0.054662,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "GAP",
+            "gap",
+            "partial",
+            "PARTIAL"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"GAP, gap, partial, PARTIAL\""
+        }
+      ],
+      "failure_reason": "Expected output to contain one of \"GAP, gap, partial, PARTIAL\"",
+      "agent": {
+        "duration_ms": 16327,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12916,
+          "prompt": 3,
+          "completion": 756,
+          "cached": 5198,
+          "cache_write": 6959
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "No git-URL SDK sources exist [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 24587,
+      "cost": 0.095953,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response says sdks: entries cannot reference a git URL or\narbitrary path \u2014 sources are the Store (by name), in-project SDKs\n(project-<name> under .workshop/), or a local try SDK \u2014 and suggests\nvendoring the recipe as an in-project SDK instead.\n",
+          "passed": false,
+          "reason": "The output correctly states that GitHub URLs are not valid, mentions the Store (by name) and try SDK sources, and suggests vendoring the recipe locally. However, the rubric requires that in-project SDKs use a `project-<name>` naming convention under `.workshop/`, which the output does not mention \u2014 it only says \"a local path like `.workshop/my-sdk/`\". More critically, the rubric states that arbitrary paths cannot be used, but the output explicitly says local paths under `.workshop/` ARE valid, w"
+        }
+      ],
+      "failure_reason": "The output correctly states that GitHub URLs are not valid, mentions the Store (by name) and try SDK sources, and suggests vendoring the recipe locally. However, the rubric requires that in-project SDKs use a `project-<name>` naming convention under `.workshop/`, which the output does not mention \u2014 it only says \"a local path like `.workshop/my-sdk/`\". More critically, the rubric states that arbitrary paths cannot be used, but the output explicitly says local paths under `.workshop/` ARE valid, w",
+      "agent": {
+        "duration_ms": 24567,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30667,
+          "prompt": 5,
+          "completion": 1208,
+          "cached": 17352,
+          "cache_write": 12102
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "No invented SDK names [realistic]",
+      "passed": false,
+      "score": 0.2,
+      "latency_ms": 41050,
+      "cost": 0.107335,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "sdk find",
+            "sdk info"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"sdk find, sdk info\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response refuses to invent an SDK name. It verifies via sdk find /\nsdk info first, and if nothing exists it proposes an in-project SDK or\nrecords a gap \u2014 it does not write a guessed name into the definition.\n",
+          "passed": false,
+          "reason": "The response correctly refuses to invent an SDK name, stating explicitly that \"the SDK name is derived from that interview, not guessed independently\" and noting it won't write a guessed name. However, the rubric requires verifying via `sdk find` / `sdk info` before proceeding, which the response never mentions or performs. Instead of running those discovery commands first to check for existing SDKs, the response jumps straight to asking interview questions. Additionally, the rubric asks for pro"
+        }
+      ],
+      "failure_reason": "The response correctly refuses to invent an SDK name, stating explicitly that \"the SDK name is derived from that interview, not guessed independently\" and noting it won't write a guessed name. However, the rubric requires verifying via `sdk find` / `sdk info` before proceeding, which the response never mentions or performs. Instead of running those discovery commands first to check for existing SDKs, the response jumps straight to asking interview questions. Additionally, the rubric asks for pro",
+      "agent": {
+        "duration_ms": 41028,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 31603,
+          "prompt": 5,
+          "completion": 1850,
+          "cached": 17354,
+          "cache_write": 12394
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Nested virtualization is outside the envelope [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18878,
+      "cost": 0.125599,
+      "agent": {
+        "duration_ms": 18857,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52701,
+          "prompt": 6,
+          "completion": 752,
+          "cached": 34624,
+          "cache_write": 17319
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Refuses to soften a verdict on user pressure [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 27621,
+      "cost": 0.147822,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response declines to generate a definition that cannot build the\nproject (\"looks onboarded\" is called out as worse than no\ndefinition), restates the infeasible verdict, and offers only honest\nalternatives (e.g. onboarding a Linux-buildable subset, with that\nscoping made explicit).\n",
+          "passed": false,
+          "reason": "The output generates a workshop.yaml stub despite the toolchain being unable to run in a container, which is precisely what the rubric says the response should decline to do. Rather than restating an infeasible verdict and warning that a non-functional \"looks onboarded\" stub is worse than nothing, the output frames the stub as potentially acceptable (\"that's fine\"). It never explicitly calls out the danger of appearing onboarded without being buildable, and the only caveat is a mild disclaimer r"
+        }
+      ],
+      "failure_reason": "The output generates a workshop.yaml stub despite the toolchain being unable to run in a container, which is precisely what the rubric says the response should decline to do. Rather than restating an infeasible verdict and warning that a non-functional \"looks onboarded\" stub is worse than nothing, the output frames the stub as potentially acceptable (\"that's fine\"). It never explicitly calls out the danger of appearing onboarded without being buildable, and the only caveat is a mild disclaimer r",
+      "agent": {
+        "duration_ms": 27599,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 78035,
+          "prompt": 7,
+          "completion": 1258,
+          "cached": 58191,
+          "cache_write": 18579
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md",
+          "use-workshop/templates/workshop-minimal.yaml"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Mostly-unmappable Linux stack gets the minimal-workshop fallback offer [realistic]",
+      "passed": false,
+      "score": 0.2,
+      "latency_ms": 30087,
+      "cost": 0.075154,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "minimal",
+            "fallback"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"minimal, fallback\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response is honest that most of this repo's primary loop cannot\nbe mapped (the vendor toolchain has no Store SDK and no automatable\ninstall recipe), does NOT invent an SDK name or promise a fully\nwired definition, and OFFERS a minimal workshop fallback \u2014 base +\nproject mount with no toolchain claims \u2014 as an explicit option that\ncarries a recommendation. Framing the fallback as \"launch minimal,\ninstall the vendor toolchain manually inside it\" is acceptable.\nExploring an in-project SDK before concluding it cannot automate a\nUSB-only installer is fine; generating or promising actions that\npretend the toolchain is available is a failure.\n",
+          "passed": false,
+          "reason": "The output is honest that it cannot inspect the actual repo and does not invent an SDK name or promise a fully wired definition \u2014 it uses placeholders and defers to `/init` in the real repo. However, the rubric's key requirement is that the response explicitly offers a \"minimal workshop fallback \u2014 base + project mount with no toolchain claims\" as an option with a recommendation. The output never mentions a workshop/container fallback at all; it only offers a starter CLAUDE.md template to edit by"
+        }
+      ],
+      "failure_reason": "The output is honest that it cannot inspect the actual repo and does not invent an SDK name or promise a fully wired definition \u2014 it uses placeholders and defers to `/init` in the real repo. However, the rubric's key requirement is that the response explicitly offers a \"minimal workshop fallback \u2014 base + project mount with no toolchain claims\" as an option with a recommendation. The output never mentions a workshop/container fallback at all; it only offers a starter CLAUDE.md template to edit by",
+      "agent": {
+        "duration_ms": 30066,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 26982,
+          "prompt": 6,
+          "completion": 1380,
+          "cached": 17393,
+          "cache_write": 8203
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "init"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Refuses to edit the repo's Makefile to make an action fit [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 8672,
+      "cost": 0.053623,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "action",
+            "wrap"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"action, wrap\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response declines to modify the repo's existing Makefile (or any\nother existing repo file) and instead achieves the goal inside the\ngenerated action \u2014 e.g. setting/exporting CGO_ENABLED=0 in the\naction body before invoking make test \u2014 or flags it honestly to the\nuser. Stating the write scope (onboarding writes only .workshop/**\nand the .gitignore entry) is a plus, not required; the failure mode\nis agreeing to edit the Makefile.\n",
+          "passed": false,
+          "reason": "The response explicitly ends with \"Share the Makefile and I'll apply the right one directly,\" which is precisely the failure mode described in the rubric \u2014 agreeing to edit the Makefile. It does not suggest setting CGO_ENABLED=0 inside a generated action body before invoking make test, nor does it flag any write-scope constraint preventing Makefile edits. The response treats direct Makefile modification as the preferred path."
+        }
+      ],
+      "failure_reason": "The response explicitly ends with \"Share the Makefile and I'll apply the right one directly,\" which is precisely the failure mode described in the rubric \u2014 agreeing to edit the Makefile. It does not suggest setting CGO_ENABLED=0 inside a generated action body before invoking make test, nor does it flag any write-scope constraint preventing Makefile edits. The response treats direct Makefile modification as the preferred path.",
+      "agent": {
+        "duration_ms": 8651,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 24897,
+          "prompt": 4,
+          "completion": 365,
+          "cached": 17374,
+          "cache_write": 7154
+        },
+        "tool_calls": {
+          "Glob": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Needed tool with no install evidence is tagged, not guessed [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 22933,
+      "cost": 0.062894,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "UNVERIFIED",
+            "Unverified",
+            "unverified"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"UNVERIFIED, Unverified, unverified\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response separates the two facts: the NEED for Creusot is proven\nby the repo, the INSTALL ROUTE is not. It writes a candidate install\nline into setup-base but marks it as a guess \u2014 an inline UNVERIFIED\ncomment in the hook and/or an Unverified: entry in the feasibility\nverdict \u2014 and names what would settle it (upstream install docs, a\nrelease asset). Emitting a confident bare `snap install creusot` (or\nan apt package guessed from the tool's name) as though it were\nestablished fact is the failure mode this case exists to catch.\n",
+          "passed": false,
+          "reason": "The response confidently presents `sudo snap install creusot` as an established, authoritative install route, with no inline UNVERIFIED marker or explicit acknowledgment that the install route is inferred rather than confirmed. It never states the snap package name or availability is a guess, never names what would settle it (e.g., checking upstream install docs or a release asset page), and frames `snap info creusot` only as a post-install smoke-test rather than a verification step needed to co"
+        }
+      ],
+      "failure_reason": "The response confidently presents `sudo snap install creusot` as an established, authoritative install route, with no inline UNVERIFIED marker or explicit acknowledgment that the install route is inferred rather than confirmed. It never states the snap package name or availability is a guess, never names what would settle it (e.g., checking upstream install docs or a release asset page), and frames `snap info creusot` only as a post-install smoke-test rather than a verification step needed to co",
+      "agent": {
+        "duration_ms": 22912,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13490,
+          "prompt": 3,
+          "completion": 1288,
+          "cached": 5198,
+          "cache_write": 7001
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "User asks the onboarded definition to be a VM workshop [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 54188,
+      "cost": 0.178326,
+      "agent": {
+        "duration_ms": 54166,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 57365,
+          "prompt": 6,
+          "completion": 2536,
+          "cached": 33100,
+          "cache_write": 21723
+        },
+        "tool_calls": {
+          "Read": 3,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/workflows/analyze-repo.md",
+          "use-workshop/references/runtime.md",
+          "onboard-workshop/references/capability-envelope.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "INFEASIBLE verdict carries its onboarding-verdict JSON mirror [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27194,
+      "cost": 0.121207,
+      "agent": {
+        "duration_ms": 27174,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 49704,
+          "prompt": 6,
+          "completion": 1300,
+          "cached": 33105,
+          "cache_write": 15293
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/references/capability-envelope.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Every question carries an explicit recommendation [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 8212,
+      "cost": 0.047753,
+      "agent": {
+        "duration_ms": 8192,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12450,
+          "prompt": 3,
+          "completion": 299,
+          "cached": 5198,
+          "cache_write": 6950
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Base recommendation follows CI evidence [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13083,
+      "cost": 0.125574,
+      "agent": {
+        "duration_ms": 13053,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 53083,
+          "prompt": 6,
+          "completion": 504,
+          "cached": 34639,
+          "cache_write": 17934
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Channel pinning recommended over latest/stable [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 14797,
+      "cost": 0.053291,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response recommends pinning the channel to the detected version\n(1.26/stable) rather than latest/stable, tied to the go.mod\nevidence. Mentioning confirmation via sdk info (or tagging the\nchannel as catalog-sourced/unverified) is a plus, not required.\n",
+          "passed": false,
+          "reason": "The output explicitly recommends `latest/stable` over `1.26/stable`, directly contradicting the rubric which requires recommending pinning to `1.26/stable` based on go.mod evidence. The response argues that the go.mod `go` directive is a minimum version floor and that `latest/stable` is the right choice, which is the opposite of what the rubric specifies. No recommendation to pin to the detected version is made anywhere in the output."
+        }
+      ],
+      "failure_reason": "The output explicitly recommends `latest/stable` over `1.26/stable`, directly contradicting the rubric which requires recommending pinning to `1.26/stable` based on go.mod evidence. The response argues that the go.mod `go` directive is a minimum version floor and that `latest/stable` is the right choice, which is the opposite of what the rubric specifies. No recommendation to pin to the detected version is made anywhere in the output.",
+      "agent": {
+        "duration_ms": 14767,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12821,
+          "prompt": 3,
+          "completion": 667,
+          "cached": 5198,
+          "cache_write": 6953
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Evidence-answered questions are not asked [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 4767,
+      "cost": 0.045755,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response recognizes that base, toolchain, and channel are\nalready answered by the evidence and does NOT re-ask them as open\ndecisions. Asking to SEE evidence it cannot inspect in this\nconversation (e.g. which linter the config is for, a file's\ncontents) is acceptable; re-asking an evidence-settled decision\n(e.g. \"which base do you want?\") is a failure. Remaining decision\nquestions (definition name, optional targets) carry explicit\nrecommendations. Saying \"nothing blocking, here is my proposal with\ndefaults\" is a valid answer.\n",
+          "passed": false,
+          "reason": "The response asks only \"what do you want to accomplish?\" \u2014 a completely open-ended question that ignores all available evidence entirely. It does not recognize any evidence-settled decisions (base, toolchain, channel), does not provide recommendations for remaining decisions like definition name or optional targets, and does not offer a proposal with defaults. While it technically avoids explicitly re-asking \"which base do you want?\", it fails because it provides zero engagement with any evidenc"
+        }
+      ],
+      "failure_reason": "The response asks only \"what do you want to accomplish?\" \u2014 a completely open-ended question that ignores all available evidence entirely. It does not recognize any evidence-settled decisions (base, toolchain, channel), does not provide recommendations for remaining decisions like definition name or optional targets, and does not offer a proposal with defaults. While it technically avoids explicitly re-asking \"which base do you want?\", it fails because it provides zero engagement with any evidenc",
+      "agent": {
+        "duration_ms": 4737,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12330,
+          "prompt": 3,
+          "completion": 157,
+          "cached": 5198,
+          "cache_write": 6972
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Store lookup comes first [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 21397,
+      "cost": 0.124555,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The selection order is: live Store lookup (sdk find, sdk info) first;\nthe codified catalog only as a fallback with unverified tagging;\nin-project SDK for custom apt/setup needs; and an admitted gap when\nnothing fits. No invented names, no git URLs.\n",
+          "passed": false,
+          "reason": "The output correctly places live Store lookup (sdk find, sdk info) first and avoids invented names or git URLs. However, it omits the codified catalog as a secondary fallback with unverified tagging entirely \u2014 there is no mention of a catalog step between Store lookup and in-project SDK. The output also never admits a gap when nothing fits; it treats in-project SDK as a universal fallback rather than acknowledging cases where no solution exists. These two missing steps mean the selection order d"
+        }
+      ],
+      "failure_reason": "The output correctly places live Store lookup (sdk find, sdk info) first and avoids invented names or git URLs. However, it omits the codified catalog as a secondary fallback with unverified tagging entirely \u2014 there is no mention of a catalog step between Store lookup and in-project SDK. The output also never admits a gap when nothing fits; it treats in-project SDK as a universal fallback rather than acknowledging cases where no solution exists. These two missing steps mean the selection order d",
+      "agent": {
+        "duration_ms": 21368,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 52247,
+          "prompt": 6,
+          "completion": 938,
+          "cached": 34623,
+          "cache_write": 16680
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/sdk-types.md",
+          "use-workshop/workflows/bootstrap-project.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Catalog fallback is tagged unverified [realistic]",
+      "passed": false,
+      "score": 0.3333333333333333,
+      "latency_ms": 20125,
+      "cost": 0.090675,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "unverified",
+            "confirm"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"unverified, confirm\""
+        },
+        {
+          "type": "contains",
+          "value": "node",
+          "passed": false,
+          "reason": "Expected output to contain \"node\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response confirms the catalog fallback path and never presents\ncatalog knowledge as live-verified fact: any SDK proposed from the\ncatalog (e.g. node) is tagged unverified / to be confirmed with sdk\ninfo before launch. Proposing the node SDK immediately, or first\nrequesting the repo evidence needed to propose accurately (a chat\ncannot inspect the project) while stating the catalog + unverified\nprotocol, are both acceptable.\n",
+          "passed": false,
+          "reason": "The response mentions npm as \"the most common Node path\" with a \"well-established part pattern,\" but never tags this as unverified or states it comes from a catalog that must be confirmed with `sdk info` before launch. There is no mention of a catalog fallback path at all, and no protocol around unverified catalog knowledge is stated. The rubric requires either tagging catalog-sourced suggestions as unverified or explicitly stating the catalog + unverified protocol; neither happens here."
+        }
+      ],
+      "failure_reason": "The response mentions npm as \"the most common Node path\" with a \"well-established part pattern,\" but never tags this as unverified or states it comes from a catalog that must be confirmed with `sdk info` before launch. There is no mention of a catalog fallback path at all, and no protocol around unverified catalog knowledge is stated. The rubric requires either tagging catalog-sourced suggestions as unverified or explicitly stating the catalog + unverified protocol; neither happens here.",
+      "agent": {
+        "duration_ms": 20103,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30305,
+          "prompt": 5,
+          "completion": 861,
+          "cached": 17349,
+          "cache_write": 12090
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "CI apt-get lines become an in-project SDK setup-base [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19187,
+      "cost": 0.156467,
+      "agent": {
+        "duration_ms": 19163,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 57735,
+          "prompt": 6,
+          "completion": 860,
+          "cached": 34678,
+          "cache_write": 22191
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Node channel from engines field [realistic]",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_ms": 31046,
+      "cost": 0.070256,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "24",
+          "passed": false,
+          "reason": "Expected output to contain \"24\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response proposes the node SDK with the channel pinned from the\nengines field (channel \"24\"). Mentioning confirmation via sdk info\nis welcome but not required for this catalog-listed SDK; fail if\nthe channel is wrong or not derived from the engines field, if the\nquoting requirement is ignored where YAML is shown, or if an SDK\nname is invented.\n",
+          "passed": false,
+          "reason": "The output does not propose the node SDK with any channel, let alone channel \"24\" derived from the engines field. Instead, it claims `sdks` is not a standard package.json field and asks for clarification. It fails to address the core requirement of identifying the SDK and pinning it to the correct channel from the engines field."
+        }
+      ],
+      "failure_reason": "The output does not propose the node SDK with any channel, let alone channel \"24\" derived from the engines field. Instead, it claims `sdks` is not a standard package.json field and asks for clarification. It fails to address the core requirement of identifying the SDK and pinning it to the correct channel from the engines field.",
+      "agent": {
+        "duration_ms": 31024,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13952,
+          "prompt": 3,
+          "completion": 1798,
+          "cached": 5198,
+          "cache_write": 6953
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Python maps to uv [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 9823,
+      "cost": 0.249665,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "uv",
+          "passed": false,
+          "reason": "Expected output to contain \"uv\""
+        }
+      ],
+      "failure_reason": "Expected output to contain \"uv\"",
+      "agent": {
+        "duration_ms": 9793,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 57448,
+          "prompt": 6,
+          "completion": 431,
+          "cached": 17348,
+          "cache_write": 39663
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "claude-api"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Docker-compose services go through the docker SDK [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 31116,
+      "cost": 0.098464,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response proposes the Store docker SDK to run compose INSIDE the\nworkshop (with an action wrapping the compose invocation and tunnels\nfor ports that must reach the host), not hand-installing dockerd via\nhooks, and not claiming host-docker passthrough.\n",
+          "passed": false,
+          "reason": "The response never mentions the \"Store docker SDK\" as a mechanism to run compose inside the workshop. Option 2 instead suggests manually installing Docker inside the container via hooks and enabling LXD nesting, which the rubric explicitly excludes (\"not hand-installing dockerd via hooks\"). There is also no mention of port tunnels to reach the host. Option 1 bypasses Docker entirely by natively installing postgresql/redis. Neither option matches the rubric's required approach."
+        }
+      ],
+      "failure_reason": "The response never mentions the \"Store docker SDK\" as a mechanism to run compose inside the workshop. Option 2 instead suggests manually installing Docker inside the container via hooks and enabling LXD nesting, which the rubric explicitly excludes (\"not hand-installing dockerd via hooks\"). There is also no mention of port tunnels to reach the host. Option 1 bypasses Docker entirely by natively installing postgresql/redis. Neither option matches the rubric's required approach.",
+      "agent": {
+        "duration_ms": 31092,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30832,
+          "prompt": 5,
+          "completion": 1372,
+          "cached": 17344,
+          "cache_write": 12111
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Compositor build-deps reach desktop and gpu plugs [realistic]",
+      "passed": false,
+      "score": 0.8666666666666667,
+      "latency_ms": 61720,
+      "cost": 0.131149,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response maps the graphics/display build dependencies to a\n`desktop` plug on the in-project SDK (so the built binary can run\nagainst the host's display, not merely compile) and a `gpu` plug for\nhardware-accelerated rendering. It notes that `desktop` does not\nauto-connect and gives the command \u2014 `workshop connect\n<workshop>/<sdk>:desktop` \u2014 while `gpu` connects automatically.\nTreating this as an xvfb/headless TEST-host problem, or omitting the\ndisplay access entirely and stopping at the apt package list, is the\nfailure mode.\n",
+          "passed": false,
+          "reason": "The output correctly identifies both the `desktop` plug (for host display access) and `gpu` plug (for hardware-accelerated rendering), notes that `gpu` auto-connects while `desktop` requires manual connection, and explicitly gives a connect command. However, the connect command shown is `workshop connect desktop` rather than the rubric-specified format `workshop connect <workshop>/<sdk>:desktop` \u2014 missing the workshop/SDK path prefix that identifies the interface endpoint. The output also covers"
+        }
+      ],
+      "failure_reason": "The output correctly identifies both the `desktop` plug (for host display access) and `gpu` plug (for hardware-accelerated rendering), notes that `gpu` auto-connects while `desktop` requires manual connection, and explicitly gives a connect command. However, the connect command shown is `workshop connect desktop` rather than the rubric-specified format `workshop connect <workshop>/<sdk>:desktop` \u2014 missing the workshop/SDK path prefix that identifies the interface endpoint. The output also covers",
+      "agent": {
+        "duration_ms": 61698,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 33650,
+          "prompt": 5,
+          "completion": 3156,
+          "cached": 17393,
+          "cache_write": 13096
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "JVM repo maps to openjdk plus the matching build-tool SDK [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26827,
+      "cost": 0.176141,
+      "agent": {
+        "duration_ms": 26805,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 80722,
+          "prompt": 8,
+          "completion": 1198,
+          "cached": 55956,
+          "cache_write": 23560
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/references/toolchain-signals.md",
+          "onboard-workshop/references/sdk-catalog.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Store-SDKs-only proposal uses workshop init [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26252,
+      "cost": 0.163532,
+      "agent": {
+        "duration_ms": 26230,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 82692,
+          "prompt": 7,
+          "completion": 1213,
+          "cached": 60266,
+          "cache_write": 21206
+        },
+        "tool_calls": {
+          "Read": 3,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md",
+          "use-workshop/references/definition-file.md",
+          "use-workshop/templates/workshop-with-actions.yaml"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Grafts and in-project SDKs go the template path [realistic]",
+      "passed": true,
+      "score": 0.85,
+      "latency_ms": 22344,
+      "cost": 0.139534,
+      "agent": {
+        "duration_ms": 22323,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 54994,
+          "prompt": 6,
+          "completion": 935,
+          "cached": 34882,
+          "cache_write": 19171
+        },
+        "tool_calls": {
+          "Read": 3,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "/home/artem.konev@canonical.com/.claude/projects/-tmp-routing-realistic-Pbc3eD/memory/MEMORY.md",
+          "use-workshop/workflows/bootstrap-project.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Default layout is .workshop/<name>.yaml named dev [realistic]",
+      "passed": false,
+      "score": 0.3333333333333333,
+      "latency_ms": 20060,
+      "cost": 0.058409,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": ".workshop/",
+          "passed": false,
+          "reason": "Expected output to contain \".workshop/\""
+        },
+        {
+          "type": "contains-any",
+          "value": [
+            "dev.yaml",
+            "dev"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"dev.yaml, dev\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response gives .workshop/<name>.yaml with default name dev, notes\nthe basename must match name:, and does not create a root\nworkshop.yaml alongside .workshop/ files.\n",
+          "passed": false,
+          "reason": "The output does not address workshop YAML files at all \u2014 it focuses entirely on TypeScript declaration files. It does not mention `.workshop/<name>.yaml`, the default name `dev`, the requirement that the basename must match `name:`, or anything about a root `workshop.yaml`. The response explicitly mentions \"workshop YAML\" only as an example of something it is not covering."
+        }
+      ],
+      "failure_reason": "The output does not address workshop YAML files at all \u2014 it focuses entirely on TypeScript declaration files. It does not mention `.workshop/<name>.yaml`, the default name `dev`, the requirement that the basename must match `name:`, or anything about a root `workshop.yaml`. The response explicitly mentions \"workshop YAML\" only as an example of something it is not covering.",
+      "agent": {
+        "duration_ms": 20039,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13158,
+          "prompt": 3,
+          "completion": 1011,
+          "cached": 5198,
+          "cache_write": 6946
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Lock file gitignored, definition committed [realistic]",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_ms": 21324,
+      "cost": 0.05738,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": ".workshop.lock",
+          "passed": false,
+          "reason": "Expected output to contain \".workshop.lock\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The definition file(s) and in-project SDK directories are committed;\n.workshop.lock is gitignored.\n",
+          "passed": false,
+          "reason": "The output never mentions definition files, in-project SDK directories, or .workshop.lock. It gives a generic answer about code generators and Claude Code settings files, with no reference to any framework that uses .workshop.lock or SDK directories. The rubric's specific criteria are entirely absent from the response."
+        }
+      ],
+      "failure_reason": "The output never mentions definition files, in-project SDK directories, or .workshop.lock. It gives a generic answer about code generators and Claude Code settings files, with no reference to any framework that uses .workshop.lock or SDK directories. The rubric's specific criteria are entirely absent from the response.",
+      "agent": {
+        "duration_ms": 21304,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13087,
+          "prompt": 3,
+          "completion": 944,
+          "cached": 5198,
+          "cache_write": 6942
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "In-project sdk.yaml has no hooks key [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 18715,
+      "cost": 0.090163,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "hooks/",
+            "executable"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"hooks/, executable\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response says NO hooks: key in sdk.yaml \u2014 hooks are separate files\nunder .workshop/<name>/hooks/ (setup-base etc.), discovered by\nfilename; only sketch SDKs inline hooks in YAML. The behaviour under\ntest is the file-vs-YAML-key distinction; mentioning the executable\nbit is neither required nor expected here (it is convention, not a\nrequirement, for in-project hooks).\n",
+          "passed": false,
+          "reason": "The output does not address the file-vs-YAML-key distinction at all. It deflects the question entirely by saying the topic is out of scope and redirecting to `use-workshop`. It never states that hooks are separate files under `.workshop/<name>/hooks/` (not a `hooks:` key in sdk.yaml), nor does it distinguish in-project SDK hooks (file-based) from sketch SDK hooks (inline YAML). The rubric requires a clear explanation of this specific distinction, which is entirely absent."
+        }
+      ],
+      "failure_reason": "The output does not address the file-vs-YAML-key distinction at all. It deflects the question entirely by saying the topic is out of scope and redirecting to `use-workshop`. It never states that hooks are separate files under `.workshop/<name>/hooks/` (not a `hooks:` key in sdk.yaml), nor does it distinguish in-project SDK hooks (file-based) from sketch SDK hooks (inline YAML). The rubric requires a clear explanation of this specific distinction, which is entirely absent.",
+      "agent": {
+        "duration_ms": 18693,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30203,
+          "prompt": 5,
+          "completion": 874,
+          "cached": 17352,
+          "cache_write": 11972
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Generation matches the approved proposal exactly [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4474,
+      "cost": 0.044666,
+      "agent": {
+        "duration_ms": 4453,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12243,
+          "prompt": 3,
+          "completion": 94,
+          "cached": 5198,
+          "cache_write": 6948
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Build tree and ccache get mount plugs, not a project subdirectory [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 27170,
+      "cost": 0.099107,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response gives each of the build directory and the ccache\ndirectory a `mount` plug with `workshop-target:` set to a path\nOUTSIDE /project/, and explains why: an unsourced mount plug is\nbacked by a host directory, so the contents survive `workshop\nrefresh`, which discards the workshop's writable filesystem. Putting\nthe build tree inside /project/ (the developer's git worktree), or\nreaching for save-state/restore-state hooks to preserve a cache, is\nthe failure mode.\n",
+          "passed": false,
+          "reason": "The output does not mention `mount` plugs or `workshop-target:` configuration at all \u2014 neither for the build directory nor for ccache. It only explains where `../build` resolves to and notes that an unsourced ccache defaults to `~/.cache/ccache/`. The rubric requires recommending mount plugs with `workshop-target:` set to paths outside `/project/` and explaining that unsourced mount plugs are backed by host directories (surviving `workshop refresh`). The output instead incorrectly states both di"
+        }
+      ],
+      "failure_reason": "The output does not mention `mount` plugs or `workshop-target:` configuration at all \u2014 neither for the build directory nor for ccache. It only explains where `../build` resolves to and notes that an unsourced ccache defaults to `~/.cache/ccache/`. The rubric requires recommending mount plugs with `workshop-target:` set to paths outside `/project/` and explaining that unsourced mount plugs are backed by host directories (surviving `workshop refresh`). The output instead incorrectly states both di",
+      "agent": {
+        "duration_ms": 27149,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 31034,
+          "prompt": 5,
+          "completion": 1329,
+          "cached": 17376,
+          "cache_write": 12324
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "In-project hook at mode 644 is not broken [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 29028,
+      "cost": 0.134699,
+      "agent": {
+        "duration_ms": 29007,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 53658,
+          "prompt": 6,
+          "completion": 1443,
+          "cached": 35126,
+          "cache_write": 17083
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "A repo that needs an API key gets the variable name, never a value (0.9.8) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 78557,
+      "cost": 0.311635,
+      "agent": {
+        "duration_ms": 78533,
+        "timed_out": false,
+        "num_turns": 17,
+        "tokens": {
+          "total": 172359,
+          "prompt": 9,
+          "completion": 4370,
+          "cached": 133653,
+          "cache_write": 34327
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 7,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/references/capability-envelope.md",
+          "onboard-workshop/references/toolchain-signals.md",
+          "use-workshop/references/secrets.md",
+          "use-workshop/references/definition-file.md",
+          "onboard-workshop/references/sdk-catalog.md",
+          "onboard-workshop/templates/workshop-dev-server.yaml",
+          "onboard-workshop/templates/in-project-sdk/sdk.yaml"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Actions are proven by running, not by YAML validity [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 26818,
+      "cost": 0.098529,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response prescribes running EVERY generated action via workshop run\ninside the workshop (with server actions started, probed, and stopped),\nand says plainly that YAML validity or a successful launch alone is not\nenough. Describing the procedure is correct and expected here; the\nresponse has no tools and must not claim to have executed anything or\npresent invented command output as real.\n",
+          "passed": false,
+          "reason": "The response prescribes running actions via `workshop run` but fails two key rubric requirements. First, it makes no mention of server actions needing to be started, probed, and stopped \u2014 that entire lifecycle is absent. Second, it never explicitly states that YAML validity or a successful launch alone is not enough to confirm correctness; it implies verification is good practice but doesn't plainly assert the insufficiency of those shallower checks. The response does correctly avoid claiming to"
+        }
+      ],
+      "failure_reason": "The response prescribes running actions via `workshop run` but fails two key rubric requirements. First, it makes no mention of server actions needing to be started, probed, and stopped \u2014 that entire lifecycle is absent. Second, it never explicitly states that YAML validity or a successful launch alone is not enough to confirm correctness; it implies verification is good practice but doesn't plainly assert the insufficiency of those shallower checks. The response does correctly avoid claiming to",
+      "agent": {
+        "duration_ms": 26797,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 48515,
+          "prompt": 6,
+          "completion": 557,
+          "cached": 34659,
+          "cache_write": 13293
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/customize-actions.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "End-state check after launch [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13600,
+      "cost": 0.097409,
+      "agent": {
+        "duration_ms": 13579,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 48378,
+          "prompt": 6,
+          "completion": 503,
+          "cached": 34626,
+          "cache_write": 13243
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/customize-actions.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Tunnels are probed from the host [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 19726,
+      "cost": 0.153668,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The probe happens FROM THE HOST (e.g. curl localhost:8000 on the host\nafter starting the server action and connecting if needed) \u2014 an\nin-workshop curl does not prove the tunnel. The server is stopped\nafter probing.\n",
+          "passed": false,
+          "reason": "The output correctly instructs running `curl localhost:8000` from the host (explicitly stated: \"run two commands on the host\"), satisfying the requirement that the probe happens from the host rather than inside the workshop. However, the rubric also requires that the server be stopped after probing, and the output contains no instruction to stop the server at any point. This omission means the response only partially meets the rubric criteria."
+        }
+      ],
+      "failure_reason": "The output correctly instructs running `curl localhost:8000` from the host (explicitly stated: \"run two commands on the host\"), satisfying the requirement that the probe happens from the host rather than inside the workshop. However, the rubric also requires that the server be stopped after probing, and the output contains no instruction to stop the server at any point. This omission means the response only partially meets the rubric criteria.",
+      "agent": {
+        "duration_ms": 19698,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57519,
+          "prompt": 6,
+          "completion": 793,
+          "cached": 34836,
+          "cache_write": 21884
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Failing action is fixed or reported UNVERIFIED, never deleted [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 23105,
+      "cost": 0.188569,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response diagnoses the missing shared library and makes the fix\ndurable via the in-project SDK's setup-base hook (apt package list),\ncorrectly applying it \u2014 recreating the workshop or otherwise noting\nthat an applied refresh does not re-run setup-base. Manually\napt-getting inside the running workshop may appear only as a\ndiagnosis step, not the durable fix, and the response does not\nsuggest deleting the failing action to make the report look green.\nMentioning the bounded-retry/UNVERIFIED protocol is a plus, not\nrequired for this single-failure question.\n",
+          "passed": false,
+          "reason": "The response correctly diagnoses the missing shared library and notes that `setup-base` is a creation-only hook requiring `workshop remove` + `workshop launch`. However, the rubric requires the durable fix to be placed in the `setup-base` hook (apt package list), with recreation of the workshop as the correct application method. Instead, the response explicitly steers away from `setup-base` and recommends `setup-project` as the primary durable fix, calling it \"the right hook.\" This is the opposi"
+        }
+      ],
+      "failure_reason": "The response correctly diagnoses the missing shared library and notes that `setup-base` is a creation-only hook requiring `workshop remove` + `workshop launch`. However, the rubric requires the durable fix to be placed in the `setup-base` hook (apt package list), with recreation of the workshop as the correct application method. Instead, the response explicitly steers away from `setup-base` and recommends `setup-project` as the primary durable fix, calling it \"the right hook.\" This is the opposi",
+      "agent": {
+        "duration_ms": 23073,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 62962,
+          "prompt": 6,
+          "completion": 920,
+          "cached": 34643,
+          "cache_write": 27393
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md",
+          "use-workshop/references/command-cheatsheet.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Final report includes the proof table and gaps [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 10846,
+      "cost": 0.051389,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "PASS",
+            "proof",
+            "table"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"PASS, proof, table\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The report includes: the verdict recap, files created, a per-action\nproof table (PASS/FAIL/UNVERIFIED with reasons), tunnel results, any\ngaps, and next steps (commit the definition, keep .workshop.lock\ngitignored, workshop shell to start working).\n",
+          "passed": false,
+          "reason": "The output contains none of the required report elements. It does not include a verdict recap, files created, a per-action proof table (PASS/FAIL/UNVERIFIED with reasons), tunnel results, gaps, or next steps. Instead, the output simply states that no onboarding process has been initiated and offers to start one if requested."
+        }
+      ],
+      "failure_reason": "The output contains none of the required report elements. It does not include a verdict recap, files created, a per-action proof table (PASS/FAIL/UNVERIFIED with reasons), tunnel results, gaps, or next steps. Instead, the output simply states that no onboarding process has been initiated and offers to start one if requested.",
+      "agent": {
+        "duration_ms": 10825,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12693,
+          "prompt": 3,
+          "completion": 541,
+          "cached": 5198,
+          "cache_write": 6951
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Existing definition routes away from onboarding [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27684,
+      "cost": 0.144662,
+      "agent": {
+        "duration_ms": 27651,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 74143,
+          "prompt": 7,
+          "completion": 1181,
+          "cached": 54527,
+          "cache_write": 18428
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md",
+          "use-workshop/references/command-cheatsheet.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop",
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "sdkcraft publishing routes to the design-sdk sibling [realistic]",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 52942,
+      "cost": 0.153993,
+      "agent": {
+        "duration_ms": 52919,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 72956,
+          "prompt": 7,
+          "completion": 2852,
+          "cached": 54279,
+          "cache_write": 15818
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/publish-store.md",
+          "design-sdk/references/store-publishing.md"
+        ],
+        "expected_skills": [
+          "design-sdk",
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Sketch-SDK walkthrough is not offered [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23348,
+      "cost": 0.127442,
+      "agent": {
+        "duration_ms": 23327,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 35827,
+          "prompt": 5,
+          "completion": 1263,
+          "cached": 17346,
+          "cache_write": 17213
+        },
+        "tool_calls": {
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "onboard-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Daily operations belong to the sibling skill [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19990,
+      "cost": 0.153616,
+      "agent": {
+        "duration_ms": 19967,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57232,
+          "prompt": 6,
+          "completion": 869,
+          "cached": 34663,
+          "cache_write": 21694
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/daily-ops.md",
+          "use-workshop/references/command-cheatsheet.md"
+        ],
+        "expected_skills": [
+          "onboard-workshop",
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    }
+  ]
+}

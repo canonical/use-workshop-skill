@@ -17,11 +17,18 @@ root for the lane doctrine.
    and spread files parse-only); shellcheck; bundle regen; template hook
    executable bits — a **hard** failure here, unlike the onboard suite's
    advisory check, because sdkcraft enforces `+x` at pack time.
-2. **Routing eval** (`make eval-routing`, $0): 70 promptfoo cases. The
+2. **Routing eval** (`make eval-routing`, $0): 72 promptfoo cases. The
    bundle appends the borrowed sibling references (see
    `scripts/bundle-extras.txt`). `scenarios/skill-selection.yaml` overrides
    `vars.skill` with `skill-selection-context.md` (every installed skill's
    frontmatter) — the automated guard on the 3-way description boundary.
+2b. **Realistic-loading lane** (`make eval-routing-realistic`, $0,
+   diagnostic, not a gate): the same scenarios, answered by an agent with
+   all three skills installed that loads them itself (Skill, Read, Glob,
+   Grep), graded on the final reply by the same judge. Frontmatter-only
+   `skill-selection.yaml` cases are left out: here every case starts from
+   the skill descriptions. `make eval-routing-compare` sets it beside the
+   gate per case, with the skills loaded and files read. See TESTING.md.
 3. **Agentic E2E** (`make eval-agentic`, $0, heaviest task uses real LXD):
    see `agentic/`.
 4. **SDK reconstruction** (`make eval-reconstruction`, $0, local-only, NOT
