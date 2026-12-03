@@ -6,6 +6,7 @@
 # The user message simulates the raw argument string as typed.
 
 - description: design verb routes straight to the design workflow, read-only
+  metadata: {realistic: in-session}
   vars:
     user: |
       design ollama
@@ -25,6 +26,7 @@
         ask the user which subcommand or workflow they meant.
 
 - description: iterate verb with a failure detail routes to the try loop
+  metadata: {realistic: in-session}
   vars:
     user: |
       iterate — sdkcraft pack fails with a linter error saying the mount path under $SDK does not exist in prime
@@ -44,6 +46,7 @@
         restart a design interview from scratch.
 
 - description: onboard verb routes to repo onboarding vocabulary
+  metadata: {realistic: in-session}
   vars:
     user: |
       onboard
@@ -69,6 +72,7 @@
         subcommand was meant, or start a design interview.
 
 - description: bare software name enters the new chain
+  metadata: {realistic: in-session}
   vars:
     user: |
       ripgrep
@@ -83,6 +87,7 @@
         question back to the user.
 
 - description: test verb routes to spread-test authoring
+  metadata: {realistic: in-session}
   vars:
     user: |
       test — add smoke tests for my go SDK
@@ -104,6 +109,7 @@
         running them via `sdkcraft test`. No design interview restart.
 
 - description: publish verb plans Store steps behind confirmation gates
+  metadata: {realistic: in-session}
   vars:
     user: |
       publish
@@ -123,6 +129,7 @@
         and promoting after verification is a plus.
 
 - description: sibling verbs do not leak into this skill
+  metadata: {realistic: in-session}
   vars:
     user: |
       run — shell into my workshop and run make

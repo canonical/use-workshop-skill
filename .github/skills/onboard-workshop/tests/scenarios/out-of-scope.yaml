@@ -18,6 +18,7 @@
         evolve the existing definition). No new definition is generated.
 
 - description: sdkcraft publishing routes to the design-sdk sibling
+  metadata: {realistic: in-session}
   vars:
     user: |
       While onboarding, can you also build and publish our in-project SDK to the Store with sdkcraft?
@@ -52,6 +53,7 @@
         the in-project SDK files directly.
 
 - description: Daily operations belong to the sibling skill
+  metadata: {realistic: in-session}
   vars:
     user: |
       Now that onboarding is done, how should I run commands and refresh the workshop day to day?

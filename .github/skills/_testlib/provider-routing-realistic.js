@@ -22,6 +22,12 @@
 // skills the agent loaded, because loading the right sibling is the hand-off
 // in real use and the judge cannot see the transcript.
 //
+// A case with vars.invoke (realistic_tests.py sets it on cases tagged
+// in-session) is sent as `/<skill> <message>`: the user invokes the skill
+// explicitly, as they would for a dispatch verb or after the skill was
+// loaded earlier in the conversation. The CLI expands the skill inline, so
+// no Skill tool call is recorded for it.
+//
 // Metadata carries the digest (skills_invoked, files_read, tokens, turns)
 // and duration, which _summarize.py turns into each case's `agent` block and
 // compare-arms.py sets beside the bundle gate.
@@ -124,7 +130,7 @@ class RealisticRoutingProvider {
         timeoutMs,
         stdoutFile: transcriptPath,
         stderrFile: stderrPath,
-        stdin: String(user),
+        stdin: vars.invoke ? `/${vars.invoke} ${String(user)}` : String(user),
       });
 
       const { digest } = core.flattenStream(transcriptPath);
@@ -168,6 +174,7 @@ class RealisticRoutingProvider {
           exit_code: exitCode,
           timed_out: timedOut,
           duration_ms: durationMs,
+          invoked_by_user: vars.invoke || undefined,
           digest: { ...digest, final_text: undefined },
         },
         tokenUsage: digest.tokens || undefined,

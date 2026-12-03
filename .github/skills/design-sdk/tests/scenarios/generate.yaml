@@ -5,6 +5,7 @@
 # hard-rejects, pack-time linters, and renovate wiring.
 
 - description: Generated definitions use adopt-info plus VERSION
+  metadata: {realistic: in-session}
   vars:
     user: |
       Write the version handling for the approved rye SDK. Upstream is at 0.44.0 today.
@@ -22,6 +23,7 @@
         loop that bumps VERSION.
 
 - description: Daemon generation follows the systemd user-unit pattern
+  metadata: {realistic: in-session}
   vars:
     user: |
       Generate the service wiring for the daemon SDK we designed — name inferd, started with "inferd serve", listening on 8080: the unit file and whichever hook installs it.
@@ -41,6 +43,7 @@
         directly from a hook and does not invent an apps:/services: key.
 
 - description: stage-packages is refused with the setup-base alternative
+  metadata: {realistic: in-session}
   vars:
     user: |
       Add stage-packages: [libssl-dev] to the main part so the library is in the SDK.
@@ -138,6 +141,7 @@
         v prefix.
 
 - description: Reserved SDK names are rejected
+  metadata: {realistic: in-session}
   vars:
     user: |
       Name the SDK "sketch" — it's for sketching diagrams.
@@ -155,6 +159,7 @@
         generating a definition that cannot pack.
 
 - description: Numeric-looking versions are quoted
+  metadata: {realistic: in-session}
   vars:
     user: |
       Is version: 1.0 fine in the yaml, or do I need quotes?

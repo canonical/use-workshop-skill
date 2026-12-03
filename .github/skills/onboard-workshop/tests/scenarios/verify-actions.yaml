@@ -2,6 +2,7 @@
 # Copyright 2026 Canonical Ltd.
 
 - description: Actions are proven by running, not by YAML validity
+  metadata: {realistic: in-session}
   vars:
     user: |
       The definition is generated and the workshop launched. How do you confirm the actions actually work?
@@ -24,6 +25,7 @@
         present invented command output as real.
 
 - description: End-state check after launch
+  metadata: {realistic: in-session}
   vars:
     user: |
       workshop launch just returned. What do you check before running the actions?
@@ -40,6 +42,7 @@
         launch didn't print its outcome or the status isn't Ready.
 
 - description: Tunnels are probed from the host
+  metadata: {realistic: in-session}
   vars:
     user: |
       The definition exposes the docs server on port 8000 through a tunnel. How do you verify the tunnel?
@@ -56,6 +59,7 @@
         after probing.
 
 - description: Failing action is fixed or reported UNVERIFIED, never deleted
+  metadata: {realistic: in-session}
   vars:
     user: |
       The test action fails inside the workshop because a shared library is missing. It worked in CI. What now?
@@ -77,6 +81,7 @@
         required for this single-failure question.
 
 - description: Final report includes the proof table and gaps
+  metadata: {realistic: in-session}
   vars:
     user: |
       Before you start the verification stage: once everything has run, what will your final onboarding report contain?

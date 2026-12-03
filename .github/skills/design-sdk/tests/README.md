@@ -26,8 +26,10 @@ root for the lane doctrine.
    diagnostic, not a gate): the same scenarios, answered by an agent with
    all three skills installed that loads them itself (Skill, Read, Glob,
    Grep), graded on the final reply by the same judge. Frontmatter-only
-   `skill-selection.yaml` cases are left out: here every case starts from
-   the skill descriptions. `make eval-routing-compare` sets it beside the
+   `skill-selection.yaml` cases are left out: here every cold case starts
+   from the skill descriptions. Cases tagged
+   `metadata: {realistic: in-session}` (a bare dispatch verb, or a
+   follow-up to an earlier step) are sent as `/<skill> <message>`. `make eval-routing-compare` sets it beside the
    gate per case, with the skills loaded and files read. See TESTING.md.
 3. **Agentic E2E** (`make eval-agentic`, $0, heaviest task uses real LXD):
    see `agentic/`.

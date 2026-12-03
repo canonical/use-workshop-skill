@@ -76,12 +76,19 @@ def slim_case(result: dict) -> dict:
                 f.split("/.claude/skills/", 1)[-1] for f in (digest.get("files_read") or [])
             ],
         }
-        expected = ((result.get("vars") or tc.get("vars") or {}).get("expected_skills") or "")
+        vars_ = result.get("vars") or tc.get("vars") or {}
+        expected = vars_.get("expected_skills") or ""
         if expected:
             want = {s for s in expected.split(",") if s}
             got = {str(s).split(":")[-1] for s in (digest.get("skills_invoked") or [])}
             out["agent"]["expected_skills"] = sorted(want)
-            out["agent"]["triggered"] = bool(want & got)
+            if meta.get("invoked_by_user") or vars_.get("invoke"):
+                # Sent as `/<skill> <message>`: the user loaded the skill,
+                # so this case says nothing about triggering.
+                out["agent"]["invoked_by_user"] = meta.get("invoked_by_user") or vars_.get("invoke")
+                out["agent"]["triggered"] = None
+            else:
+                out["agent"]["triggered"] = bool(want & got)
     return out
 
 
@@ -153,6 +160,18 @@ def main() -> int:
         },
         "cases": [slim_case(c) for c in cases],
     }
+    trig = [((c.get("agent") or {}).get("triggered"), c.get("passed")) for c in summary["cases"]
+            if "triggered" in (c.get("agent") or {})]
+    if trig:
+        cold = [(t, ok) for t, ok in trig if t is not None]
+        summary["meta"]["triggering"] = {
+            "cold_cases": len(cold),
+            "triggered": sum(1 for t, _ in cold if t),
+            "passed_when_triggered": sum(1 for t, ok in cold if t and ok),
+            "passed_when_not": sum(1 for t, ok in cold if not t and ok),
+            "in_session_cases": len(trig) - len(cold),
+            "in_session_passed": sum(1 for t, ok in trig if t is None and ok),
+        }
     summary["meta"].update(json.loads(args.extra_meta))
     if copilot_meta:
         summary["meta"]["copilot"] = {

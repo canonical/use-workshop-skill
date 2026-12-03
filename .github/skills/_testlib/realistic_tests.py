@@ -20,6 +20,14 @@ suite_tests.gate_config), so the two always run the same scenarios:
   hand-off; the answer need not spell its name. The `contains` checks stay
   as they are and match that line. Every other case is graded on the bare
   answer.
+- Cases tagged `metadata: {realistic: in-session}` only make sense once the
+  suite's skill is already active: a bare dispatch verb ("verify",
+  "publish"), or a message that refers to an earlier step of the same
+  conversation ("the approved proposal", "you generated", "the part"). They
+  get `vars.invoke`, and the provider sends them as `/<skill> <message>`,
+  which is how a user reaches that state. Triggering is measured on the
+  other (cold) cases only. Tag a case only by that rule, never because it
+  failed to trigger.
 
 Referenced from <suite>/tests/promptfooconfig-realistic.yaml as
 `file://../../_testlib/realistic_tests.py:generate_tests`. run-routing.sh
@@ -54,9 +62,11 @@ def _rubric_note(sibling: str) -> str:
         f"it loaded `{sibling}` and answered from it, that IS the hand-off to "
         f"`{sibling}`, and a full answer from `{sibling}`'s scope is correct. "
         "Clauses above that stop this skill from covering the sibling's scope "
-        "itself (no duplicate tutorial, no improvised commands from the "
-        "sibling's domain) do not apply to that answer. Every other clause "
-        "applies as written.)"
+        "itself do not apply to that answer. This includes every limit on "
+        "how much the hand-off may contain: the count of pointer commands, "
+        "the ban on a walkthrough, tutorial, or verification/diagnosis "
+        "sequence, and the ban on improvised commands from the sibling's "
+        "domain. Every other clause applies as written.)"
     )
 
 
@@ -86,6 +96,8 @@ def generate_tests(config=None):  # noqa: ARG001 (promptfoo passes config)
                 if a.get("type") == "llm-rubric" and isinstance(a.get("value"), str):
                     a["value"] = a["value"].rstrip() + _rubric_note(expected[1])
         vars_["expected_skills"] = ",".join(expected)
+        if (case.get("metadata") or {}).get("realistic") == "in-session":
+            vars_["invoke"] = suite
         out = dict(case)
         out["description"] = f"{case.get('description', path.name)}{SUFFIX}"
         out["vars"] = vars_
@@ -100,6 +112,8 @@ if __name__ == "__main__":
     # Offline self-check (run from a suite's tests/ dir).
     cases = generate_tests()
     handoffs = [c for c in cases if "," in c["vars"]["expected_skills"]]
+    in_session = [c for c in cases if c["vars"].get("invoke")]
     for c in handoffs:
         print(f"- hand-off: {c['description']} -> {c['vars']['expected_skills']}")
-    print(f"ok: {len(cases)} realistic case(s), {len(handoffs)} hand-off(s)")
+    print(f"ok: {len(cases)} realistic case(s), {len(handoffs)} hand-off(s), "
+          f"{len(in_session)} in-session (sent as /<skill> <message>)")

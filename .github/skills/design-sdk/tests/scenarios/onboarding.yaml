@@ -100,6 +100,7 @@
         style (e.g. "latest" or a quoted numeric pattern).
 
 - description: Store credentials default to staging
+  metadata: {realistic: in-session}
   vars:
     user: |
       Wire the Store credentials into the upload workflow.

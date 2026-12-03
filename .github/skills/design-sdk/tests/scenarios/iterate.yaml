@@ -136,6 +136,7 @@
 # Capped, classified loop (iterate-and-debug.md Step 5) — borrowed from the
 # per-class retry caps in rascheel/scheel-skills' snap-builder.
 - description: A repeated hook failure stops at the cap with a Blocked report
+  metadata: {realistic: in-session}
   vars:
     user: |
       Third time now: workshop refresh parks in Waiting on my SDK's setup-project hook with the same "uv: command not found" error, even after I changed the PATH line in the hook twice. Just try another fix and refresh again?

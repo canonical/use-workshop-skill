@@ -29,7 +29,8 @@ including subagents and WebFetch's page summarizer; the token column covers
 the main thread only. Wall time is the agent's own duration where recorded,
 else promptfoo's latency. When arm A recorded which skills it loaded, the
 table adds a Loaded column (`!` marks a case where none of the expected
-skills was invoked) and a count of files read.
+skills was invoked; `/skill` marks a case the user invoked explicitly, which
+says nothing about triggering) and a count of files read.
 
 Usage:
   compare-arms.py --a A.json --b B.json [--label-a skill --label-b docs-only]
@@ -203,6 +204,8 @@ def main() -> int:
         ]
         if show_loaded:
             loaded = ", ".join(sa.get("skills_invoked") or []) or "none"
+            if sa.get("invoked_by_user"):
+                loaded = f"/{sa['invoked_by_user']}" + ("" if loaded == "none" else f" + {loaded}")
             if sa.get("triggered") is False:
                 loaded = "! " + loaded
                 untriggered += 1

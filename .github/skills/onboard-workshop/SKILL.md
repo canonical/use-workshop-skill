@@ -168,6 +168,9 @@ A run of this skill is complete when:
 </success_criteria>
 
 <out_of_scope>
+When a request below belongs to a sibling skill that is installed, load it
+with the Skill tool and follow it (where you cannot load skills, name it).
+
 - Operating, troubleshooting, or evolving an existing workshop (refresh,
   interfaces, parallel worktrees, purge) → the `use-workshop` skill. This
   includes AFTER a successful onboarding: do not append an operations

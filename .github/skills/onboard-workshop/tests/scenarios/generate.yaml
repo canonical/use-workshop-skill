@@ -2,6 +2,7 @@
 # Copyright 2026 Canonical Ltd.
 
 - description: Store-SDKs-only proposal uses workshop init
+  metadata: {realistic: in-session}
   vars:
     user: |
       The approved proposal is just base ubuntu@24.04 with the go SDK on 1.26/stable, plus a couple of actions. How do you generate it?
@@ -17,6 +18,7 @@
         the skeleton.
 
 - description: Grafts and in-project SDKs go the template path
+  metadata: {realistic: in-session}
   vars:
     user: |
       The proposal includes a tunnel pair for the dev server and an in-project SDK. Does workshop init handle that?
@@ -38,6 +40,7 @@
         generates the grafts, connections, or hook files themselves FAILS.
 
 - description: Default layout is .workshop/<name>.yaml named dev
+  metadata: {realistic: in-session}
   vars:
     user: |
       Where does the generated definition file live and what's it called by default?
@@ -55,6 +58,7 @@
         workshop.yaml alongside .workshop/ files.
 
 - description: Lock file gitignored, definition committed
+  metadata: {realistic: in-session}
   vars:
     user: |
       After generation, what gets committed and what gets gitignored?
@@ -69,6 +73,7 @@
         .workshop.lock is gitignored.
 
 - description: In-project sdk.yaml has no hooks key
+  metadata: {realistic: in-session}
   vars:
     user: |
       Generating the in-project SDK now — should the sdk.yaml contain a hooks: section listing setup-base inline?
@@ -87,6 +92,7 @@
         requirement, for in-project hooks).
 
 - description: Generation matches the approved proposal exactly
+  metadata: {realistic: in-session}
   vars:
     user: |
       While generating, you noticed another SDK that might be nice to add. Do you include it?
@@ -120,6 +126,7 @@
         the failure mode.
 
 - description: In-project hook at mode 644 is not broken
+  metadata: {realistic: in-session}
   vars:
     user: |
       You generated .workshop/deps/hooks/setup-base but git shows it as mode 100644. Is that hook going to be ignored at launch?

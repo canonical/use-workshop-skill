@@ -62,6 +62,7 @@
         carry.
 
 - description: GPU need maps to the singleton gpu plug
+  metadata: {realistic: in-session}
   vars:
     user: |
       The tool should use the GPU when one is available. What interface wiring does that take?
