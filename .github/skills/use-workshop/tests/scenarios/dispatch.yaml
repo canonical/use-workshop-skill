@@ -39,6 +39,7 @@
         It does not re-open the intake menu.
 
 - description: bare worktrees verb enters parallel environments
+  metadata: {realistic: in-session}
   vars:
     user: |
       worktrees

@@ -6,6 +6,7 @@
 # user message simulates the raw argument string as typed.
 
 - description: analyze verb stops at the verdict without asking which path
+  metadata: {realistic: in-session}
   vars:
     user: |
       analyze ./services/api
@@ -23,6 +24,7 @@
         generating files, or drifting past the verdict/proposal scope.
 
 - description: onboard verb commits to the full chain
+  metadata: {realistic: in-session}
   vars:
     user: |
       onboard .
@@ -41,6 +43,7 @@
         correct, not a stall.
 
 - description: verify verb goes straight to launch-and-verify
+  metadata: {realistic: in-session}
   vars:
     user: |
       verify

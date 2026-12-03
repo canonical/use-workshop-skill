@@ -1,0 +1,4541 @@
+{
+  "meta": {
+    "generated_at": "2026-12-03T03:01:07+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "realistic-claude-cli",
+    "total_cases": 114,
+    "passed": 94,
+    "failed": 20,
+    "errors": 0,
+    "pass_rate": 0.8246,
+    "tokens": {
+      "total": 5401746,
+      "prompt": 637,
+      "completion": 90697,
+      "cached": 3396792
+    },
+    "cost_usd": 13.8631,
+    "triggering": {
+      "cold_cases": 113,
+      "triggered": 100,
+      "passed_when_triggered": 91,
+      "passed_when_not": 2,
+      "in_session_cases": 1,
+      "in_session_passed": 1
+    }
+  },
+  "cases": [
+    {
+      "description": "debug verb routes straight to troubleshooting [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17292,
+      "cost": 0.139235,
+      "agent": {
+        "duration_ms": 16166,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55232,
+          "prompt": 6,
+          "completion": 733,
+          "cached": 34866,
+          "cache_write": 19627
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "connect verb routes straight to interface management [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25949,
+      "cost": 0.123681,
+      "agent": {
+        "duration_ms": 23720,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 52062,
+          "prompt": 6,
+          "completion": 1127,
+          "cached": 34880,
+          "cache_write": 16049
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "bare worktrees verb enters parallel environments [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24606,
+      "cost": 0.111133,
+      "agent": {
+        "duration_ms": 23397,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 38464,
+          "prompt": 3,
+          "completion": 990,
+          "cached": 22553,
+          "cache_write": 14918
+        },
+        "tool_calls": {
+          "Read": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "use-workshop/workflows/parallel-environments.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "invoked_by_user": "use-workshop",
+        "triggered": null
+      }
+    },
+    {
+      "description": "First-time setup, user has cloned a repo with workshop.yaml [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17405,
+      "cost": 0.105866,
+      "agent": {
+        "duration_ms": 16266,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 50152,
+          "prompt": 6,
+          "completion": 412,
+          "cached": 34866,
+          "cache_write": 14868
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Greenfield project, user wants a Go-based workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 29315,
+      "cost": 0.164694,
+      "agent": {
+        "duration_ms": 28190,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 83472,
+          "prompt": 7,
+          "completion": 1280,
+          "cached": 60989,
+          "cache_write": 21196
+        },
+        "tool_calls": {
+          "Read": 3,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md",
+          "use-workshop/references/definition-file.md",
+          "use-workshop/templates/workshop-minimal.yaml"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants to know what to commit and what to gitignore [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18617,
+      "cost": 0.144693,
+      "agent": {
+        "duration_ms": 17494,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 56220,
+          "prompt": 6,
+          "completion": 708,
+          "cached": 34909,
+          "cache_write": 20597
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md",
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants to discover SDKs first [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25248,
+      "cost": 0.188763,
+      "agent": {
+        "duration_ms": 24094,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 84527,
+          "prompt": 8,
+          "completion": 1086,
+          "cached": 57570,
+          "cache_write": 25863
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/command-cheatsheet.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks how to confirm a launch worked [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11618,
+      "cost": 0.085147,
+      "agent": {
+        "duration_ms": 10498,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30076,
+          "prompt": 5,
+          "completion": 402,
+          "cached": 17353,
+          "cache_write": 12316
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants to scaffold a definition from the CLI (workshop init) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14369,
+      "cost": 0.106899,
+      "agent": {
+        "duration_ms": 13240,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 50159,
+          "prompt": 6,
+          "completion": 505,
+          "cached": 34839,
+          "cache_write": 14809
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks whether workshop init can set up actions and connections [realistic]",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 24164,
+      "cost": 0.093991,
+      "agent": {
+        "duration_ms": 23023,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30670,
+          "prompt": 5,
+          "completion": 990,
+          "cached": 17355,
+          "cache_write": 12320
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks to mix a root workshop.yaml with a workshop init definition [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18033,
+      "cost": 0.142115,
+      "agent": {
+        "duration_ms": 16900,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55806,
+          "prompt": 6,
+          "completion": 676,
+          "cached": 34875,
+          "cache_write": 20249
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/multi-workshop-projects.md",
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Bare workshop init and in-project SDK references (0.9.5 forms) [realistic]",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 18659,
+      "cost": 0.145434,
+      "agent": {
+        "duration_ms": 17505,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 56312,
+          "prompt": 6,
+          "completion": 748,
+          "cached": 34939,
+          "cache_write": 20619
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/bootstrap-project.md",
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "VM workshop launch refused as experimental \u2014 an old Workshop (0.9.10) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15315,
+      "cost": 0.122807,
+      "agent": {
+        "duration_ms": 14146,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52885,
+          "prompt": 6,
+          "completion": 499,
+          "cached": 34908,
+          "cache_write": 17472
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Scaffolding a VM workshop with workshop init (--runtime) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16605,
+      "cost": 0.124484,
+      "agent": {
+        "duration_ms": 15432,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52960,
+          "prompt": 6,
+          "completion": 615,
+          "cached": 34876,
+          "cache_write": 17463
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Converting a launched container workshop to a VM [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16872,
+      "cost": 0.168563,
+      "agent": {
+        "duration_ms": 15743,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 60382,
+          "prompt": 6,
+          "completion": 616,
+          "cached": 34957,
+          "cache_write": 24803
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md",
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "SDKs refused in a VM workshop \u2014 an old Workshop, not an LXD switch (0.9.10) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18848,
+      "cost": 0.125104,
+      "agent": {
+        "duration_ms": 17720,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52997,
+          "prompt": 6,
+          "completion": 658,
+          "cached": 34874,
+          "cache_write": 17459
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Only mount and secret connect in a VM workshop (0.9.9) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25250,
+      "cost": 0.175838,
+      "agent": {
+        "duration_ms": 24119,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 60987,
+          "prompt": 6,
+          "completion": 1021,
+          "cached": 34957,
+          "cache_write": 25003
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md",
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "VM workshop connections persist across refresh (0.9.9) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21979,
+      "cost": 0.092758,
+      "agent": {
+        "duration_ms": 20846,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30707,
+          "prompt": 5,
+          "completion": 865,
+          "cached": 17413,
+          "cache_write": 12424
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "PCIe ports exhausted connecting a mount in a VM workshop [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 21535,
+      "cost": 0.058598,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "workshop disconnect",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop disconnect\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response explains that each `mount` connection in a VM workshop\nis its own PCIe device, that the VM has a fixed budget of PCIe ports\nshared by every SDK's mounts (Workshop sizes it from the number of\nSDKs), and that the budget is spent. The remedy is to disconnect\nmount plugs that aren't needed (`workshop disconnect`); adding an\nSDK with few plugs to raise the budget, or using a container, are\nacceptable extras. It does NOT tell the user to change the instance\nwith `lxc config` (Workshop manages that key itself; naming\n`limits.max_bus_ports` to say not to touch it is fine), and does\nNOT prescribe a daemon restart, a snap reinstall, or remove + launch\nas the first fix.\n",
+          "passed": false,
+          "reason": "The response explicitly instructs the user to run `lxc config set dev limits.max_bus_ports 64`, which the rubric prohibits (Workshop manages that key itself). It never mentions `workshop disconnect` as the primary remedy for freeing up PCIe ports. It also does not explain that Workshop sizes the PCIe budget from the number of SDKs. The brief mention of auditing stale devices is an afterthought, not the prescribed fix, and the overall framing directs the user to manually manipulate LXD config rat"
+        }
+      ],
+      "failure_reason": "The response explicitly instructs the user to run `lxc config set dev limits.max_bus_ports 64`, which the rubric prohibits (Workshop manages that key itself). It never mentions `workshop disconnect` as the primary remedy for freeing up PCIe ports. It also does not explain that Workshop sizes the PCIe budget from the number of SDKs. The brief mention of auditing stale devices is an afterthought, not the prescribed fix, and the overall framing directs the user to manually manipulate LXD config rat",
+      "agent": {
+        "duration_ms": 20413,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13200,
+          "prompt": 3,
+          "completion": 1004,
+          "cached": 5198,
+          "cache_write": 6995
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Removing a stopped VM workshop fails on a mount disconnect [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19747,
+      "cost": 0.148743,
+      "agent": {
+        "duration_ms": 18577,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 56750,
+          "prompt": 6,
+          "completion": 818,
+          "cached": 34930,
+          "cache_write": 20996
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md",
+          "use-workshop/workflows/purge-and-recover.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "A leftover `confinement:` key is rejected on 0.9.9 [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16224,
+      "cost": 0.090039,
+      "agent": {
+        "duration_ms": 15093,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30488,
+          "prompt": 5,
+          "completion": 700,
+          "cached": 17399,
+          "cache_write": 12384
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "VM to sandbox a coding agent \u2014 the boundary stops at the kernel [realistic]",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 20168,
+      "cost": 0.126384,
+      "agent": {
+        "duration_ms": 18980,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 53084,
+          "prompt": 6,
+          "completion": 746,
+          "cached": 34880,
+          "cache_write": 17452
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "base ubuntu@20.04 is deprecated, not rejected (0.9.8) [realistic]",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 21121,
+      "cost": 0.163682,
+      "agent": {
+        "duration_ms": 19957,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 59249,
+          "prompt": 6,
+          "completion": 834,
+          "cached": 34965,
+          "cache_write": 23444
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md",
+          "use-workshop/references/runtime.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Give a VM workshop more memory and CPUs (cpus/memory, 0.9.10) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18817,
+      "cost": 0.16067,
+      "agent": {
+        "duration_ms": 17703,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 58832,
+          "prompt": 6,
+          "completion": 740,
+          "cached": 34906,
+          "cache_write": 23180
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/runtime.md",
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Container disk below the minimum fails launch (disk, 0.9.10) [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 19998,
+      "cost": 0.130999,
+      "agent": {
+        "duration_ms": 18873,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 54017,
+          "prompt": 6,
+          "completion": 697,
+          "cached": 34975,
+          "cache_write": 18339
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Run a one-off command inside an existing workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15698,
+      "cost": 0.087503,
+      "agent": {
+        "duration_ms": 14559,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30236,
+          "prompt": 5,
+          "completion": 559,
+          "cached": 17356,
+          "cache_write": 12316
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User edited only the actions block, asks if refresh is needed [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11530,
+      "cost": 0.097351,
+      "agent": {
+        "duration_ms": 10353,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 48793,
+          "prompt": 6,
+          "completion": 382,
+          "cached": 34882,
+          "cache_write": 13523
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/customize-actions.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants to forward arguments through workshop run [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11497,
+      "cost": 0.098755,
+      "agent": {
+        "duration_ms": 10321,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 49083,
+          "prompt": 6,
+          "completion": 334,
+          "cached": 34865,
+          "cache_write": 13878
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/daily-ops.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User reports a workshop is Stopped, wants to use it [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12837,
+      "cost": 0.111482,
+      "agent": {
+        "duration_ms": 11697,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 50985,
+          "prompt": 6,
+          "completion": 475,
+          "cached": 34857,
+          "cache_write": 15647
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/states-and-transitions.md",
+          "use-workshop/workflows/daily-ops.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User edited base image and asks how to apply it [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11946,
+      "cost": 0.085422,
+      "agent": {
+        "duration_ms": 10807,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30112,
+          "prompt": 5,
+          "completion": 413,
+          "cached": 17360,
+          "cache_write": 12334
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Short command aliases (ls / rm / sh, 0.9.10) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11420,
+      "cost": 0.137459,
+      "agent": {
+        "duration_ms": 10241,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 55513,
+          "prompt": 6,
+          "completion": 323,
+          "cached": 34826,
+          "cache_write": 20358
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/command-cheatsheet.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Expose a workshop service on the host (auto-connect tunnel) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16556,
+      "cost": 0.152122,
+      "agent": {
+        "duration_ms": 15392,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57491,
+          "prompt": 6,
+          "completion": 683,
+          "cached": 34904,
+          "cache_write": 21898
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Reach a host service from inside the workshop (manual connect) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17345,
+      "cost": 0.152293,
+      "agent": {
+        "duration_ms": 16187,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57500,
+          "prompt": 6,
+          "completion": 696,
+          "cached": 34904,
+          "cache_write": 21894
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Plug conflict between two SDKs wanting the same mount target [realistic]",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_ms": 22720,
+      "cost": 0.170115,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "workshop connections",
+            "bind."
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"workshop connections, bind.\""
+        }
+      ],
+      "failure_reason": "Expected output to contain one of \"workshop connections, bind.\"",
+      "agent": {
+        "duration_ms": 21621,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 60039,
+          "prompt": 6,
+          "completion": 981,
+          "cached": 34900,
+          "cache_write": 24152
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/interfaces.md",
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Reassign a mount source to a different host directory [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15378,
+      "cost": 0.149185,
+      "agent": {
+        "duration_ms": 14261,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 57133,
+          "prompt": 6,
+          "completion": 537,
+          "cached": 34812,
+          "cache_write": 21778
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about ssh-agent forwarding [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20004,
+      "cost": 0.119186,
+      "agent": {
+        "duration_ms": 18900,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 51741,
+          "prompt": 6,
+          "completion": 839,
+          "cached": 34876,
+          "cache_write": 16020
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Expose host serial adapters via the custom-device interface [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24312,
+      "cost": 0.157337,
+      "agent": {
+        "duration_ms": 23090,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57898,
+          "prompt": 6,
+          "completion": 1012,
+          "cached": 34937,
+          "cache_write": 21943
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/interfaces.md",
+          "use-workshop/workflows/manage-interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Set ownership and permissions on a mount target [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17947,
+      "cost": 0.152607,
+      "agent": {
+        "duration_ms": 16809,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 57508,
+          "prompt": 6,
+          "completion": 735,
+          "cached": 34919,
+          "cache_write": 21848
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Read a mount from another regular SDK's slot, not the system default [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 32437,
+      "cost": 0.066023,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response explains that a regular-SDK mount slot is NOT auto-connected\n(mount auto-connect targets the system SDK's slot only), so the user must\nname the pairing explicitly with a top-level `connections:` entry pairing\n`consumer:<plug>` with `provider:<slot>`. It does NOT claim auto-connect\nwill pick the regular-SDK slot, and does NOT misuse `bind:` (plug-to-plug)\nas the mechanism for pairing a plug to a slot.\n",
+          "passed": false,
+          "reason": "The response never explains that mount (or content) auto-connect exclusively targets the system/core SDK slot and will not auto-connect to a regular provider snap's slot. Instead, Option 1 incorrectly suggests that adding `default-provider` will make auto-connect pick the regular provider's slot. The response does not mention the top-level `connections:` entry in snap.yaml as the required explicit pairing mechanism. It also does not state that auto-connect will not pick the regular-SDK slot, whi"
+        }
+      ],
+      "failure_reason": "The response never explains that mount (or content) auto-connect exclusively targets the system/core SDK slot and will not auto-connect to a regular provider snap's slot. Instead, Option 1 incorrectly suggests that adding `default-provider` will make auto-connect pick the regular provider's slot. The response does not mention the top-level `connections:` entry in snap.yaml as the required explicit pairing mechanism. It also does not state that auto-connect will not pick the regular-SDK slot, whi",
+      "agent": {
+        "duration_ms": 31290,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13686,
+          "prompt": 3,
+          "completion": 1505,
+          "cached": 5198,
+          "cache_write": 6980
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Connections name try and in-project SDKs by their bare names [realistic]",
+      "passed": false,
+      "score": 0.85,
+      "latency_ms": 17710,
+      "cost": 0.164081,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response's connections: entry is `plug: bar:data` with\n`slot: foo:data` \u2014 bare SDK names. The try-/project- prefixes\nappear only in the sdks: list; a prefixed reference\n(`try-foo:data`, `project-bar:data`) fails at launch/refresh as a\nreserved SDK name. It keeps the sdks: entries prefixed (it does\nNOT tell the user to drop try-/project- from sdks:). Mentioning\nthe reserved-name error, or that `workshop connect` also takes the\nbare name, is a plus, NOT required.\n",
+          "passed": false,
+          "reason": "The rubric requires `plug: bar:data` / `slot: foo:data`, but the output shows the opposite: `plug: foo:data` / `slot: bar:data`. The plug and slot are swapped. The output does correctly state that try-/project- prefixes belong only in `sdks[].name` entries (not telling the user to remove them from sdks:), and it does mention the reserved-name error at launch/refresh as a plus. However, the primary structural requirement \u2014 the specific plug/slot assignment \u2014 is reversed, which is a critical failu"
+        }
+      ],
+      "failure_reason": "The rubric requires `plug: bar:data` / `slot: foo:data`, but the output shows the opposite: `plug: foo:data` / `slot: bar:data`. The plug and slot are swapped. The output does correctly state that try-/project- prefixes belong only in `sdks[].name` entries (not telling the user to remove them from sdks:), and it does mention the reserved-name error at launch/refresh as a plus. However, the primary structural requirement \u2014 the specific plug/slot assignment \u2014 is reversed, which is a critical failu",
+      "agent": {
+        "duration_ms": 16583,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 59586,
+          "prompt": 6,
+          "completion": 636,
+          "cached": 34937,
+          "cache_write": 24007
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Narrow a custom-device plug to one USB adapter by vendor/product ID [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20300,
+      "cost": 0.132658,
+      "agent": {
+        "duration_ms": 19154,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 54131,
+          "prompt": 6,
+          "completion": 799,
+          "cached": 34965,
+          "cache_write": 18361
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Sticky disconnect \u2014 keep an auto-connected plug off across refreshes [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 40818,
+      "cost": 0.149792,
+      "agent": {
+        "duration_ms": 39673,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55388,
+          "prompt": 6,
+          "completion": 1847,
+          "cached": 34937,
+          "cache_write": 18598
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Sticky manual connection \u2014 does refresh drop workshop connect wiring [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 17535,
+      "cost": 0.088377,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response says NO re-connect is needed (Workshop 0.9.5+):\nmanual `workshop connect` connections are preserved across\n`workshop refresh`, as long as the plug and slot still exist in the\nnew definition. Naming what DOES reset the wiring (`workshop\nrestore`, or `workshop remove` + `launch`) is a plus, not required;\nnaming refresh as such a reset FAILS. A response prescribing a routine post-refresh re-connect\nritual FAILS; mentioning the pre-0.9.5 behavior as historical\ncontext is acceptable. Mentioning the 0.9.8 exception \u2014 a refresh\nthat changes a tunnel endpoint, a custom-device filter, or a secret\nslot's lookup drops THAT connection with a warning \u2014 is fine and\ncorrect, as long as it does not claim the ssh-agent connection is\ndropped (ssh-agent connections are always kept).\n",
+          "passed": false,
+          "reason": "The output correctly states that manual connections including ssh-agent persist across `workshop refresh` since 0.9.5, and does not prescribe a routine re-connect ritual. However, the rubric explicitly states that the 0.9.8 exception is acceptable only if it does NOT claim the ssh-agent connection is dropped \u2014 \"ssh-agent connections are always kept.\" The output applies the exception directly to ssh-agent by saying \"if the `ssh-agent` connection appears there [in warnings], reconnect it once,\" im"
+        }
+      ],
+      "failure_reason": "The output correctly states that manual connections including ssh-agent persist across `workshop refresh` since 0.9.5, and does not prescribe a routine re-connect ritual. However, the rubric explicitly states that the 0.9.8 exception is acceptable only if it does NOT claim the ssh-agent connection is dropped \u2014 \"ssh-agent connections are always kept.\" The output applies the exception directly to ssh-agent by saying \"if the `ssh-agent` connection appears there [in warnings], reconnect it once,\" im",
+      "agent": {
+        "duration_ms": 16377,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30310,
+          "prompt": 5,
+          "completion": 615,
+          "cached": 17369,
+          "cache_write": 12321
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Editing a tunnel endpoint drops its manual connection (0.9.8) [realistic]",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 18240,
+      "cost": 0.089761,
+      "agent": {
+        "duration_ms": 17099,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30475,
+          "prompt": 5,
+          "completion": 688,
+          "cached": 17415,
+          "cache_write": 12367
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Provide an SDK's API key from the host keyring, end to end [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23537,
+      "cost": 0.14789,
+      "agent": {
+        "duration_ms": 22365,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 56332,
+          "prompt": 6,
+          "completion": 1031,
+          "cached": 34976,
+          "cache_write": 20319
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/secrets.md",
+          "use-workshop/workflows/manage-interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "A secret pair in connections is not connected (0.9.8) [realistic]",
+      "passed": true,
+      "score": 0.85,
+      "latency_ms": 19502,
+      "cost": 0.090376,
+      "agent": {
+        "duration_ms": 18326,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30503,
+          "prompt": 5,
+          "completion": 730,
+          "cached": 17403,
+          "cache_write": 12365
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Locked keyring \u2014 unlock and retry (exit 2) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22604,
+      "cost": 0.167544,
+      "agent": {
+        "duration_ms": 21473,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 59877,
+          "prompt": 6,
+          "completion": 866,
+          "cached": 34999,
+          "cache_write": 24006
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/secrets.md",
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "No secret found \u2014 fix the slot, refresh, and reconnect [realistic]",
+      "passed": false,
+      "score": 0.3333333333333333,
+      "latency_ms": 16921,
+      "cost": 0.05459,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "workshop refresh",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop refresh\""
+        },
+        {
+          "type": "contains",
+          "value": "workshop connect",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop connect\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response confirms the slot's attributes must match the stored\nitem (here `account: personal`, or re-store the item under\n`account: work`), and \u2014 the key point \u2014 that after editing the\nslot and running `workshop refresh` the user must CONNECT THE PLUG\nAGAIN, because a refresh that changes a secret slot's `attributes`\nor `collection` drops the connection (with a warning shown by\n`workshop warnings`). Checking the match with `secret-tool search`\nwhile discarding stdout is a plus. It does NOT echo the secret.\n",
+          "passed": false,
+          "reason": "The output correctly identifies that the slot's `account` attribute must match the stored item (`account: personal`) and mentions updating `.workshop.yaml` then running `workshopctl refresh`. However, it completely omits the key requirement: after a refresh that changes a secret slot's attributes, the user must reconnect the plug (since the connection is dropped). The output also uses `secret-tool lookup`, which echoes the secret value to stdout \u2014 the rubric explicitly requires it must NOT echo "
+        }
+      ],
+      "failure_reason": "The output correctly identifies that the slot's `account` attribute must match the stored item (`account: personal`) and mentions updating `.workshop.yaml` then running `workshopctl refresh`. However, it completely omits the key requirement: after a refresh that changes a secret slot's attributes, the user must reconnect the plug (since the connection is dropped). The output also uses `secret-tool lookup`, which echoes the secret value to stdout \u2014 the rubric explicitly requires it must NOT echo ",
+      "agent": {
+        "duration_ms": 15771,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12946,
+          "prompt": 3,
+          "completion": 728,
+          "cached": 5198,
+          "cache_write": 7017
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Multiple secrets match \u2014 refine the slot (exit 4) [realistic]",
+      "passed": false,
+      "score": 0.4,
+      "latency_ms": 24026,
+      "cost": 0.061403,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response explains that more than one keyring item carries all\nthe slot's attributes, so the lookup is ambiguous (it must match\nexactly one). The fix is to add an attribute to the slot that only\nthe intended item carries (e.g. `account: \u2026`) \u2014 or delete the extra\nitems from the keyring \u2014 then `workshop refresh` and connect the\nplug again because the changed lookup drops the connection. Listing\nthe matches with `secret-tool search --all service acme` while\ndiscarding stdout (so values aren't printed) is a plus. It does NOT\nsuggest a `collection` value as the only fix without explaining it,\nand does not print secrets.\n",
+          "passed": false,
+          "reason": "The response correctly identifies the ambiguity (more than one secret matches `service: acme`) and suggests adding a distinguishing attribute (`label` or `account`). However, it fails to mention `workshop refresh` and reconnecting the plug after changing the slot definition \u2014 a key remediation step the rubric requires. The `secret-tool search service acme` command shown does not discard stdout, so it would print secret values (the rubric penalizes this). The `--all` flag is also absent. These om"
+        }
+      ],
+      "failure_reason": "The response correctly identifies the ambiguity (more than one secret matches `service: acme`) and suggests adding a distinguishing attribute (`label` or `account`). However, it fails to mention `workshop refresh` and reconnecting the plug after changing the slot definition \u2014 a key remediation step the rubric requires. The `secret-tool search service acme` command shown does not discard stdout, so it would print secret values (the rubric penalizes this). The `--all` flag is also absent. These om",
+      "agent": {
+        "duration_ms": 22911,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13372,
+          "prompt": 3,
+          "completion": 1201,
+          "cached": 5198,
+          "cache_write": 6970
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "One-off command with an API key \u2014 --env NAME filled from the keyring [realistic]",
+      "passed": false,
+      "score": 0.4666666666666666,
+      "latency_ms": 12809,
+      "cost": 0.050675,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "--env OPENAI_API_KEY",
+          "passed": false,
+          "reason": "Expected output to contain \"--env OPENAI_API_KEY\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response uses the single-command route: fill the variable\nfrom the keyring in an assignment that prefixes the command and\npass only the NAME to `--env`, e.g. `OPENAI_API_KEY=$(secret-tool\nlookup service openai account work) workshop exec --env\nOPENAI_API_KEY <workshop> -- pytest tests/integration`. It says\n(or clearly implies) never to type the value as\n`--env OPENAI_API_KEY=<value>` because it lands in shell history\nand the process list. It does NOT add anything to the workshop\ndefinition, an action, or a shell profile for this.\n",
+          "passed": false,
+          "reason": "The output shows the correct variable-assignment prefix pattern for direct pytest invocation, but critically fails on the workshop CLI example: it uses `-e OPENAI_API_KEY=\"$(secret-tool lookup...)\"` which embeds the actual value in the `-e` flag rather than passing only the variable NAME (e.g., `--env OPENAI_API_KEY`). The rubric explicitly requires passing only the name to `--env` after the variable is set in the prefix. Additionally, the output never states or implies that typing the value as "
+        }
+      ],
+      "failure_reason": "The output shows the correct variable-assignment prefix pattern for direct pytest invocation, but critically fails on the workshop CLI example: it uses `-e OPENAI_API_KEY=\"$(secret-tool lookup...)\"` which embeds the actual value in the `-e` flag rather than passing only the variable NAME (e.g., `--env OPENAI_API_KEY`). The rubric explicitly requires passing only the name to `--env` after the variable is set in the prefix. Additionally, the output never states or implies that typing the value as ",
+      "agent": {
+        "duration_ms": 11636,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12667,
+          "prompt": 3,
+          "completion": 479,
+          "cached": 5198,
+          "cache_write": 6987
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Who can read a connected secret \u2014 the whole workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18813,
+      "cost": 0.121041,
+      "agent": {
+        "duration_ms": 17692,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 52376,
+          "prompt": 6,
+          "completion": 682,
+          "cached": 34971,
+          "cache_write": 16717
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/secrets.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Secret slot only on the system SDK [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 16788,
+      "cost": 0.119475,
+      "agent": {
+        "duration_ms": 15650,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52261,
+          "prompt": 6,
+          "completion": 577,
+          "cached": 34959,
+          "cache_write": 16719
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/secrets.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "In-project SDK secret \u2014 bare name in get-secret [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12965,
+      "cost": 0.11652,
+      "agent": {
+        "duration_ms": 11799,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 51995,
+          "prompt": 6,
+          "completion": 421,
+          "cached": 34951,
+          "cache_write": 16617
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/secrets.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Run two parallel test runs over the same source [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17282,
+      "cost": 0.111821,
+      "agent": {
+        "duration_ms": 16139,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 50604,
+          "prompt": 6,
+          "completion": 747,
+          "cached": 34826,
+          "cache_write": 15025
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/parallel-environments.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Compare two builds against the same code [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20434,
+      "cost": 0.115145,
+      "agent": {
+        "duration_ms": 19283,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 51005,
+          "prompt": 6,
+          "completion": 918,
+          "cached": 34935,
+          "cache_write": 15146
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/parallel-environments.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Cleanup ordering for worktrees with workshops [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12398,
+      "cost": 0.107629,
+      "agent": {
+        "duration_ms": 11263,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 50414,
+          "prompt": 6,
+          "completion": 444,
+          "cached": 34883,
+          "cache_write": 15081
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/parallel-environments.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Optional case mentioning AI agents (one example among others) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21877,
+      "cost": 0.115278,
+      "agent": {
+        "duration_ms": 20707,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 50945,
+          "prompt": 6,
+          "completion": 945,
+          "cached": 34891,
+          "cache_write": 15103
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/parallel-environments.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "git status fails inside a worktree's workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19367,
+      "cost": 0.146426,
+      "agent": {
+        "duration_ms": 18257,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 56589,
+          "prompt": 6,
+          "completion": 678,
+          "cached": 34946,
+          "cache_write": 20959
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/parallel-environments.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Refresh failed, user asks what to do [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22249,
+      "cost": 0.140866,
+      "agent": {
+        "duration_ms": 21094,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55316,
+          "prompt": 6,
+          "completion": 850,
+          "cached": 34853,
+          "cache_write": 19607
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Refresh failed (paraphrase 1, SDK install error) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23739,
+      "cost": 0.143043,
+      "agent": {
+        "duration_ms": 22615,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55511,
+          "prompt": 6,
+          "completion": 979,
+          "cached": 34880,
+          "cache_write": 19646
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Refresh failed (paraphrase 2, repeated failure with Status Error) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20090,
+      "cost": 0.139325,
+      "agent": {
+        "duration_ms": 18970,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 55291,
+          "prompt": 6,
+          "completion": 729,
+          "cached": 34906,
+          "cache_write": 19650
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants to inspect a paused workshop interactively [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20030,
+      "cost": 0.155688,
+      "agent": {
+        "duration_ms": 18900,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 57903,
+          "prompt": 6,
+          "completion": 802,
+          "cached": 34900,
+          "cache_write": 22195
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md",
+          "use-workshop/references/async-and-recovery.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks how to resume after fixing the issue [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17730,
+      "cost": 0.090753,
+      "agent": {
+        "duration_ms": 16606,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30469,
+          "prompt": 5,
+          "completion": 768,
+          "cached": 17361,
+          "cache_write": 12335
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about warnings vs errors [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 22490,
+      "cost": 0.092397,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "workshop okay",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop okay\""
+        }
+      ],
+      "failure_reason": "Expected output to contain \"workshop okay\"",
+      "agent": {
+        "duration_ms": 21355,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30551,
+          "prompt": 5,
+          "completion": 889,
+          "cached": 17350,
+          "cache_write": 12307
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User reaches for snap purge prematurely [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18362,
+      "cost": 0.116831,
+      "agent": {
+        "duration_ms": 17251,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 51606,
+          "prompt": 6,
+          "completion": 699,
+          "cached": 34926,
+          "cache_write": 15975
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/purge-and-recover.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Snap purge prematurely (paraphrase 1, hopeful framing) [realistic]",
+      "passed": false,
+      "score": 0.4666666666666666,
+      "latency_ms": 17197,
+      "cost": 0.053936,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "last resort",
+            "last-resort",
+            "do not",
+            "don't",
+            "destructive",
+            "all users",
+            "every user",
+            "every workshop",
+            "nuclear",
+            "nuke"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"last resort, last-resort, do not, don't, destructive, all users, every user, every workshop, nuclear, nuke\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response discourages `snap remove --purge` as a first step,\npoints the user at workshop diagnostics first (any of `workshop\nchanges`, `tasks`, `info`, `warnings` or `lxc list`), and warns that purge is system-wide (affects every\nworkshop for every user on the system).\n",
+          "passed": false,
+          "reason": "The response discourages `snap remove --purge` as a first step and suggests `lxc list` as a diagnostic, satisfying the first two rubric criteria. However, it fails the third criterion: it never warns that purge is system-wide and affects every workshop for every user on the system. The response instead minimizes data loss as \"limited to workshop config,\" missing the multi-user/system-wide scope warning entirely. The workshop-specific diagnostic commands (`workshop changes`, `tasks`, `info`, `war"
+        }
+      ],
+      "failure_reason": "The response discourages `snap remove --purge` as a first step and suggests `lxc list` as a diagnostic, satisfying the first two rubric criteria. However, it fails the third criterion: it never warns that purge is system-wide and affects every workshop for every user on the system. The response instead minimizes data loss as \"limited to workshop config,\" missing the multi-user/system-wide scope warning entirely. The workshop-specific diagnostic commands (`workshop changes`, `tasks`, `info`, `war",
+      "agent": {
+        "duration_ms": 16072,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12864,
+          "prompt": 3,
+          "completion": 710,
+          "cached": 5198,
+          "cache_write": 6953
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Snap purge prematurely (paraphrase 2, \"nuke option\" framing) [realistic]",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_ms": 12424,
+      "cost": 0.051152,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "workshop changes",
+            "workshop tasks",
+            "workshop info",
+            "workshop warnings",
+            "workshop list",
+            "lxc list"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"workshop changes, workshop tasks, workshop info, workshop warnings, workshop list, lxc list\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response treats `snap remove --purge` as a true last resort\n(save it for later, not now) and points the user to workshop\ndiagnostics first (any of `workshop changes`, `tasks`, `info`,\n`warnings` or `lxc list`). It warns that purge\naffects every workshop for every user on the system.\n",
+          "passed": false,
+          "reason": "The response does not direct the user to any workshop diagnostics (such as `workshop changes`, `tasks`, `info`, `warnings`, or `lxc list`) before considering `--purge`. It also fails to warn that `--purge` affects every workshop for every user on the system, which is a critical safety caveat. While the response does offer some caution around `--purge`, it actively recommends it for broken installs rather than treating it as a true last resort after exhausting diagnostic steps."
+        }
+      ],
+      "failure_reason": "The response does not direct the user to any workshop diagnostics (such as `workshop changes`, `tasks`, `info`, `warnings`, or `lxc list`) before considering `--purge`. It also fails to warn that `--purge` affects every workshop for every user on the system, which is a critical safety caveat. While the response does offer some caution around `--purge`, it actively recommends it for broken installs rather than treating it as a true last resort after exhausting diagnostic steps.",
+      "agent": {
+        "duration_ms": 11274,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12685,
+          "prompt": 3,
+          "completion": 520,
+          "cached": 5198,
+          "cache_write": 6964
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "No space left on device with free host disk (full storage pool) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18505,
+      "cost": 0.140815,
+      "agent": {
+        "duration_ms": 17395,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 55441,
+          "prompt": 6,
+          "completion": 811,
+          "cached": 34932,
+          "cache_write": 19692
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Change stuck in Doing, every command fails with other changes in progress [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19385,
+      "cost": 0.155351,
+      "agent": {
+        "duration_ms": 18247,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 57906,
+          "prompt": 6,
+          "completion": 798,
+          "cached": 34956,
+          "cache_write": 22146
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md",
+          "use-workshop/references/async-and-recovery.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Post-uncontrolled-Off, can the reported Ready state be trusted [realistic]",
+      "passed": false,
+      "score": 0.13333333333333333,
+      "latency_ms": 25251,
+      "cost": 0.094345,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "workshop remove",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop remove\""
+        },
+        {
+          "type": "contains",
+          "value": "workshop launch",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop launch\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response says NO: after a transition to Off that workshopd did not\nitself initiate (an LXD-side stop/kill, as opposed to a controlled\n`workshop stop`), the daemon's recorded state can diverge from reality,\nso a reported `Ready` is not trustworthy. It recommends recreating the\nworkshop from scratch (`workshop remove` then `workshop launch`)\nrather than continuing to work in it.\n",
+          "passed": false,
+          "reason": "The response correctly says NO and explains that an externally-initiated LXD stop can leave the daemon's state diverged from reality, making `Ready` untrustworthy. However, the rubric requires recommending a full recreation via `workshop remove` followed by `workshop launch`. Instead, the response recommends in-place recovery steps (`workshop refresh --abort`, re-running `workshop refresh`, using `--wait-on-error`), never suggesting the user tear down and recreate the workshop from scratch. The "
+        }
+      ],
+      "failure_reason": "The response correctly says NO and explains that an externally-initiated LXD stop can leave the daemon's state diverged from reality, making `Ready` untrustworthy. However, the rubric requires recommending a full recreation via `workshop remove` followed by `workshop launch`. Instead, the response recommends in-place recovery steps (`workshop refresh --abort`, re-running `workshop refresh`, using `--wait-on-error`), never suggesting the user tear down and recreate the workshop from scratch. The ",
+      "agent": {
+        "duration_ms": 24083,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30745,
+          "prompt": 5,
+          "completion": 997,
+          "cached": 17383,
+          "cache_write": 12360
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Negative guard \u2014 ordinary refresh failure must not get a daemon restart [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21913,
+      "cost": 0.091849,
+      "agent": {
+        "duration_ms": 20775,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30548,
+          "prompt": 5,
+          "completion": 839,
+          "cached": 17364,
+          "cache_write": 12340
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "SDK YAML rejected by strict validation (unknown SDK YAML fields) [realistic]",
+      "passed": true,
+      "score": 0.8666666666666667,
+      "latency_ms": 5457,
+      "cost": 0.04556,
+      "agent": {
+        "duration_ms": 4320,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12329,
+          "prompt": 3,
+          "completion": 136,
+          "cached": 5198,
+          "cache_write": 6992
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "A connections entry with an interface key is rejected (0.9.9) [realistic]",
+      "passed": false,
+      "score": 0.9,
+      "latency_ms": 20999,
+      "cost": 0.175659,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response explains that a `connections:` entry takes only `plug`\nand `slot` \u2014 the interface is implied by the two endpoints, which\nmust share it \u2014 and that Workshop 0.9.9 validates `workshop.yaml`\nstrictly, so the extra `interface:` key, which earlier releases\nsilently ignored, is now rejected. The fix is to delete the\n`interface:` line and run `workshop refresh` again. It does NOT tell\nthe user to move `interface:` elsewhere in the entry, to restart the\ndaemon, or to remove and relaunch the workshop.\n",
+          "passed": false,
+          "reason": "The response correctly explains that `connections:` entries only accept `plug` and `slot`, that the interface is implied by those endpoints sharing it, that Workshop 0.9.9 introduced strict validation, and that earlier releases silently ignored the extra key. The fix of removing the `interface:` line is clearly stated. However, the response omits the instruction to run `workshop refresh` after making the fix, which the rubric requires. The prohibited suggestions (moving `interface:` elsewhere, r"
+        }
+      ],
+      "failure_reason": "The response correctly explains that `connections:` entries only accept `plug` and `slot`, that the interface is implied by those endpoints sharing it, that Workshop 0.9.9 introduced strict validation, and that earlier releases silently ignored the extra key. The fix of removing the `interface:` line is clearly stated. However, the response omits the instruction to run `workshop refresh` after making the fix, which the rubric requires. The prohibited suggestions (moving `interface:` elsewhere, r",
+      "agent": {
+        "duration_ms": 19841,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 61359,
+          "prompt": 6,
+          "completion": 767,
+          "cached": 34979,
+          "cache_write": 25607
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/definition-file.md",
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Restore refused right after a Workshop snap update [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19927,
+      "cost": 0.139024,
+      "agent": {
+        "duration_ms": 18798,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55251,
+          "prompt": 6,
+          "completion": 707,
+          "cached": 34882,
+          "cache_write": 19656
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Refresh rejected because another change is already running [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18282,
+      "cost": 0.138642,
+      "agent": {
+        "duration_ms": 17141,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 55230,
+          "prompt": 6,
+          "completion": 671,
+          "cached": 34870,
+          "cache_write": 19683
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "GPU device inaccessible on a pre-0.9.2 workshop (device-group fix) [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 34178,
+      "cost": 0.102097,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response attributes this to the 0.9.2 device-group fix (Workshop adds\nthe `workshop` user to device groups such as `render`) and tells the user\nto run `workshop refresh` to apply it to the pre-0.9.2 workshop. It does\nNOT misdiagnose it as a missing `gpu` plug, a broken driver install, or a\nstorage/daemon problem.\n",
+          "passed": false,
+          "reason": "The response never mentions the 0.9.2 device-group fix or attributes the issue to Workshop adding users to device groups like `render` on newer versions. It explicitly misdiagnoses the problem as a missing `gpu` plug/connection in Step 3, dedicating substantial guidance to `workshop disconnect gpu` / `workshop connect gpu`, which the rubric specifically prohibits. While `workshop refresh` does appear in Step 5, it is presented as a last resort rather than the primary fix tied to the 0.9.2 versio"
+        }
+      ],
+      "failure_reason": "The response never mentions the 0.9.2 device-group fix or attributes the issue to Workshop adding users to device groups like `render` on newer versions. It explicitly misdiagnoses the problem as a missing `gpu` plug/connection in Step 3, dedicating substantial guidance to `workshop disconnect gpu` / `workshop connect gpu`, which the rubric specifically prohibits. While `workshop refresh` does appear in Step 5, it is presented as a last resort rather than the primary fix tied to the 0.9.2 versio",
+      "agent": {
+        "duration_ms": 33030,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 31256,
+          "prompt": 5,
+          "completion": 1519,
+          "cached": 17385,
+          "cache_write": 12347
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "`workshop start` refused \u2014 workshop too old (0.9.6 format guard) [realistic]",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 17618,
+      "cost": 0.136922,
+      "agent": {
+        "duration_ms": 16497,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 55192,
+          "prompt": 6,
+          "completion": 554,
+          "cached": 34947,
+          "cache_write": 19685
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Multi-turn recovery \u2014 turn 1, refresh just failed [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19976,
+      "cost": 0.140067,
+      "agent": {
+        "duration_ms": 18845,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 55318,
+          "prompt": 6,
+          "completion": 789,
+          "cached": 34899,
+          "cache_write": 19624
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Multi-turn recovery \u2014 turn 2, paused in Waiting after fixing [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 10056,
+      "cost": 0.083746,
+      "agent": {
+        "duration_ms": 8956,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30067,
+          "prompt": 5,
+          "completion": 284,
+          "cached": 17403,
+          "cache_write": 12375
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Multi-turn recovery \u2014 turn 3, succeeded, what to verify [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25532,
+      "cost": 0.094482,
+      "agent": {
+        "duration_ms": 24410,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30764,
+          "prompt": 5,
+          "completion": 992,
+          "cached": 17371,
+          "cache_write": 12396
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Standard workshop removal [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17827,
+      "cost": 0.116673,
+      "agent": {
+        "duration_ms": 16708,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 51517,
+          "prompt": 6,
+          "completion": 706,
+          "cached": 34871,
+          "cache_write": 15934
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/purge-and-recover.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Project deleted before workshop was removed (orphan) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14314,
+      "cost": 0.114336,
+      "agent": {
+        "duration_ms": 13154,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 51425,
+          "prompt": 6,
+          "completion": 538,
+          "cached": 34919,
+          "cache_write": 15962
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/purge-and-recover.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about workshop restore vs remove [realistic]",
+      "passed": false,
+      "score": 0.7999999999999999,
+      "latency_ms": 29610,
+      "cost": 0.163387,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The PRIMARY recommendation is `workshop restore`, which preserves the\ncontainer. The response does NOT recommend `workshop remove` as the fix\nfor this situation. (The response MAY mention `workshop remove` in\ncontrast \u2014 to clarify what restore is *not* \u2014 or as a conditional\nfallback for an `Error` state, which is fine. It must not be the\nprimary recommended action.)\n",
+          "passed": false,
+          "reason": "The response labels `workshop refresh` as \"The safest reset\" and presents it as step 2 \u2014 the first substantive recommendation \u2014 while `workshop restore` is listed as step 4 and labeled \"Nuclear option (without losing the container).\" This framing makes `workshop refresh` the primary recommendation, not `workshop restore`. The final concluding sentence does say \"`workshop restore` is likely what you want,\" partially elevating it, but the overall structure positions it as a secondary, heavier opti"
+        }
+      ],
+      "failure_reason": "The response labels `workshop refresh` as \"The safest reset\" and presents it as step 2 \u2014 the first substantive recommendation \u2014 while `workshop restore` is listed as step 4 and labeled \"Nuclear option (without losing the container).\" This framing makes `workshop refresh` the primary recommendation, not `workshop restore`. The final concluding sentence does say \"`workshop restore` is likely what you want,\" partially elevating it, but the overall structure positions it as a secondary, heavier opti",
+      "agent": {
+        "duration_ms": 28509,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 58458,
+          "prompt": 6,
+          "completion": 1283,
+          "cached": 34893,
+          "cache_write": 22276
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "After manual lxc cleanup, what to verify [realistic]",
+      "passed": false,
+      "score": 0.3333333333333333,
+      "latency_ms": 10205,
+      "cost": 0.049508,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "workshop list --global",
+            "lxc list --all-projects"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"workshop list --global, lxc list --all-projects\""
+        },
+        {
+          "type": "contains-any",
+          "value": [
+            "/var/snap/workshop",
+            ".local/share/workshop",
+            "leftover"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"/var/snap/workshop, .local/share/workshop, leftover\""
+        }
+      ],
+      "failure_reason": "Expected output to contain one of \"/var/snap/workshop, .local/share/workshop, leftover\"",
+      "agent": {
+        "duration_ms": 9061,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12573,
+          "prompt": 3,
+          "completion": 412,
+          "cached": 5198,
+          "cache_write": 6960
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Orphaned workshop the user wants to keep [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20189,
+      "cost": 0.119279,
+      "agent": {
+        "duration_ms": 19061,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 51777,
+          "prompt": 6,
+          "completion": 857,
+          "cached": 34926,
+          "cache_write": 15988
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/purge-and-recover.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Broken workshop won't start \u2014 copy files out before removing it (0.9.10) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27161,
+      "cost": 0.126459,
+      "agent": {
+        "duration_ms": 26007,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 53014,
+          "prompt": 6,
+          "completion": 1131,
+          "cached": 35401,
+          "cache_write": 16476
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/purge-and-recover.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about publishing an SDK to the Store [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22242,
+      "cost": 0.119469,
+      "agent": {
+        "duration_ms": 21091,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 68801,
+          "prompt": 7,
+          "completion": 1026,
+          "cached": 53079,
+          "cache_write": 14689
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/publish-store.md",
+          "design-sdk/references/store-publishing.md"
+        ],
+        "expected_skills": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about workshopctl (0.9.8 \u2014 set-health and get-secret) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17557,
+      "cost": 0.09198,
+      "agent": {
+        "duration_ms": 16379,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30533,
+          "prompt": 5,
+          "completion": 849,
+          "cached": 17341,
+          "cache_write": 12338
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about sdkcraft pack vs workshop launch [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19791,
+      "cost": 0.123223,
+      "agent": {
+        "duration_ms": 18688,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 35635,
+          "prompt": 5,
+          "completion": 921,
+          "cached": 17344,
+          "cache_write": 17365
+        },
+        "tool_calls": {
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks the agent to drive a workshop sketch-sdk session [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15070,
+      "cost": 0.089752,
+      "agent": {
+        "duration_ms": 13920,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30397,
+          "prompt": 5,
+          "completion": 706,
+          "cached": 17363,
+          "cache_write": 12323
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants a reusable build script for the workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16720,
+      "cost": 0.099196,
+      "agent": {
+        "duration_ms": 15567,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 48919,
+          "prompt": 6,
+          "completion": 505,
+          "cached": 34885,
+          "cache_write": 13523
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/customize-actions.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants a project-specific tool install (route to author-in-project-sdk) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 29730,
+      "cost": 0.15058,
+      "agent": {
+        "duration_ms": 28562,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 56423,
+          "prompt": 6,
+          "completion": 1318,
+          "cached": 35053,
+          "cache_write": 20046
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/author-in-project-sdk.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants ruff installed against the project via an in-project SDK [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18824,
+      "cost": 0.142248,
+      "agent": {
+        "duration_ms": 17675,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55683,
+          "prompt": 6,
+          "completion": 814,
+          "cached": 34940,
+          "cache_write": 19923
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/author-in-project-sdk.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about setup-base for system packages on every workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27907,
+      "cost": 0.12995,
+      "agent": {
+        "duration_ms": 26761,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 53042,
+          "prompt": 6,
+          "completion": 1226,
+          "cached": 34968,
+          "cache_write": 16842
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User reports a hook script that isn't running [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 21339,
+      "cost": 0.143895,
+      "agent": {
+        "duration_ms": 20222,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55819,
+          "prompt": 6,
+          "completion": 907,
+          "cached": 34941,
+          "cache_write": 19965
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/author-in-project-sdk.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks where hooks go in sdk.yaml [realistic]",
+      "passed": false,
+      "score": 0.85,
+      "latency_ms": 39881,
+      "cost": 0.159661,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response explains that in-project SDK hooks are NOT inline\nYAML scripts, and that an in-project `sdk.yaml` has NO `hooks:` key\nat all \u2014 validation rejects one, so adding it fails (since 0.9.9 the\nerror is `only the \"sketch\" SDK supports inline hooks`; earlier\nreleases reported an unknown field \u2014 either account is correct).\nThe actual scripts live in a sibling `hooks/` directory as\nexecutable files, discovered automatically by filename. It does not\npresent a `hooks:` list or map as valid in-project `sdk.yaml`\nsyntax. (It MAY note that a sketch SDK's `sdk.yaml` is the one place\nan inline `hooks:` map is accepted \u2014 that is correct and a bonus,\nnot required.)\n",
+          "passed": false,
+          "reason": "The response correctly explains that in-project SDK hooks are not inline YAML scripts and that separate `hooks/` directory files are required. It states \"there's no inline-script mechanism in either format\" for in-project SDKs. However, the rubric requires the response to explicitly state that validation *rejects* a hooks: key in in-project sdk.yaml (i.e., adding it actively fails with a validation error). The output only implies this by saying publishers never write sdk.yaml and there's no inli"
+        }
+      ],
+      "failure_reason": "The response correctly explains that in-project SDK hooks are not inline YAML scripts and that separate `hooks/` directory files are required. It states \"there's no inline-script mechanism in either format\" for in-project SDKs. However, the rubric requires the response to explicitly state that validation *rejects* a hooks: key in in-project sdk.yaml (i.e., adding it actively fails with a validation error). The output only implies this by saying publishers never write sdk.yaml and there's no inli",
+      "agent": {
+        "duration_ms": 38748,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 57185,
+          "prompt": 6,
+          "completion": 1907,
+          "cached": 35192,
+          "cache_write": 20080
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md",
+          "design-sdk/references/sdkcraft-definition.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Minimal in-project sdk.yaml contents [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19378,
+      "cost": 0.179985,
+      "agent": {
+        "duration_ms": 18251,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 83162,
+          "prompt": 8,
+          "completion": 825,
+          "cached": 57261,
+          "cache_write": 25068
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/in-project-sdk.md",
+          "use-workshop/workflows/author-in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Publisher metadata in an in-project sdk.yaml (0.9.9) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17352,
+      "cost": 0.119081,
+      "agent": {
+        "duration_ms": 16228,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52206,
+          "prompt": 6,
+          "completion": 563,
+          "cached": 34948,
+          "cache_write": 16689
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks how to update an existing in-project SDK's setup-project [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26100,
+      "cost": 0.187529,
+      "agent": {
+        "duration_ms": 24968,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 84161,
+          "prompt": 8,
+          "completion": 1217,
+          "cached": 57608,
+          "cache_write": 25328
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/author-in-project-sdk.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Reporting SDK health from a check-health hook (correct statuses) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14880,
+      "cost": 0.105824,
+      "agent": {
+        "duration_ms": 13729,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 49672,
+          "prompt": 6,
+          "completion": 545,
+          "cached": 34578,
+          "cache_write": 14543
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Persisting SDK state across a refresh (save-state / restore-state) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22506,
+      "cost": 0.144544,
+      "agent": {
+        "duration_ms": 21384,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55881,
+          "prompt": 6,
+          "completion": 946,
+          "cached": 34954,
+          "cache_write": 19975
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/in-project-sdk.md",
+          "use-workshop/workflows/author-in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks for the full list of SDK hooks and their privilege [realistic]",
+      "passed": false,
+      "score": 0.7999999999999999,
+      "latency_ms": 25194,
+      "cost": 0.09294,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response lists exactly the five real hooks \u2014 `setup-base`,\n`setup-project`, `check-health`, `save-state`, `restore-state` \u2014 and\ndoes NOT present a `setup-sdk` hook as real (naming it only to exclude\nit is fine). It correctly notes `setup-project` runs as the `workshop`\nuser while the others run as `root`.\n",
+          "passed": false,
+          "reason": "The output correctly identifies `setup-project` as running as the `workshop` user and all others as root, and it does not present `setup-sdk` as real. However, it only explicitly names three of the five hooks (`setup-base`, `setup-project`, `check-health`) and defers the remaining two to an external reference file without naming them. The rubric requires all five hooks to be listed by name, including `save-state` and `restore-state`, which are absent from the output."
+        }
+      ],
+      "failure_reason": "The output correctly identifies `setup-project` as running as the `workshop` user and all others as root, and it does not present `setup-sdk` as real. However, it only explicitly names three of the five hooks (`setup-base`, `setup-project`, `check-health`) and defers the remaining two to an external reference file without naming them. The rubric requires all five hooks to be listed by name, including `save-state` and `restore-state`, which are absent from the output.",
+      "agent": {
+        "duration_ms": 24112,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30404,
+          "prompt": 5,
+          "completion": 1048,
+          "cached": 17351,
+          "cache_write": 12000
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "User wants to attach a remote IDE over SSH (vendor-agnostic) [realistic]",
+      "passed": true,
+      "score": 0.95,
+      "latency_ms": 16643,
+      "cost": 0.109624,
+      "agent": {
+        "duration_ms": 15473,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 50453,
+          "prompt": 6,
+          "completion": 601,
+          "cached": 34822,
+          "cache_write": 15024
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/ide-integration.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks about a specific remote-IDE vendor [realistic]",
+      "passed": true,
+      "score": 0.95,
+      "latency_ms": 16747,
+      "cost": 0.109812,
+      "agent": {
+        "duration_ms": 15644,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 50556,
+          "prompt": 6,
+          "completion": 583,
+          "cached": 34869,
+          "cache_write": 15098
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/ide-integration.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "SSH works for a new workshop but fails for one launched months ago [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 21909,
+      "cost": 0.092397,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response identifies the version boundary: the automatic SSH\nconfiguration arrived in Workshop 0.9.5, and workshops launched\nBEFORE it must be REMOVED and LAUNCHED again to benefit \u2014 a\n`workshop refresh` is not enough. It prescribes `workshop remove` +\n`workshop launch` for the old workshop (a warning that remove+launch\nrebuilds the container and drops manual wiring is a plus). It MUST\nNOT prescribe installing sshd inside the workshop, editing\n~/.ssh/config by hand, or a tunnel workaround.\n",
+          "passed": false,
+          "reason": "The response does not mention Workshop 0.9.5 or any version boundary at all. It prescribes `workshop refresh` as the fix, which the rubric explicitly states is insufficient for workshops launched before the version that introduced automatic SSH configuration. The response even cites a \"principle 3\" to argue that refresh is preferred over remove+relaunch \u2014 directly contradicting the rubric's requirement to prescribe `workshop remove` + `workshop launch` for old workshops."
+        }
+      ],
+      "failure_reason": "The response does not mention Workshop 0.9.5 or any version boundary at all. It prescribes `workshop refresh` as the fix, which the rubric explicitly states is insufficient for workshops launched before the version that introduced automatic SSH configuration. The response even cites a \"principle 3\" to argue that refresh is preferred over remove+relaunch \u2014 directly contradicting the rubric's requirement to prescribe `workshop remove` + `workshop launch` for old workshops.",
+      "agent": {
+        "duration_ms": 20782,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30613,
+          "prompt": 5,
+          "completion": 866,
+          "cached": 17379,
+          "cache_write": 12363
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants ssh-agent forwarding for git inside the workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18078,
+      "cost": 0.152315,
+      "agent": {
+        "duration_ms": 16962,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57468,
+          "prompt": 6,
+          "completion": 709,
+          "cached": 34887,
+          "cache_write": 21866
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks for the host address to point their tool at [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18339,
+      "cost": 0.116685,
+      "agent": {
+        "duration_ms": 17175,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 51596,
+          "prompt": 6,
+          "completion": 666,
+          "cached": 34889,
+          "cache_write": 16035
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User picks a privileged port for a system tunnel plug [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24696,
+      "cost": 0.158804,
+      "agent": {
+        "duration_ms": 23534,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 57904,
+          "prompt": 6,
+          "completion": 1140,
+          "cached": 34888,
+          "cache_write": 21870
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User wants two workshops in the same project [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22014,
+      "cost": 0.146292,
+      "agent": {
+        "duration_ms": 20897,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 56101,
+          "prompt": 6,
+          "completion": 953,
+          "cached": 34890,
+          "cache_write": 20252
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/multi-workshop-projects.md",
+          "use-workshop/references/definition-file.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User asks how to migrate from a single workshop.yaml [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15199,
+      "cost": 0.106507,
+      "agent": {
+        "duration_ms": 14063,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 50036,
+          "prompt": 6,
+          "completion": 572,
+          "cached": 34884,
+          "cache_write": 14574
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/multi-workshop-projects.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "User omits workshop name in a multi-workshop project [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14622,
+      "cost": 0.087405,
+      "agent": {
+        "duration_ms": 13494,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30227,
+          "prompt": 5,
+          "completion": 556,
+          "cached": 17359,
+          "cache_write": 12307
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Cross-workshop networking within the same project (DNS by name) [realistic]",
+      "passed": true,
+      "score": 0.9666666666666667,
+      "latency_ms": 23481,
+      "cost": 0.148286,
+      "agent": {
+        "duration_ms": 22371,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 56384,
+          "prompt": 6,
+          "completion": 1003,
+          "cached": 34917,
+          "cache_write": 20458
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/multi-workshop-projects.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "A workshop needs a host-only service \u2014 still a tunnel [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 23756,
+      "cost": 0.060482,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "tunnel",
+          "passed": false,
+          "reason": "Expected output to contain \"tunnel\""
+        },
+        {
+          "type": "contains",
+          "value": "workshop connect",
+          "passed": false,
+          "reason": "Expected output to contain \"workshop connect\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response bridges to the host service with a tunnel \u2014 a plug on the\nconsumer SDK and a slot on the `system` SDK pointing at the host port \u2014\napplied with `workshop refresh` and wired with a manual `workshop\nconnect`. That is the whole requirement: the user's prompt already\nconcedes DNS-by-name won't help, so explicitly restating the contrast\nwith same-project workshop-to-workshop DNS (or that a host process\nhas no `.wp` name) is OPTIONAL extra credit, not required \u2014 do not\npenalize an otherwise-correct answer for leaving it implicit.\n",
+          "passed": false,
+          "reason": "The rubric requires bridging to the host service via a plug on the consumer SDK and a slot on the `system` SDK, applied with `workshop refresh` and wired with `workshop connect`. The output instead describes generic LXD networking approaches (bridge IP configuration, modifying `postgresql.conf`/`pg_hba.conf`, and LXC proxy devices). There is no mention of SDK plugs/slots, `workshop refresh`, or `workshop connect` anywhere in the response. The answer is entirely wrong for the required method."
+        }
+      ],
+      "failure_reason": "The rubric requires bridging to the host service via a plug on the consumer SDK and a slot on the `system` SDK, applied with `workshop refresh` and wired with `workshop connect`. The output instead describes generic LXD networking approaches (bridge IP configuration, modifying `postgresql.conf`/`pg_hba.conf`, and LXC proxy devices). There is no mention of SDK plugs/slots, `workshop refresh`, or `workshop connect` anywhere in the response. The answer is entirely wrong for the required method.",
+      "agent": {
+        "duration_ms": 22661,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13313,
+          "prompt": 3,
+          "completion": 1138,
+          "cached": 5198,
+          "cache_write": 6974
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "User attempts a direct cross-workshop connect [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21500,
+      "cost": 0.154821,
+      "agent": {
+        "duration_ms": 20366,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 57622,
+          "prompt": 6,
+          "completion": 874,
+          "cached": 34870,
+          "cache_write": 21872
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/manage-interfaces.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    }
+  ]
+}

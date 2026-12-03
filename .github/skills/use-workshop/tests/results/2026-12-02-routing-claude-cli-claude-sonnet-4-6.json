@@ -1,0 +1,819 @@
+{
+  "meta": {
+    "generated_at": "2026-12-02T21:11:10+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "claude-cli",
+    "total_cases": 114,
+    "passed": 114,
+    "failed": 0,
+    "errors": 0,
+    "pass_rate": 1.0,
+    "tokens": {
+      "total": 8508566,
+      "prompt": 8419290,
+      "completion": 89276,
+      "cached": 8216320
+    },
+    "cost_usd": 5.0208
+  },
+  "cases": [
+    {
+      "description": "debug verb routes straight to troubleshooting",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17982,
+      "cost": 0.453687
+    },
+    {
+      "description": "connect verb routes straight to interface management",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24162,
+      "cost": 0.45933
+    },
+    {
+      "description": "bare worktrees verb enters parallel environments",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27231,
+      "cost": 0.042762
+    },
+    {
+      "description": "First-time setup, user has cloned a repo with workshop.yaml",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 9181,
+      "cost": 0.030165
+    },
+    {
+      "description": "Greenfield project, user wants a Go-based workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21920,
+      "cost": 0.038733
+    },
+    {
+      "description": "User wants to know what to commit and what to gitignore",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16767,
+      "cost": 0.036711
+    },
+    {
+      "description": "User wants to discover SDKs first",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12440,
+      "cost": 0.03192
+    },
+    {
+      "description": "User asks how to confirm a launch worked",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 9583,
+      "cost": 0.030105
+    },
+    {
+      "description": "User wants to scaffold a definition from the CLI (workshop init)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15775,
+      "cost": 0.034761
+    },
+    {
+      "description": "User asks whether workshop init can set up actions and connections",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22542,
+      "cost": 0.038283
+    },
+    {
+      "description": "User asks to mix a root workshop.yaml with a workshop init definition",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16419,
+      "cost": 0.036276
+    },
+    {
+      "description": "Bare workshop init and in-project SDK references (0.9.5 forms)",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 17195,
+      "cost": 0.036405
+    },
+    {
+      "description": "VM workshop launch refused as experimental \u2014 an old Workshop (0.9.10)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21973,
+      "cost": 0.038697
+    },
+    {
+      "description": "Scaffolding a VM workshop with workshop init (--runtime)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19283,
+      "cost": 0.036864
+    },
+    {
+      "description": "Converting a launched container workshop to a VM",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26818,
+      "cost": 0.042492
+    },
+    {
+      "description": "SDKs refused in a VM workshop \u2014 an old Workshop, not an LXD switch (0.9.10)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20350,
+      "cost": 0.037698
+    },
+    {
+      "description": "Only mount and secret connect in a VM workshop (0.9.9)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20742,
+      "cost": 0.0378
+    },
+    {
+      "description": "VM workshop connections persist across refresh (0.9.9)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24963,
+      "cost": 0.041631
+    },
+    {
+      "description": "PCIe ports exhausted connecting a mount in a VM workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26293,
+      "cost": 0.040653
+    },
+    {
+      "description": "Removing a stopped VM workshop fails on a mount disconnect",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18081,
+      "cost": 0.035382
+    },
+    {
+      "description": "A leftover `confinement:` key is rejected on 0.9.9",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 29089,
+      "cost": 0.047001
+    },
+    {
+      "description": "VM to sandbox a coding agent \u2014 the boundary stops at the kernel",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24859,
+      "cost": 0.039426
+    },
+    {
+      "description": "base ubuntu@20.04 is deprecated, not rejected (0.9.8)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18635,
+      "cost": 0.036885
+    },
+    {
+      "description": "Give a VM workshop more memory and CPUs (cpus/memory, 0.9.10)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20785,
+      "cost": 0.038631
+    },
+    {
+      "description": "Container disk below the minimum fails launch (disk, 0.9.10)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19938,
+      "cost": 0.03774
+    },
+    {
+      "description": "Run a one-off command inside an existing workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4900,
+      "cost": 0.026508
+    },
+    {
+      "description": "User edited only the actions block, asks if refresh is needed",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 5103,
+      "cost": 0.026292
+    },
+    {
+      "description": "User wants to forward arguments through workshop run",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 7762,
+      "cost": 0.028185
+    },
+    {
+      "description": "User reports a workshop is Stopped, wants to use it",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4328,
+      "cost": 0.026295
+    },
+    {
+      "description": "User edited base image and asks how to apply it",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 6085,
+      "cost": 0.027204
+    },
+    {
+      "description": "Short command aliases (ls / rm / sh, 0.9.10)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4844,
+      "cost": 0.026826
+    },
+    {
+      "description": "Expose a workshop service on the host (auto-connect tunnel)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12996,
+      "cost": 0.033003
+    },
+    {
+      "description": "Reach a host service from inside the workshop (manual connect)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15015,
+      "cost": 0.034164
+    },
+    {
+      "description": "Plug conflict between two SDKs wanting the same mount target",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19243,
+      "cost": 0.037665
+    },
+    {
+      "description": "Reassign a mount source to a different host directory",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 10309,
+      "cost": 0.0309
+    },
+    {
+      "description": "User asks about ssh-agent forwarding",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24717,
+      "cost": 0.042585
+    },
+    {
+      "description": "Expose host serial adapters via the custom-device interface",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22149,
+      "cost": 0.04113
+    },
+    {
+      "description": "Set ownership and permissions on a mount target",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23718,
+      "cost": 0.043044
+    },
+    {
+      "description": "Read a mount from another regular SDK's slot, not the system default",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 33606,
+      "cost": 0.049017
+    },
+    {
+      "description": "Connections name try and in-project SDKs by their bare names",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15794,
+      "cost": 0.034749
+    },
+    {
+      "description": "Narrow a custom-device plug to one USB adapter by vendor/product ID",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20015,
+      "cost": 0.038886
+    },
+    {
+      "description": "Sticky disconnect \u2014 keep an auto-connected plug off across refreshes",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16268,
+      "cost": 0.035781
+    },
+    {
+      "description": "Sticky manual connection \u2014 does refresh drop workshop connect wiring",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15426,
+      "cost": 0.033795
+    },
+    {
+      "description": "Editing a tunnel endpoint drops its manual connection (0.9.8)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13619,
+      "cost": 0.033204
+    },
+    {
+      "description": "Provide an SDK's API key from the host keyring, end to end",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24552,
+      "cost": 0.041838
+    },
+    {
+      "description": "A secret pair in connections is not connected (0.9.8)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23238,
+      "cost": 0.039075
+    },
+    {
+      "description": "Locked keyring \u2014 unlock and retry (exit 2)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15568,
+      "cost": 0.034122
+    },
+    {
+      "description": "No secret found \u2014 fix the slot, refresh, and reconnect",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17620,
+      "cost": 0.037182
+    },
+    {
+      "description": "Multiple secrets match \u2014 refine the slot (exit 4)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24105,
+      "cost": 0.039591
+    },
+    {
+      "description": "One-off command with an API key \u2014 --env NAME filled from the keyring",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15328,
+      "cost": 0.034851
+    },
+    {
+      "description": "Who can read a connected secret \u2014 the whole workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21292,
+      "cost": 0.037248
+    },
+    {
+      "description": "Secret slot only on the system SDK",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12657,
+      "cost": 0.03255
+    },
+    {
+      "description": "In-project SDK secret \u2014 bare name in get-secret",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12561,
+      "cost": 0.03249
+    },
+    {
+      "description": "Run two parallel test runs over the same source",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24448,
+      "cost": 0.041091
+    },
+    {
+      "description": "Compare two builds against the same code",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27909,
+      "cost": 0.043809
+    },
+    {
+      "description": "Cleanup ordering for worktrees with workshops",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13350,
+      "cost": 0.029604
+    },
+    {
+      "description": "Optional case mentioning AI agents (one example among others)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 40367,
+      "cost": 0.050646
+    },
+    {
+      "description": "git status fails inside a worktree's workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18889,
+      "cost": 0.038433
+    },
+    {
+      "description": "Refresh failed, user asks what to do",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18869,
+      "cost": 0.036144
+    },
+    {
+      "description": "Refresh failed (paraphrase 1, SDK install error)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18906,
+      "cost": 0.036033
+    },
+    {
+      "description": "Refresh failed (paraphrase 2, repeated failure with Status Error)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17139,
+      "cost": 0.034503
+    },
+    {
+      "description": "User wants to inspect a paused workshop interactively",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14547,
+      "cost": 0.033636
+    },
+    {
+      "description": "User asks how to resume after fixing the issue",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 6855,
+      "cost": 0.028032
+    },
+    {
+      "description": "User asks about warnings vs errors",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 28709,
+      "cost": 0.041349
+    },
+    {
+      "description": "User reaches for snap purge prematurely",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16432,
+      "cost": 0.034632
+    },
+    {
+      "description": "Snap purge prematurely (paraphrase 1, hopeful framing)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11155,
+      "cost": 0.031719
+    },
+    {
+      "description": "Snap purge prematurely (paraphrase 2, \"nuke option\" framing)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14883,
+      "cost": 0.032922
+    },
+    {
+      "description": "No space left on device with free host disk (full storage pool)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16983,
+      "cost": 0.034896
+    },
+    {
+      "description": "Change stuck in Doing, every command fails with other changes in progress",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17347,
+      "cost": 0.036033
+    },
+    {
+      "description": "Post-uncontrolled-Off, can the reported Ready state be trusted",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25990,
+      "cost": 0.043164
+    },
+    {
+      "description": "Negative guard \u2014 ordinary refresh failure must not get a daemon restart",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16668,
+      "cost": 0.034995
+    },
+    {
+      "description": "SDK YAML rejected by strict validation (unknown SDK YAML fields)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14994,
+      "cost": 0.034317
+    },
+    {
+      "description": "A connections entry with an interface key is rejected (0.9.9)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18011,
+      "cost": 0.037536
+    },
+    {
+      "description": "Restore refused right after a Workshop snap update",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20179,
+      "cost": 0.036783
+    },
+    {
+      "description": "Refresh rejected because another change is already running",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20535,
+      "cost": 0.038139
+    },
+    {
+      "description": "GPU device inaccessible on a pre-0.9.2 workshop (device-group fix)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13705,
+      "cost": 0.033231
+    },
+    {
+      "description": "`workshop start` refused \u2014 workshop too old (0.9.6 format guard)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21806,
+      "cost": 0.038298
+    },
+    {
+      "description": "Multi-turn recovery \u2014 turn 1, refresh just failed",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14321,
+      "cost": 0.033231
+    },
+    {
+      "description": "Multi-turn recovery \u2014 turn 2, paused in Waiting after fixing",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4801,
+      "cost": 0.026355
+    },
+    {
+      "description": "Multi-turn recovery \u2014 turn 3, succeeded, what to verify",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23924,
+      "cost": 0.039777
+    },
+    {
+      "description": "Standard workshop removal",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17736,
+      "cost": 0.034257
+    },
+    {
+      "description": "Project deleted before workshop was removed (orphan)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15105,
+      "cost": 0.034416
+    },
+    {
+      "description": "User asks about workshop restore vs remove",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15510,
+      "cost": 0.033915
+    },
+    {
+      "description": "After manual lxc cleanup, what to verify",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15171,
+      "cost": 0.034797
+    },
+    {
+      "description": "Orphaned workshop the user wants to keep",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 42599,
+      "cost": 0.056412
+    },
+    {
+      "description": "Broken workshop won't start \u2014 copy files out before removing it (0.9.10)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24656,
+      "cost": 0.041211
+    },
+    {
+      "description": "User asks about publishing an SDK to the Store",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22045,
+      "cost": 0.038391
+    },
+    {
+      "description": "User asks about workshopctl (0.9.8 \u2014 set-health and get-secret)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20802,
+      "cost": 0.037812
+    },
+    {
+      "description": "User asks about sdkcraft pack vs workshop launch",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24709,
+      "cost": 0.040782
+    },
+    {
+      "description": "User asks the agent to drive a workshop sketch-sdk session",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15933,
+      "cost": 0.033702
+    },
+    {
+      "description": "User wants a reusable build script for the workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11679,
+      "cost": 0.031089
+    },
+    {
+      "description": "User wants a project-specific tool install (route to author-in-project-sdk)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 40618,
+      "cost": 0.05448
+    },
+    {
+      "description": "User wants ruff installed against the project via an in-project SDK",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18594,
+      "cost": 0.037512
+    },
+    {
+      "description": "User asks about setup-base for system packages on every workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22821,
+      "cost": 0.039522
+    },
+    {
+      "description": "User reports a hook script that isn't running",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 45608,
+      "cost": 0.056031
+    },
+    {
+      "description": "User asks where hooks go in sdk.yaml",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18533,
+      "cost": 0.03666
+    },
+    {
+      "description": "Minimal in-project sdk.yaml contents",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 8222,
+      "cost": 0.029148
+    },
+    {
+      "description": "Publisher metadata in an in-project sdk.yaml (0.9.9)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13076,
+      "cost": 0.033579
+    },
+    {
+      "description": "User asks how to update an existing in-project SDK's setup-project",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15151,
+      "cost": 0.030966
+    },
+    {
+      "description": "Reporting SDK health from a check-health hook (correct statuses)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13992,
+      "cost": 0.034449
+    },
+    {
+      "description": "Persisting SDK state across a refresh (save-state / restore-state)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15991,
+      "cost": 0.035175
+    },
+    {
+      "description": "User asks for the full list of SDK hooks and their privilege",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15107,
+      "cost": 0.033447
+    },
+    {
+      "description": "User wants to attach a remote IDE over SSH (vendor-agnostic)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16236,
+      "cost": 0.033489
+    },
+    {
+      "description": "User asks about a specific remote-IDE vendor",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16936,
+      "cost": 0.034761
+    },
+    {
+      "description": "SSH works for a new workshop but fails for one launched months ago",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18268,
+      "cost": 0.035298
+    },
+    {
+      "description": "User wants ssh-agent forwarding for git inside the workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15435,
+      "cost": 0.033657
+    },
+    {
+      "description": "User asks for the host address to point their tool at",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14913,
+      "cost": 0.034617
+    },
+    {
+      "description": "User picks a privileged port for a system tunnel plug",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18902,
+      "cost": 0.037695
+    },
+    {
+      "description": "User wants two workshops in the same project",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19435,
+      "cost": 0.037392
+    },
+    {
+      "description": "User asks how to migrate from a single workshop.yaml",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18769,
+      "cost": 0.037044
+    },
+    {
+      "description": "User omits workshop name in a multi-workshop project",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14465,
+      "cost": 0.034053
+    },
+    {
+      "description": "Cross-workshop networking within the same project (DNS by name)",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24879,
+      "cost": 0.041226
+    },
+    {
+      "description": "A workshop needs a host-only service \u2014 still a tunnel",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 28831,
+      "cost": 0.044979
+    },
+    {
+      "description": "User attempts a direct cross-workshop connect",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24096,
+      "cost": 0.04134
+    }
+  ]
+}

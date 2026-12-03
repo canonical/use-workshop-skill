@@ -40,7 +40,9 @@ Two consumption patterns:
   answers the routing scenarios with all three skills installed and only
   Skill/Read/Glob/Grep, returning the final reply only (plus a `[harness]`
   line naming the loaded skills in hand-off cases); `realistic_tests.py`
-  derives the cases from the gate config; `run-routing.sh --realistic`
+  derives the cases from the gate config (a case tagged
+  `metadata: {realistic: in-session}` is sent as `/<skill> <message>`);
+  `run-routing.sh --realistic`
   wires them up. Both generators share `suite_tests.py`.
 - **`compare-arms.py`** — sets two arms' summaries side by side per case
   (pass, cost, wall time, main-thread tokens, and skills loaded when

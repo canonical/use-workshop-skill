@@ -31,14 +31,21 @@ The base URL may change. It is recorded HERE only — every other file lists rel
 </docs>
 
 <sibling_skill>
-Two sibling skills ship in the same plugin:
+Check this BEFORE the routing table. Two sibling skills ship in the same
+plugin. When the request is a sibling's job and that sibling is installed,
+load it with the Skill tool now and follow it instead of answering from
+this skill (where you cannot load skills, name the sibling and stop):
 
-- `onboard-workshop` — a repo with NO workshop definition yet, deriving one
-  from its existing toolchain ("set up a workshop for this repo"). Route
-  onboarding requests there; this skill takes over once a definition exists.
+- `onboard-workshop` — an existing repo with NO workshop definition yet,
+  and the user wants one derived from how it builds and tests: "set up a
+  workshop for this repo", "onboard this project", "workshop-ify this",
+  "can this repo run in Workshop?", "which SDKs does my repo need?". This
+  skill takes over once a definition exists, and keeps `workshop init` for
+  a greenfield project or a definition the user dictates.
 - `design-sdk` — the publisher side: designing, building, and publishing
-  Store SDKs with `sdkcraft` (sdkcraft.yaml, hooks, spread tests, SDK-repo
-  CI/renovate). Route `sdkcraft` and SDK-publishing requests there.
+  Store SDKs with `sdkcraft` (sdkcraft.yaml, `sdkcraft try`/`pack`, spread
+  tests, SDK-repo CI/renovate). In-project SDKs (`.workshop/<name>/sdk.yaml`
+  in an application repo) stay HERE.
 
 If a sibling is not installed (single-skill vendoring), fetch the equivalent
 docs pages via `<docs>` instead and tell the user the plugin is meant to be
@@ -70,7 +77,7 @@ route them via the paraphrase table below.
 <routing>
 | Subcommand | User intent (paraphrases) | Workflow |
 |------------|---------------------------|----------|
-| `init` | "set up", "first time", "bootstrap", "init", "scaffold a definition", "create a workshop definition", "workshop init", "I just cloned", "what do I do" | `workflows/bootstrap-project.md` |
+| `init` | "first time", "bootstrap", "init", "scaffold a definition", "create a workshop definition", "workshop init", "I just cloned", "what do I do" | `workflows/bootstrap-project.md` |
 | `run` | "run a command", "execute", "shell in", "build inside", "lint", "test" | `workflows/daily-ops.md` |
 | `actions` | "add an action", "reusable script", "actions: block" | `workflows/customize-actions.md` |
 | `sdk` | "in-project SDK", "add a hook", "iterate on a hook", "iterate on the SDK", "setup-project", "setup-base", "check-health", "save-state", "restore-state", "set-health", "package-specific SDK", "tool wrapper", "install ruff in the workshop" | `workflows/author-in-project-sdk.md` |
@@ -82,7 +89,8 @@ route them via the paraphrase table below.
 | — | "cpus", "memory", "disk", "limit CPUs", "limit RAM", "more memory", "bigger disk", "resource limits", "cap the workshop" | `references/definition-file.md` (`cpus`/`memory`/`disk`, 0.9.10+; apply with `workshop refresh`) + `references/runtime.md` for VM defaults | `references/runtime.md` (read it directly; no dedicated workflow) |
 | `debug` | "failed", "error", "broken", "won't refresh", "stuck", "what went wrong", "unknown SDK YAML fields", "unknown field", "contains unknown fields", "workshop definition YAML", "SDK definition YAML", "supports inline hooks", "no refresh in progress", "change is in progress", "no space left on device", "disk full", "out of space", "storage pool full", "resize storage", "storage quota", "quota", "other changes in progress", "stuck in Doing", "daemon", "after updating workshop", "cannot restore", "refused after update", "workshop too old", "runtime changed", "runtime is experimental", "invalid runtime", "unknown flag: --vm", "SDKs are currently unavailable for virtual machines", "virtual machines are unavailable", "incompatible plugs", "only available to containers", "No unused PCIe ports", "PCI devices limit reached", "Cannot allocate more CPUs", "secret provider is locked", "no secret found", "multiple secrets match", "secret plug is not connected", "because its definition changed", "connection gone after refresh" | `workflows/troubleshoot.md` |
 | `purge` | "remove all", "purge", "orphaned", "project deleted", "clean up", "lxc", "rm", "copy files out", "recover files from a broken workshop", "before removing", "workshop won't start, need my files" | `workflows/purge-and-recover.md` |
-| — | "build an SDK", "package X as an SDK", "sdkcraft", "sdkcraft.yaml", "publish to the SDK Store", "SDK repo CI/renovate" | `design-sdk` skill — do not improvise `sdkcraft` here |
+| — | "set up a workshop for this repo", "onboard this repo", "workshop-ify", "can this repo run in Workshop", "derive a definition from how the repo builds" (repo has no definition yet) | `onboard-workshop` skill — load it, see `<sibling_skill>` |
+| — | "build an SDK", "package X as an SDK", "sdkcraft", "sdkcraft.yaml", "publish to the SDK Store", "SDK repo CI/renovate" | `design-sdk` skill — load it, see `<sibling_skill>`; do not improvise `sdkcraft` here |
 </routing>
 
 <reference_index>

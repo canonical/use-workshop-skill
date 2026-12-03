@@ -108,9 +108,18 @@ Skill tool, and read only the files they pick.
 - hand-off cases end with one `[harness]` line naming the loaded skills,
   and their rubrics say that loading the right sibling is the hand-off;
 - frontmatter-only `skill-selection.yaml` cases are left out: here every
-  case starts from the descriptions;
+  cold case starts from the descriptions;
+- a case tagged `metadata: {realistic: in-session}` is sent as
+  `/<skill> <message>`, the way a user who already has the skill running
+  would continue. Tag a case only when, read cold, it could not select a
+  skill: a bare dispatch verb ("verify", "analyze") or a message that
+  points back to an earlier step of the same conversation. Never tag a
+  case because it failed to trigger;
 - each case's summary records `skills_invoked`, `files_read` and
-  `triggered` (an expected skill was loaded).
+  `triggered` (an expected skill was loaded; `null` for in-session cases),
+  and `meta.triggering` splits the run into cold cases (how many loaded
+  the expected skill, and the pass rate with and without it) and
+  in-session cases.
 
 `make eval-routing-compare` sets the newest realistic summary beside the
 newest gate summary per case and exits 1 when the realistic lane fails a

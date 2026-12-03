@@ -2,6 +2,7 @@
 # Copyright 2026 Canonical Ltd.
 
 - description: Every question carries an explicit recommendation
+  metadata: {realistic: in-session}
   vars:
     user: |
       Before you generate anything, what do you need to ask me about my Python repo?
@@ -55,6 +56,7 @@
         channel as catalog-sourced/unverified) is a plus, not required.
 
 - description: Evidence-answered questions are not asked
+  metadata: {realistic: in-session}
   vars:
     user: |
       My repo has go.mod (go 1.26), a lint config, CI on ubuntu-24.04, and no dev server. What will you still need from me before proposing?
