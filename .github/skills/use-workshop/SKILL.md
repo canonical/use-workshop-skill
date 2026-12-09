@@ -42,10 +42,15 @@ this skill (where you cannot load skills, name the sibling and stop):
   "can this repo run in Workshop?", "which SDKs does my repo need?". This
   skill takes over once a definition exists, and keeps `workshop init` for
   a greenfield project or a definition the user dictates.
-- `design-sdk` — the publisher side: designing, building, and publishing
-  Store SDKs with `sdkcraft` (sdkcraft.yaml, `sdkcraft try`/`pack`, spread
-  tests, SDK-repo CI/renovate). In-project SDKs (`.workshop/<name>/sdk.yaml`
-  in an application repo) stay HERE.
+- `design-sdk` — the publisher side: designing, building, testing, and
+  publishing Store SDKs with `sdkcraft` (sdkcraft.yaml, `sdkcraft
+  try`/`pack`, spread tests, SDK-repo CI/renovate, version tracks and
+  branches). This includes the SDK test loop even when the message only
+  says "workshop": a "try SDK" or try area, `sdkcraft try` then `workshop
+  refresh`, a test workshop that consumes the SDK being built, a refresh
+  that fails while applying it, and "what's next" after the SDK reports
+  healthy. In-project SDKs (`.workshop/<name>/sdk.yaml` in an application
+  repo) stay HERE.
 
 If a sibling is not installed (single-skill vendoring), fetch the equivalent
 docs pages via `<docs>` instead and tell the user the plugin is meant to be
