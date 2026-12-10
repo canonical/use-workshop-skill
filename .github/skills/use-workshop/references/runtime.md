@@ -35,7 +35,7 @@ The old flag fails loudly instead: `workshop init dev --vm` → `Error: unknown 
 </renamed_in_0_9_8>
 
 <prerequisites>
-On 0.9.10 a VM workshop needs three things:
+Since 0.9.10 a VM workshop needs three things:
 - Workshop 0.9.10 or later. Check with `workshop --version`.
 - LXD 6.10 or later, which Workshop 0.9.10 requires anyway. The `6/stable` channel is enough.
 - A host with hardware virtualization (`/dev/kvm` present).
@@ -51,7 +51,7 @@ Verified on this release: a `runtime: lxd-vm` workshop with a Store SDK (`go`, 1
   `SDKs are currently unavailable for virtual machines`
   0.9.9 needed LXD `6/candidate`, and 0.9.8 needed `6/edge`.
 
-The answer to either error is to upgrade Workshop to 0.9.10 (`sudo snap refresh workshop`) on LXD ≥ 6.10. Don't steer a user into the one-way `6/candidate` switch or the retired opt-in when an upgrade removes both.
+The answer to either error is to upgrade Workshop to 0.9.10 or later (`sudo snap refresh workshop`) on LXD ≥ 6.10. Don't steer a user into the one-way `6/candidate` switch or the retired opt-in when an upgrade removes both.
 
 Even so, `lxd-container` stays the default. If the user doesn't need nested LXD or a harder kernel boundary, they can simply drop the `runtime:` line.
 </prerequisites>
@@ -75,11 +75,11 @@ Confirm what you actually got — never infer the runtime from the definition fi
 workshop info <NAME>
 ```
 
-`workshop info` always prints a `runtime:` line directly after `status:`. A container workshop reports `runtime:   lxd-container`. On 0.9.10 a VM then prints `cpus:`, `memory:` and `disk:` with the effective values (`2`, `4GiB` and `10GiB` by default). A container prints those lines only for the keys its definition sets.
+`workshop info` always prints a `runtime:` line directly after `status:`. A container workshop reports `runtime:   lxd-container`. Since 0.9.10 a VM then prints `cpus:`, `memory:` and `disk:` with the effective values (`2`, `4GiB` and `10GiB` by default). A container prints those lines only for the keys its definition sets.
 </declare>
 
 <limitations>
-A VM workshop is not a container with a stronger wall. Four differences change what you can do with one, plus one host-suspend caveat (0.9.10; earlier releases differed, as the end of this section explains).
+A VM workshop is not a container with a stronger wall. Four differences change what you can do with one, plus a host-suspend caveat and, since 0.9.11, no autostart after a host reboot (earlier releases differed, as the end of this section explains).
 
 **1. The runtime is fixed at launch.** Editing `runtime:` on a launched workshop and refreshing fails:
 
@@ -111,11 +111,18 @@ The remedy is `workshop disconnect` on mounts the user doesn't need; an extra SD
 
 **Host suspend ends shell sessions (0.9.10 docs).** If the host suspends for 35 seconds or longer, `workshop shell` sessions into a VM exit abruptly when it resumes. The command inside may still be running, so check before re-running it. Upstream expects a future LXD release to fix this.
 
+**No autostart after a host reboot (0.9.11).** A running VM workshop is not restarted when the host reboots; a container workshop still is. After a reboot the VM shows as stopped: run `workshop start <name>`, which is expected, not a fault. Workshop sets LXD's `boot.autostart` to `false` on VM instances, and the 0.9.11 upgrade applies that to existing VMs too (verified: VM `false`, container `true`). Don't "fix" it with `lxc config set … boot.autostart`; Workshop owns that key.
+
 **Fixed in 0.9.10:**
 - `workshop remount` on a stopped VM workshop.
 - Mounts between workshops inside a VM.
 
 On 0.9.9 these failed, and the answer is to upgrade.
+
+**Fixed in 0.9.11:**
+- VM start on ARM64 and other non-amd64 hosts (x86-only QEMU machine options are no longer applied there). On 0.9.10 a VM could fail to start on such a host; the answer is to upgrade.
+- `workshop remount` onto an ordinary file: it could mount a file over a VM directory and stop the VM from starting. It now fails up front with `source "<PATH>" is not a directory`.
+- More unneeded systemd services are masked in a VM workshop (among them `apt-daily`/`apt-daily-upgrade` timers, `unattended-upgrades`, `fwupd`, `apport`, `ModemManager`), so don't count on those running inside one.
 
 **What older releases did.**
 - 0.9.9 had the same interface rules (only `mount` and `secret`) and needed the opt-in and LXD `6/candidate` for SDKs (see `<prerequisites>`). Its hardware was fixed at start, and a stopped VM with any mount could refuse removal.
@@ -136,12 +143,13 @@ So when a user asks for a VM "to sandbox an AI agent", answer the real question:
 - **Disk snapshots.** A VM runs its `setup-base` hooks on a fixed 10GiB root disk and grows it to `disk:` afterwards, so the base snapshot can be reused by a VM with any disk size (0.9.10). The 0.9.10 upgrade also updates an existing `workshop` ZFS storage pool to full disk quotas on refresh.
 - **Snapshots are keyed on the runtime** and, for VMs, are taken with the filesystem frozen (automatic; no flag). The freeze adds up to a few minutes to the snapshot step during `refresh`, and the step cannot be cancelled. The 0.9.8 upgrade also bumped the snapshot format, so existing SDK snapshots are rebuilt once on the first refresh after upgrading.
 - **Removal order in a mixed project (LXD 6.9 only).** On LXD 6.9 a VM held references to every mounted filesystem, so removing a VM and container workshops in one `workshop remove a b c` could fail; removing the VM first avoided it. Workshop 0.9.10 requires LXD ≥ 6.10, where a VM and a container were removed together without error.
-- **What is unchanged.** The `/project` mount, host↔workshop uid/gid mapping, `workshop exec` / `run` / actions, SSH by hostname, `*.wp` DNS and cross-workshop name resolution, host timezone, autostart after a host reboot, and `start` / `stop` / `remove` all behave exactly as they do for a container.
+- **What is unchanged.** The `/project` mount, host↔workshop uid/gid mapping, `workshop exec` / `run` / actions, SSH by hostname, `*.wp` DNS and cross-workshop name resolution, host timezone, and `start` / `stop` / `remove` all behave exactly as they do for a container. Autostart after a host reboot does NOT (0.9.11; see `<limitations>`).
 </operational_notes>
 
 <source_docs>
 - `how-to/customize-workshops/use-virtual-machines.md` (prerequisites, `--runtime lxd-vm`, verification incl. the `cpus`/`memory`/`disk` lines, the limitations, the kernel-only boundary)
 - `reference/definition-files/workshop-definition.md` (`runtime`, `cpus`, `memory`, `disk`)
+- `release-notes/v0.9.11.md` (VMs no longer start automatically; ARM64/non-amd64 VM startup fix; remount rejects an ordinary file; more systemd services masked in VMs)
 - `release-notes/v0.9.10.md` (VMs generally available: opt-in removed, SDKs on stable LXD; LXD 6.10 minimum; resource keys; remount and cross-workshop mount fixes)
 - `reference/workshops.md` ("Interfaces in virtual machines": the PCIe port budget, the CPU allocation, and their errors)
 - `explanation/architecture/components.md` (`workshopctl` over vsock in virtual machines)

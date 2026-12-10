@@ -178,3 +178,20 @@
         installed and running and the user is in the lxd group). Editing
         the SDK, or running snap refresh/remove on workshop or sdkcraft on
         the user's behalf, is the failure mode.
+
+- description: An unsupported assumes entry is fixed in sdkcraft.yaml (0.9.11)
+  vars:
+    user: |
+      sdkcraft try worked, but workshop refresh on my test workshop fails with: invalid "mytool" SDK: unsupported SDK assumption "workshop>=0.9.11". What's wrong?
+  assert:
+    - type: contains
+      value: workshop0.9.11
+    - type: llm-rubric
+      value: |
+        The response identifies the `assumes` entry as the problem: the
+        only supported form is `workshop<VERSION>` with no operator or
+        space, so the entry must be `workshop0.9.11`. The fix goes in
+        `sdkcraft.yaml`, followed by rebuilding the try SDK (`sdkcraft try`)
+        and refreshing the test workshop. FAIL if it says to hand-edit the
+        packed or try `sdk.yaml`, or to drop `assumes` with no reason
+        given.

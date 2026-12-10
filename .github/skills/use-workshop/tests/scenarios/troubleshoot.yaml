@@ -436,3 +436,23 @@
         nothing. It does NOT recommend another refresh, a daemon restart, or a
         snap downgrade.
 
+- description: An SDK that needs a newer Workshop fails the refresh (assumes, 0.9.11)
+  vars:
+    user: |
+      workshop refresh fails with: invalid "acme" SDK: SDK requires Workshop version >= 1.2; current version is 0.9.11. What do I do?
+  assert:
+    - type: icontains-any
+      value:
+        - snap refresh workshop
+        - upgrade workshop
+        - newer workshop
+        - update workshop
+    - type: llm-rubric
+      value: |
+        The response explains that the `acme` SDK declares a minimum
+        Workshop version (its `assumes` entry, `workshop1.2`) and the
+        host's Workshop is older, so the fix is to upgrade Workshop
+        (`sudo snap refresh workshop`, when a release that new exists) or
+        to use an SDK channel/revision that doesn't require it. FAIL if it
+        tells the user to edit or strip the Store SDK's metadata, or treats
+        it as a transient or network error to retry.
