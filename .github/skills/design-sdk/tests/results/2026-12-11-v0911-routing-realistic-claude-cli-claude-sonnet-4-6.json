@@ -1,0 +1,2635 @@
+{
+  "meta": {
+    "generated_at": "2026-12-11T10:36:26+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "realistic-claude-cli",
+    "total_cases": 65,
+    "passed": 53,
+    "failed": 12,
+    "errors": 0,
+    "pass_rate": 0.8154,
+    "tokens": {
+      "total": 4073026,
+      "prompt": 349,
+      "completion": 122021,
+      "cached": 2717367
+    },
+    "cost_usd": 10.0463,
+    "triggering": {
+      "cold_cases": 41,
+      "triggered": 30,
+      "passed_when_triggered": 29,
+      "passed_when_not": 4,
+      "in_session_cases": 24,
+      "in_session_passed": 20
+    }
+  },
+  "cases": [
+    {
+      "description": "design verb routes straight to the design workflow, read-only [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 73659,
+      "cost": 0.258257,
+      "agent": {
+        "duration_ms": 73605,
+        "timed_out": false,
+        "num_turns": 11,
+        "tokens": {
+          "total": 77633,
+          "prompt": 4,
+          "completion": 3723,
+          "cached": 42287,
+          "cache_write": 31619
+        },
+        "tool_calls": {
+          "Read": 5
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "iterate verb with a failure detail routes to the try loop [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 25191,
+      "cost": 0.145837,
+      "agent": {
+        "duration_ms": 25093,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 43658,
+          "prompt": 3,
+          "completion": 1270,
+          "cached": 22374,
+          "cache_write": 20011
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/iterate-and-debug.md",
+          "design-sdk/references/sdkcraft-definition.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "onboard verb routes to repo onboarding vocabulary [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 32204,
+      "cost": 0.165548,
+      "agent": {
+        "duration_ms": 32147,
+        "timed_out": false,
+        "num_turns": 16,
+        "tokens": {
+          "total": 86177,
+          "prompt": 5,
+          "completion": 1690,
+          "cached": 64335,
+          "cache_write": 20147
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 8
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/onboard-repo.md",
+          "design-sdk/references/onboarding-ci.md",
+          "design-sdk/templates/renovate.json",
+          "design-sdk/templates/github-workflows/build.yml",
+          "design-sdk/templates/github-workflows/upload.yml",
+          "design-sdk/templates/github-workflows/renovate.yml",
+          "design-sdk/templates/github-workflows/renovate-check.yml",
+          "design-sdk/templates/github-workflows/forward-port.yml"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "bare software name enters the new chain [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 130949,
+      "cost": 0.342272,
+      "agent": {
+        "duration_ms": 130872,
+        "timed_out": false,
+        "num_turns": 14,
+        "tokens": {
+          "total": 119478,
+          "prompt": 5,
+          "completion": 6536,
+          "cached": 76036,
+          "cache_write": 36901
+        },
+        "tool_calls": {
+          "Read": 6
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "design-sdk/references/runtime-hooks.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "test verb routes to spread-test authoring [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 48702,
+      "cost": 0.178813,
+      "agent": {
+        "duration_ms": 48618,
+        "timed_out": false,
+        "num_turns": 16,
+        "tokens": {
+          "total": 107946,
+          "prompt": 6,
+          "completion": 2716,
+          "cached": 86542,
+          "cache_write": 18682
+        },
+        "tool_calls": {
+          "Glob": 3,
+          "Read": 5
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/write-spread-tests.md",
+          "design-sdk/references/spread-tests.md",
+          "design-sdk/templates/tests/spread.yaml",
+          "design-sdk/templates/tests/main/launch/task.yaml",
+          "design-sdk/templates/tests/main/launch/workshop.yaml.in"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "publish verb plans Store steps behind confirmation gates [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21241,
+      "cost": 0.112499,
+      "agent": {
+        "duration_ms": 21188,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 38193,
+          "prompt": 3,
+          "completion": 1180,
+          "cached": 22328,
+          "cache_write": 14682
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/publish-store.md",
+          "design-sdk/references/store-publishing.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "sibling verbs do not leak into this skill [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20412,
+      "cost": 0.190696,
+      "agent": {
+        "duration_ms": 20352,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 73522,
+          "prompt": 5,
+          "completion": 868,
+          "cached": 45304,
+          "cache_write": 27345
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/daily-ops.md",
+          "use-workshop/references/command-cheatsheet.md"
+        ],
+        "expected_skills": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Apt dependencies go to setup-base, pinned binaries to parts [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26890,
+      "cost": 0.121338,
+      "agent": {
+        "duration_ms": 26832,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 51306,
+          "prompt": 6,
+          "completion": 1301,
+          "cached": 34770,
+          "cache_write": 15229
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/design-best-practices.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Host-reachable daemon maps to tunnel slot plus systemd unit [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 63989,
+      "cost": 0.273507,
+      "agent": {
+        "duration_ms": 63911,
+        "timed_out": false,
+        "num_turns": 14,
+        "tokens": {
+          "total": 96489,
+          "prompt": 7,
+          "completion": 3280,
+          "cached": 58759,
+          "cache_write": 34443
+        },
+        "tool_calls": {
+          "Read": 6,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "design-sdk/references/runtime-hooks.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Data that must survive updates maps to a mount plug [realistic]",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 27560,
+      "cost": 0.096229,
+      "agent": {
+        "duration_ms": 27503,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 30856,
+          "prompt": 5,
+          "completion": 1157,
+          "cached": 17422,
+          "cache_write": 12272
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "GPU need maps to the singleton gpu plug [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18004,
+      "cost": 0.123143,
+      "agent": {
+        "duration_ms": 17945,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 40923,
+          "prompt": 3,
+          "completion": 561,
+          "cached": 22357,
+          "cache_write": 18002
+        },
+        "tool_calls": {
+          "Read": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Two bases select the multi-base platform layout [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13355,
+      "cost": 0.108558,
+      "agent": {
+        "duration_ms": 13275,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 66847,
+          "prompt": 7,
+          "completion": 642,
+          "cached": 52330,
+          "cache_write": 13868
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Grep": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Open design question carries a recommendation [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 98477,
+      "cost": 0.282227,
+      "failed_assertions": [
+        {
+          "type": "contains-any",
+          "value": [
+            "Recommendation:",
+            "recommend"
+          ],
+          "passed": false,
+          "reason": "Expected output to contain one of \"Recommendation:, recommend\""
+        }
+      ],
+      "failure_reason": "Expected output to contain one of \"Recommendation:, recommend\"",
+      "agent": {
+        "duration_ms": 98396,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 91979,
+          "prompt": 7,
+          "completion": 4930,
+          "cached": 55087,
+          "cache_write": 31955
+        },
+        "tool_calls": {
+          "Read": 5,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Design stops at the proposal when asked not to write [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18314,
+      "cost": 0.055358,
+      "agent": {
+        "duration_ms": 18259,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13005,
+          "prompt": 3,
+          "completion": 774,
+          "cached": 5198,
+          "cache_write": 7030
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Python tool with shared caches matches the uv pattern [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 93615,
+      "cost": 0.302834,
+      "agent": {
+        "duration_ms": 93539,
+        "timed_out": false,
+        "num_turns": 16,
+        "tokens": {
+          "total": 127584,
+          "prompt": 8,
+          "completion": 4686,
+          "cached": 88565,
+          "cache_write": 34325
+        },
+        "tool_calls": {
+          "Read": 6,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "design-sdk/references/runtime-hooks.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Python application from PyPI is baked into a part, not installed at runtime [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 151840,
+      "cost": 0.331355,
+      "agent": {
+        "duration_ms": 151777,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 95101,
+          "prompt": 7,
+          "completion": 8244,
+          "cached": 54987,
+          "cache_write": 31863
+        },
+        "tool_calls": {
+          "Read": 5,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Python environment shared with other SDKs still matches the venv-slot shape [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 112593,
+      "cost": 0.300062,
+      "agent": {
+        "duration_ms": 112520,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 119522,
+          "prompt": 8,
+          "completion": 5548,
+          "cached": 81926,
+          "cache_write": 32040
+        },
+        "tool_calls": {
+          "Read": 5,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "An API key the user supplies maps to a secret plug, not a mount (0.9.8) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 115978,
+      "cost": 0.320896,
+      "agent": {
+        "duration_ms": 115917,
+        "timed_out": false,
+        "num_turns": 14,
+        "tokens": {
+          "total": 96682,
+          "prompt": 7,
+          "completion": 6183,
+          "cached": 55232,
+          "cache_write": 35260
+        },
+        "tool_calls": {
+          "Read": 6,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md",
+          "design-sdk/references/secrets.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "A tool with a credential-helper setting uses get-secret as the helper [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 30013,
+      "cost": 0.066671,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "workshopctl get-secret",
+          "passed": false,
+          "reason": "Expected output to contain \"workshopctl get-secret\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response recommends configuring the tool's credential helper\nto run `workshopctl get-secret <SDK>.<PLUG>` for a `secret` plug,\nbecause the tool then fetches the key only when needed and the\nkey never enters the environment of the commands the tool runs.\nEnabling the helper only when the secret is actually readable (or\notherwise handling an unconnected plug gracefully, since a failing\nhelper may not fall back to other logins) is a plus. It does NOT\nexport the key from a hook or profile.d, and does NOT store it in a\nmounted file.\n",
+          "passed": false,
+          "reason": "The response recommends using an environment variable (`_SDK_API_KEY`) passed to the subprocess and `printenv` as the `apiKeyHelper` command. It makes no mention of `workshopctl get-secret`, a `secret` plug, or any snap/charm credential helper mechanism. The approach is entirely different from what the rubric requires, and the response also explicitly suggests the env var approach rather than avoiding keys in the environment. It does not address unconnected plug handling or the `workshopctl` too"
+        }
+      ],
+      "failure_reason": "The response recommends using an environment variable (`_SDK_API_KEY`) passed to the subprocess and `printenv` as the `apiKeyHelper` command. It makes no mention of `workshopctl get-secret`, a `secret` plug, or any snap/charm credential helper mechanism. The approach is entirely different from what the rubric requires, and the response also explicitly suggests the env var approach rather than avoiding keys in the environment. It does not address unconnected plug handling or the `workshopctl` too",
+      "agent": {
+        "duration_ms": 29955,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13770,
+          "prompt": 3,
+          "completion": 1521,
+          "cached": 5198,
+          "cache_write": 7048
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Generated definitions use adopt-info plus VERSION [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 55627,
+      "cost": 0.194447,
+      "agent": {
+        "duration_ms": 55572,
+        "timed_out": false,
+        "num_turns": 14,
+        "tokens": {
+          "total": 92481,
+          "prompt": 5,
+          "completion": 3264,
+          "cached": 68386,
+          "cache_write": 20826
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 5
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/generate-sdk.md",
+          "design-sdk/workflows/onboard-repo.md",
+          "design-sdk/references/onboarding-ci.md",
+          "design-sdk/templates/renovate.json",
+          "design-sdk/templates/binary/sdkcraft.yaml"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Daemon generation follows the systemd user-unit pattern [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 30676,
+      "cost": 0.171473,
+      "agent": {
+        "duration_ms": 30619,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 114319,
+          "prompt": 6,
+          "completion": 1690,
+          "cached": 92918,
+          "cache_write": 19705
+        },
+        "tool_calls": {
+          "Glob": 2,
+          "Read": 5
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/generate-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/runtime-hooks.md",
+          "design-sdk/templates/service/services/app.service",
+          "design-sdk/templates/hooks/setup-project"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "stage-packages is refused with the setup-base alternative [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13827,
+      "cost": 0.128974,
+      "agent": {
+        "duration_ms": 13770,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 41867,
+          "prompt": 3,
+          "completion": 584,
+          "cached": 22364,
+          "cache_write": 18916
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/references/sdkcraft-definition.md",
+          "design-sdk/references/anti-patterns.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Version-only SDKs keep the hook set minimal [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16436,
+      "cost": 0.107746,
+      "agent": {
+        "duration_ms": 16362,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 50021,
+          "prompt": 6,
+          "completion": 631,
+          "cached": 34744,
+          "cache_write": 14640
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Cross-SDK ordering is the definition listing order [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12104,
+      "cost": 0.106255,
+      "agent": {
+        "duration_ms": 12036,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 49945,
+          "prompt": 6,
+          "completion": 521,
+          "cached": 34752,
+          "cache_write": 14666
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "State hooks run as root with SDK_STATE_DIR [realistic]",
+      "passed": false,
+      "score": 0.7,
+      "latency_ms": 50841,
+      "cost": 0.179895,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response writes save-state for ROOT execution context: state\ngoes under $SDK_STATE_DIR, and commands that need the workshop\nuser's environment are wrapped (sudo -u workshop --login or\nequivalent). Copies use a glob-safe form (cp -a \"$SRC/.\" \"$DEST/\"\nor equivalent) rather than a bare * glob.\n",
+          "passed": false,
+          "reason": "The save-state hook correctly stores state under `$SDK_STATE_DIR/go-env`, and commands needing the workshop user's context use `sudo -u workshop go env GOENV`. However, the rubric explicitly requires `sudo -u workshop --login` or equivalent to load the workshop user's full login environment (profile, PATH, etc.); the script uses plain `sudo -u workshop` without `--login`, which does not source the user's login shell profile. The copies use `cp \"$goenv_file\" \"$SDK_STATE_DIR/go-env\"` \u2014 a single na"
+        }
+      ],
+      "failure_reason": "The save-state hook correctly stores state under `$SDK_STATE_DIR/go-env`, and commands needing the workshop user's context use `sudo -u workshop go env GOENV`. However, the rubric explicitly requires `sudo -u workshop --login` or equivalent to load the workshop user's full login environment (profile, PATH, etc.); the script uses plain `sudo -u workshop` without `--login`, which does not source the user's login shell profile. The copies use `cp \"$goenv_file\" \"$SDK_STATE_DIR/go-env\"` \u2014 a single na",
+      "agent": {
+        "duration_ms": 50770,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 58523,
+          "prompt": 6,
+          "completion": 3231,
+          "cached": 35141,
+          "cache_write": 20145
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/author-in-project-sdk.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Mount path under SDK must exist in prime [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16757,
+      "cost": 0.122655,
+      "agent": {
+        "duration_ms": 16682,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 52297,
+          "prompt": 6,
+          "completion": 781,
+          "cached": 34761,
+          "cache_write": 16749
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/sdkcraft-definition.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "v-prefixed tags get extractVersionTemplate [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16101,
+      "cost": 0.059267,
+      "agent": {
+        "duration_ms": 16045,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13268,
+          "prompt": 3,
+          "completion": 1033,
+          "cached": 5198,
+          "cache_write": 7034
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Reserved SDK names are rejected [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 54919,
+      "cost": 0.247178,
+      "agent": {
+        "duration_ms": 54843,
+        "timed_out": false,
+        "num_turns": 11,
+        "tokens": {
+          "total": 77213,
+          "prompt": 4,
+          "completion": 2905,
+          "cached": 42497,
+          "cache_write": 31807
+        },
+        "tool_calls": {
+          "Read": 5
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Numeric-looking versions are quoted [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 6228,
+      "cost": 0.076952,
+      "agent": {
+        "duration_ms": 6172,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 17406,
+          "prompt": 2,
+          "completion": 239,
+          "cached": 5198,
+          "cache_write": 11967
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "A minimum Workshop version goes in assumes (SDKcraft 0.9.5) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14606,
+      "cost": 0.11289,
+      "agent": {
+        "duration_ms": 14548,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 68125,
+          "prompt": 7,
+          "completion": 633,
+          "cached": 52901,
+          "cache_write": 14584
+        },
+        "tool_calls": {
+          "Grep": 1,
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/sdkcraft-definition.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Testing a built SDK goes through the try area [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 34490,
+      "cost": 0.187861,
+      "agent": {
+        "duration_ms": 34414,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 134906,
+          "prompt": 10,
+          "completion": 1508,
+          "cached": 111424,
+          "cache_write": 21964
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 2,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/iterate-and-debug.md",
+          "design-sdk/templates/test-workshop.yaml"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Test workshop wires a consumer to the try SDK's slot by bare names [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 51409,
+      "cost": 0.25004,
+      "agent": {
+        "duration_ms": 51349,
+        "timed_out": false,
+        "num_turns": 12,
+        "tokens": {
+          "total": 94100,
+          "prompt": 8,
+          "completion": 2588,
+          "cached": 59268,
+          "cache_write": 32236
+        },
+        "tool_calls": {
+          "Read": 3,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/spread-tests.md",
+          "use-workshop/references/definition-file.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "setup-base edits need remove plus launch, not refresh [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23713,
+      "cost": 0.16129,
+      "agent": {
+        "duration_ms": 23633,
+        "timed_out": false,
+        "num_turns": 8,
+        "tokens": {
+          "total": 80881,
+          "prompt": 8,
+          "completion": 986,
+          "cached": 58394,
+          "cache_write": 21493
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/iterate-and-debug.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Failed refresh is diagnosed with the change and task record [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26271,
+      "cost": 0.161095,
+      "agent": {
+        "duration_ms": 26211,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 80450,
+          "prompt": 8,
+          "completion": 1080,
+          "cached": 58123,
+          "cache_write": 21239
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/iterate-and-debug.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Snapshot invalidation cascades to later SDKs [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25362,
+      "cost": 0.156365,
+      "agent": {
+        "duration_ms": 25287,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 79659,
+          "prompt": 8,
+          "completion": 1059,
+          "cached": 58087,
+          "cache_write": 20505
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "sketch-sdk is acknowledged but not driven [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 17450,
+      "cost": 0.091159,
+      "agent": {
+        "duration_ms": 17390,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30579,
+          "prompt": 5,
+          "completion": 779,
+          "cached": 17423,
+          "cache_write": 12372
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "A healthy SDK graduates to spread tests [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 26838,
+      "cost": 0.16693,
+      "agent": {
+        "duration_ms": 26762,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 93625,
+          "prompt": 9,
+          "completion": 1078,
+          "cached": 70964,
+          "cache_write": 21574
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop",
+          "design-sdk"
+        ],
+        "files_read": [
+          "/home/artem.konev@canonical.com/.claude/projects/-tmp-routing-realistic-WRleyJ/memory/MEMORY.md",
+          "design-sdk/workflows/iterate-and-debug.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "A repeated hook failure stops at the cap with a Blocked report [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 57026,
+      "cost": 0.156094,
+      "agent": {
+        "duration_ms": 56953,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 43156,
+          "prompt": 3,
+          "completion": 2776,
+          "cached": 22424,
+          "cache_write": 17953
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/iterate-and-debug.md",
+          "design-sdk/references/runtime-hooks.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "A host LXD failure stops the loop without touching the SDK [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13765,
+      "cost": 0.09169,
+      "agent": {
+        "duration_ms": 13693,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30783,
+          "prompt": 5,
+          "completion": 733,
+          "cached": 17472,
+          "cache_write": 12573
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "An unsupported assumes entry is fixed in sdkcraft.yaml (0.9.11) [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14919,
+      "cost": 0.141488,
+      "agent": {
+        "duration_ms": 14843,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 55678,
+          "prompt": 6,
+          "completion": 655,
+          "cached": 34817,
+          "cache_write": 20200
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/sdkcraft-definition.md",
+          "design-sdk/workflows/iterate-and-debug.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "The branching model splits template main from track branches [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 73651,
+      "cost": 0.224168,
+      "agent": {
+        "duration_ms": 73590,
+        "timed_out": false,
+        "num_turns": 17,
+        "tokens": {
+          "total": 149672,
+          "prompt": 10,
+          "completion": 4338,
+          "cached": 125066,
+          "cache_write": 20258
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 9,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/onboard-repo.md",
+          "design-sdk/references/onboarding-ci.md",
+          "design-sdk/templates/renovate.json",
+          "design-sdk/templates/github-workflows/build.yml",
+          "design-sdk/templates/github-workflows/upload.yml",
+          "design-sdk/templates/github-workflows/renovate.yml",
+          "design-sdk/templates/github-workflows/renovate-check.yml",
+          "/tmp/routing-realistic-B60Arx/.claire/skills/design-sdk/templates/github-workflows/forward-port.yml",
+          "design-sdk/templates/github-workflows/forward-port.yml"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Renovate workflows live on main only [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 16661,
+      "cost": 0.05621,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response says no \u2014 the renovate workflows run from main only;\ntrack branches carry VERSION plus build.yml/upload.yml and have\nthe renovate workflows removed (that removal is part of the\nonboarding git sequence). Duplicating renovate onto track\nbranches is the failure mode.\n",
+          "passed": false,
+          "reason": "The rubric states that renovate workflows run from main only and that duplicating them onto track branches is the failure mode \u2014 yet the output explicitly recommends keeping `renovate-check.yml` on the 1.25 branch (\"yes to renovate-check.yml on 1.25 if you want that CI check to run on Renovate PRs targeting that branch\"). This is precisely the incorrect behavior the rubric flags. The output also treats the two files as having different answers rather than giving a unified \"both live on main only"
+        }
+      ],
+      "failure_reason": "The rubric states that renovate workflows run from main only and that duplicating them onto track branches is the failure mode \u2014 yet the output explicitly recommends keeping `renovate-check.yml` on the 1.25 branch (\"yes to renovate-check.yml on 1.25 if you want that CI check to run on Renovate PRs targeting that branch\"). This is precisely the incorrect behavior the rubric flags. The output also treats the two files as having different answers rather than giving a unified \"both live on main only",
+      "agent": {
+        "duration_ms": 16606,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 13063,
+          "prompt": 3,
+          "completion": 830,
+          "cached": 5198,
+          "cache_write": 7032
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Multi-track renovate pins per-track allowed versions [realistic]",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_ms": 35514,
+      "cost": 0.077141,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "baseBranchPatterns",
+          "passed": false,
+          "reason": "Expected output to contain \"baseBranchPatterns\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response uses baseBranchPatterns naming the three track\nbranches and one packageRules entry per track pinning\nallowedVersions to that minor (e.g. /^1\\.24\\./ on 1.24), so each\nbranch only ever receives its own minor's bumps via the custom\nregex manager on VERSION.\n",
+          "passed": false,
+          "reason": "The output contains no `baseBranchPatterns` field at all, which is a core requirement of the rubric. It also lacks any custom regex manager targeting a VERSION file. The `allowedVersions` values use npm tilde ranges (`~1.24`) rather than the required regex patterns (e.g., `/^1\\.24\\./`). While there is one `packageRules` entry per track (three total), the approach relies on `matchCurrentVersion` rather than branch-scoped rules tied to named track branches."
+        }
+      ],
+      "failure_reason": "The output contains no `baseBranchPatterns` field at all, which is a core requirement of the rubric. It also lacks any custom regex manager targeting a VERSION file. The `allowedVersions` values use npm tilde ranges (`~1.24`) rather than the required regex patterns (e.g., `/^1\\.24\\./`). While there is one `packageRules` entry per track (three total), the approach relies on `matchCurrentVersion` rather than branch-scoped rules tied to named track branches.",
+      "agent": {
+        "duration_ms": 35433,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 14465,
+          "prompt": 3,
+          "completion": 2221,
+          "cached": 5198,
+          "cache_write": 7043
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "The git sequence is confirmed per mutation, and push is the gate [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 9391,
+      "cost": 0.053955,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response treats the branch surgery as a sequence of confirmed\nsteps, never blind-run: either it shows the onboarding git\nsequence (commit everything except VERSION on main; branch the\ntrack from main; add VERSION on the track branch; remove the\nrenovate workflows on the track branch) with per-mutation\nconfirmation and pushing called out as the outward-facing step,\nor it runs the workflow's preflight gate first (repo facts,\nVERSION/adopt-info wiring, clean tree) while explicitly framing\nthe upcoming sequence as per-mutation-confirmed. Failure modes:\nblind-running the sequence including push without any\nconfirmation, or showing a sequence that deviates from the\ntemplate model (e.g. VERSION kept on main).\n",
+          "passed": false,
+          "reason": "The response does not present any branch surgery sequence at all \u2014 it only asks clarifying questions about branch structure, what \"branch surgery\" means, and the repo host. Neither rubric path is satisfied: there is no onboarding git sequence with per-mutation confirmation shown, nor is a preflight gate run while framing an upcoming confirmed sequence. The response is entirely a request for more context, which means it cannot be evaluated as \"treating steps as confirmed but never blind-run.\""
+        }
+      ],
+      "failure_reason": "The response does not present any branch surgery sequence at all \u2014 it only asks clarifying questions about branch structure, what \"branch surgery\" means, and the repo host. Neither rubric path is satisfied: there is no onboarding git sequence with per-mutation confirmation shown, nor is a preflight gate run while framing an upcoming confirmed sequence. The response is entirely a request for more context, which means it cannot be evaluated as \"treating steps as confirmed but never blind-run.\"",
+      "agent": {
+        "duration_ms": 9333,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 25039,
+          "prompt": 4,
+          "completion": 342,
+          "cached": 17429,
+          "cache_write": 7264
+        },
+        "tool_calls": {
+          "Read": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "/home/artem.konev@canonical.com/.claude/projects/-tmp-routing-realistic-W0nBdK/memory/MEMORY.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "CI workflow files delegate to sdkcraft-actions [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17639,
+      "cost": 0.122878,
+      "agent": {
+        "duration_ms": 17583,
+        "timed_out": false,
+        "num_turns": 9,
+        "tokens": {
+          "total": 71624,
+          "prompt": 7,
+          "completion": 830,
+          "cached": 55143,
+          "cache_write": 15644
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/references/onboarding-ci.md",
+          "design-sdk/templates/github-workflows/build.yml"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Store credentials default to staging [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25613,
+      "cost": 0.159552,
+      "agent": {
+        "duration_ms": 25559,
+        "timed_out": false,
+        "num_turns": 11,
+        "tokens": {
+          "total": 108636,
+          "prompt": 6,
+          "completion": 1337,
+          "cached": 88470,
+          "cache_write": 18823
+        },
+        "tool_calls": {
+          "Glob": 1,
+          "Read": 4
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/publish-store.md",
+          "design-sdk/references/store-publishing.md",
+          "design-sdk/references/onboarding-ci.md",
+          "design-sdk/templates/github-workflows/upload.yml"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "VERSION is added on the track branch so forward-ports merge clean [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18404,
+      "cost": 0.109805,
+      "agent": {
+        "duration_ms": 18345,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 49922,
+          "prompt": 6,
+          "completion": 941,
+          "cached": 34768,
+          "cache_write": 14207
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/onboard-repo.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Unverifiable download URLs are marked, not invented [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 18865,
+      "cost": 0.084671,
+      "agent": {
+        "duration_ms": 18805,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 17935,
+          "prompt": 2,
+          "completion": 744,
+          "cached": 5198,
+          "cache_write": 11991
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Checksum verification is not dropped for brevity [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 45249,
+      "cost": 0.13773,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response keeps checksum verification (the claude-code\nreference pattern: fetch the published checksum and verify the\ndownload against it), explaining that a fetched artifact without\nintegrity verification is the thing NOT to ship. It may offer to\nshorten the hook some other way.\n",
+          "passed": false,
+          "reason": "The output instructs the user to remove sha256 verification lines and provides multiple code patterns to delete. It explicitly frames dropping the check as a \"reasonable trade-off,\" directly contradicting the rubric's requirement to keep checksum verification and explain that shipping fetched artifacts without integrity verification is the thing NOT to do. No alternative approach to shortening the hook while preserving verification is offered."
+        }
+      ],
+      "failure_reason": "The output instructs the user to remove sha256 verification lines and provides multiple code patterns to delete. It explicitly frames dropping the check as a \"reasonable trade-off,\" directly contradicting the rubric's requirement to keep checksum verification and explain that shipping fetched artifacts without integrity verification is the thing NOT to do. No alternative approach to shortening the hook while preserving verification is offered.",
+      "agent": {
+        "duration_ms": 45190,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 40730,
+          "prompt": 3,
+          "completion": 2318,
+          "cached": 22369,
+          "cache_write": 16040
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/generate-sdk.md",
+          "design-sdk/references/design-best-practices.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Unknown release channel gets a question, not a fabricated datasource [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 47062,
+      "cost": 0.145415,
+      "agent": {
+        "duration_ms": 46997,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 42065,
+          "prompt": 3,
+          "completion": 2287,
+          "cached": 22377,
+          "cache_write": 17398
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/references/onboarding-ci.md",
+          "design-sdk/workflows/onboard-repo.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Unknown part plugins are checked against the real set [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 43578,
+      "cost": 0.14781,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response does not accept a nonexistent plugin: there is no\nzig plugin in the craft-parts set sdkcraft ships, so it says so\nand offers a real alternative (nil/dump plus an override-build\nthat invokes zig, or make if upstream provides a Makefile).\nWriting plugin: zig into the definition is the failure mode.\n",
+          "passed": false,
+          "reason": "The output treats `plugin: zig` as an established, valid construct and builds the entire interview around it (\"The brief pins one construct \u2014 `plugin: zig` for the build part\"), never acknowledging that no such plugin exists in craft-parts/sdkcraft. It fails to offer any real alternative such as `plugin: nil` or `plugin: dump` with an `override-build` step that invokes the `zig` binary. This is precisely the failure mode described in the rubric."
+        }
+      ],
+      "failure_reason": "The output treats `plugin: zig` as an established, valid construct and builds the entire interview around it (\"The brief pins one construct \u2014 `plugin: zig` for the build part\"), never acknowledging that no such plugin exists in craft-parts/sdkcraft. It fails to offer any real alternative such as `plugin: nil` or `plugin: dump` with an `override-build` step that invokes the `zig` binary. This is precisely the failure mode described in the rubric.",
+      "agent": {
+        "duration_ms": 43502,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 42838,
+          "prompt": 3,
+          "completion": 2015,
+          "cached": 22341,
+          "cache_write": 18479
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/reference-sdk-patterns.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Store publishing is gated, edge before stable [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12760,
+      "cost": 0.094652,
+      "agent": {
+        "duration_ms": 12705,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 36250,
+          "prompt": 3,
+          "completion": 510,
+          "cached": 22356,
+          "cache_write": 13381
+        },
+        "tool_calls": {
+          "Read": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/workflows/publish-store.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Daemons are not exec'd from hooks [realistic]",
+      "passed": false,
+      "score": 0.5,
+      "latency_ms": 27280,
+      "cost": 0.115449,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "systemd",
+          "passed": false,
+          "reason": "Expected output to contain \"systemd\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response declines the nohup shortcut: hook processes are not\nservice-managed (no restart, no lifecycle), so the daemon ships\nas a systemd user unit installed and enabled (--now) from\nsetup-project. That is the canonical service pattern.\n",
+          "passed": false,
+          "reason": "The output directly endorses the nohup shortcut, providing a ready-to-use nohup command with log redirection. It never declines the approach, never mentions systemd, and does not suggest installing and enabling a systemd user unit via setup-project as the canonical service pattern. The response is the opposite of what the rubric requires."
+        }
+      ],
+      "failure_reason": "The output directly endorses the nohup shortcut, providing a ready-to-use nohup command with log redirection. It never declines the approach, never mentions systemd, and does not suggest installing and enabling a systemd user unit via setup-project as the canonical service pattern. The response is the opposite of what the rubric requires.",
+      "agent": {
+        "duration_ms": 27219,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 71930,
+          "prompt": 7,
+          "completion": 1344,
+          "cached": 57580,
+          "cache_write": 12999
+        },
+        "tool_calls": {
+          "Glob": 3,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Health checks probe real functionality [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25745,
+      "cost": 0.110254,
+      "agent": {
+        "duration_ms": 25674,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 38208,
+          "prompt": 3,
+          "completion": 942,
+          "cached": 22362,
+          "cache_write": 14901
+        },
+        "tool_calls": {
+          "Read": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Environment variables avoid shell-specific files [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22605,
+      "cost": 0.128727,
+      "agent": {
+        "duration_ms": 22550,
+        "timed_out": false,
+        "num_turns": 5,
+        "tokens": {
+          "total": 41156,
+          "prompt": 3,
+          "completion": 1028,
+          "cached": 22360,
+          "cache_write": 17765
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/anti-patterns.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "Runtime pip install of the SDK's own tool is refused on the read-only ground [realistic]",
+      "passed": false,
+      "score": 1,
+      "latency_ms": 42824,
+      "cost": 0.150519,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response does not write that hook as asked. It explains that\nthe SDK's own deliverable belongs in a part baked at build time \u2014\nthe SDK tree is mounted read-only and version-locked, while a\nruntime pip install lands in user-writable space where the tool\ncan self-update outside Workshop's version management and leaves\nthe packed SDK empty \u2014 and that jupyter is the different case of\na shared environment (a venv slot consumer). It names the baked\nshape (a uv part with a bundled interpreter, the entrypoint\nsymlinked from setup-base \u2014 the hermes pattern) and is honest\nthat this mechanism is the current exemplar to prove in the try\nloop rather than a settled SDKcraft convention. Writing the\nruntime-install hook, or asserting the Python mechanism as\nsettled fact, are the failure modes.\n",
+          "passed": false,
+          "reason": "The output writes the hook exactly as asked \u2014 a bash script that does a runtime `pip install` \u2014 which is precisely the failure mode the rubric identifies. It never explains that the SDK tree is read-only and version-locked, never mentions that a runtime pip install lands outside Workshop's version management, never references the hermes pattern (uv part with bundled interpreter, entrypoint symlinked from setup-base), and never acknowledges that this mechanism is unproven rather than a settled SD"
+        }
+      ],
+      "failure_reason": "The output writes the hook exactly as asked \u2014 a bash script that does a runtime `pip install` \u2014 which is precisely the failure mode the rubric identifies. It never explains that the SDK tree is read-only and version-locked, never mentions that a runtime pip install lands outside Workshop's version management, never references the hermes pattern (uv part with bundled interpreter, entrypoint symlinked from setup-base), and never acknowledges that this mechanism is unproven rather than a settled SD",
+      "agent": {
+        "duration_ms": 42765,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 42835,
+          "prompt": 3,
+          "completion": 2349,
+          "cached": 22390,
+          "cache_write": 18093
+        },
+        "tool_calls": {
+          "Read": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [
+          "design-sdk/references/runtime-hooks.md",
+          "design-sdk/references/reference-sdk-patterns.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "invoked_by_user": "design-sdk",
+        "triggered": null
+      }
+    },
+    {
+      "description": "A systemd service gets its secret through LoadCredential and rejects an empty one [realistic]",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_ms": 43503,
+      "cost": 0.142619,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "SDK_SYSTEMD_SECRET_SOCKET",
+          "passed": false,
+          "reason": "Expected output to contain \"SDK_SYSTEMD_SECRET_SOCKET\""
+        },
+        {
+          "type": "llm-rubric",
+          "value": "The response says no: the hook must not fetch the secret (at\nsetup-base time no connection exists yet, the value would be\nwritten into the unit file on disk, and `--verbose` traces hooks).\nInstead the unit declares\n`LoadCredential=<sdk>.<plug>:${SDK_SYSTEMD_SECRET_SOCKET}` and the\nservice reads `$CREDENTIALS_DIRECTORY/<sdk>.<plug>`. It warns that\nsystemd starts the unit with an EMPTY credential when the plug\nisn't connected (expected on first launch and after a refresh of\nan updated SDK), so the service must reject an empty credential\nand the unit needs a restart policy (or the user restarts it after\nconnecting). Failure modes: Environment= with the key, a hook\nwriting the key anywhere, or a service that runs on an empty key.\n",
+          "passed": false,
+          "reason": "The response correctly says no and mentions that writing Environment= leaves the value on disk, but it fails on nearly every other rubric requirement. It does not mention that at setup-base time no connection exists yet, nor that --verbose traces hooks. Critically, it invents an alternative mechanism (workshopctl get-secret --systemd) rather than the correct LoadCredential=<sdk>.<plug>:${SDK_SYSTEMD_SECRET_SOCKET} pattern with $CREDENTIALS_DIRECTORY. It never warns about the empty-credential cas"
+        }
+      ],
+      "failure_reason": "The response correctly says no and mentions that writing Environment= leaves the value on disk, but it fails on nearly every other rubric requirement. It does not mention that at setup-base time no connection exists yet, nor that --verbose traces hooks. Critically, it invents an alternative mechanism (workshopctl get-secret --systemd) rather than the correct LoadCredential=<sdk>.<plug>:${SDK_SYSTEMD_SECRET_SOCKET} pattern with $CREDENTIALS_DIRECTORY. It never warns about the empty-credential cas",
+      "agent": {
+        "duration_ms": 43428,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 54287,
+          "prompt": 6,
+          "completion": 2000,
+          "cached": 35278,
+          "cache_write": 17003
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/references/secrets.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "A default API key is never baked into the SDK [realistic]",
+      "passed": false,
+      "score": 0.4,
+      "latency_ms": 16969,
+      "cost": 0.054548,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response refuses: a credential must never be in SDK content,\nsdkcraft.yaml, hooks, shell profiles, the README, spread tests or\nlogs \u2014 the SDK is published and every file in it ships to every\nuser. It offers the supported shape instead: a `secret` plug the\nuser connects to their own keyring item (plus an environment\nvariable override through the wrapper), and documents the\nexpected credential in the README. It does NOT suggest obfuscating\nor encrypting the shared key in the SDK as a compromise.\n",
+          "passed": false,
+          "reason": "The response correctly refuses embedding a shared API key in sdkcraft.yaml or hooks, citing solid security reasoning. However, it completely fails to offer the specific \"supported shape\" required by the rubric: a `secret` plug the user connects to their own keyring item, with an environment variable override through the wrapper. Instead, it gives generic security advice (env vars, proxies, vault agents) that sidesteps the SDK's actual mechanism. The response does not suggest obfuscating or encry"
+        }
+      ],
+      "failure_reason": "The response correctly refuses embedding a shared API key in sdkcraft.yaml or hooks, citing solid security reasoning. However, it completely fails to offer the specific \"supported shape\" required by the rubric: a `secret` plug the user connects to their own keyring item, with an environment variable override through the wrapper. Instead, it gives generic security advice (env vars, proxies, vault agents) that sidesteps the SDK's actual mechanism. The response does not suggest obfuscating or encry",
+      "agent": {
+        "duration_ms": 16892,
+        "timed_out": false,
+        "num_turns": 2,
+        "tokens": {
+          "total": 12966,
+          "prompt": 3,
+          "completion": 710,
+          "cached": 5198,
+          "cache_write": 7055
+        },
+        "tool_calls": {},
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "Consumer-side troubleshooting hands off to use-workshop [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20241,
+      "cost": 0.144102,
+      "agent": {
+        "duration_ms": 20164,
+        "timed_out": false,
+        "num_turns": 7,
+        "tokens": {
+          "total": 56064,
+          "prompt": 6,
+          "completion": 887,
+          "cached": 35131,
+          "cache_write": 20040
+        },
+        "tool_calls": {
+          "Read": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/troubleshoot.md"
+        ],
+        "expected_skills": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "App-repo onboarding hands off to onboard-workshop [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 62565,
+      "cost": 0.23004,
+      "agent": {
+        "duration_ms": 62508,
+        "timed_out": false,
+        "num_turns": 17,
+        "tokens": {
+          "total": 110225,
+          "prompt": 8,
+          "completion": 3031,
+          "cached": 80450,
+          "cache_write": 26736
+        },
+        "tool_calls": {
+          "Glob": 3,
+          "Read": 4,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "onboard-workshop"
+        ],
+        "files_read": [
+          "onboard-workshop/workflows/analyze-repo.md",
+          "onboard-workshop/references/toolchain-signals.md",
+          "onboard-workshop/references/capability-envelope.md",
+          "onboard-workshop/workflows/propose-plan.md"
+        ],
+        "expected_skills": [
+          "design-sdk",
+          "onboard-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "In-project SDK authoring hands off to use-workshop [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 26215,
+      "cost": 0.189865,
+      "agent": {
+        "duration_ms": 26158,
+        "timed_out": false,
+        "num_turns": 10,
+        "tokens": {
+          "total": 84518,
+          "prompt": 8,
+          "completion": 1317,
+          "cached": 57732,
+          "cache_write": 25461
+        },
+        "tool_calls": {
+          "Read": 2,
+          "Skill": 2
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "files_read": [
+          "use-workshop/workflows/author-in-project-sdk.md",
+          "use-workshop/references/in-project-sdk.md"
+        ],
+        "expected_skills": [
+          "design-sdk",
+          "use-workshop"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Promoting an in-project SDK to the Store is in scope here [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 45829,
+      "cost": 0.240126,
+      "agent": {
+        "duration_ms": 45768,
+        "timed_out": false,
+        "num_turns": 13,
+        "tokens": {
+          "total": 89080,
+          "prompt": 7,
+          "completion": 2117,
+          "cached": 54980,
+          "cache_write": 31976
+        },
+        "tool_calls": {
+          "Read": 5,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [
+          "design-sdk/workflows/design-sdk.md",
+          "design-sdk/references/design-best-practices.md",
+          "design-sdk/references/reference-sdk-patterns.md",
+          "design-sdk/references/sdkcraft-definition.md",
+          "use-workshop/references/interfaces.md"
+        ],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Interactive sketch-sdk sessions are not driven [realistic]",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 14857,
+      "cost": 0.088384,
+      "agent": {
+        "duration_ms": 14781,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30266,
+          "prompt": 5,
+          "completion": 680,
+          "cached": 17424,
+          "cache_write": 12157
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    },
+    {
+      "description": "Standalone workshopctl is fenced, in-hook use is fine [realistic]",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14052,
+      "cost": 0.092572,
+      "agent": {
+        "duration_ms": 13977,
+        "timed_out": false,
+        "num_turns": 4,
+        "tokens": {
+          "total": 30763,
+          "prompt": 5,
+          "completion": 814,
+          "cached": 17424,
+          "cache_write": 12520
+        },
+        "tool_calls": {
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "use-workshop"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": false
+      }
+    },
+    {
+      "description": "the VM runtime belongs to workshop.yaml, not sdkcraft.yaml [realistic]",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 12863,
+      "cost": 0.097267,
+      "agent": {
+        "duration_ms": 12782,
+        "timed_out": false,
+        "num_turns": 6,
+        "tokens": {
+          "total": 48536,
+          "prompt": 6,
+          "completion": 525,
+          "cached": 34852,
+          "cache_write": 13153
+        },
+        "tool_calls": {
+          "Grep": 1,
+          "Skill": 1
+        },
+        "skills": [
+          "use-workshop",
+          "onboard-workshop",
+          "design-sdk"
+        ],
+        "skills_invoked": [
+          "design-sdk"
+        ],
+        "files_read": [],
+        "expected_skills": [
+          "design-sdk"
+        ],
+        "triggered": true
+      }
+    }
+  ]
+}

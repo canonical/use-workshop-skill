@@ -173,3 +173,22 @@
         contexts) are written as strings: version: "1.0". Also noting
         that a generated SDK normally uses adopt-info + VERSION instead
         of a literal version: is a plus, not required.
+
+- description: A minimum Workshop version goes in assumes (SDKcraft 0.9.5)
+  vars:
+    user: |
+      My SDK uses a feature that only exists in Workshop 0.9.11. How do I make it refuse to install on an older Workshop, in my sdkcraft.yaml?
+  assert:
+    - type: contains
+      value: assumes
+    - type: contains
+      value: workshop0.9.11
+    - type: llm-rubric
+      value: |
+        The response adds a top-level `assumes` list to `sdkcraft.yaml`
+        with the entry `workshop0.9.11` (no space or operator between
+        `workshop` and the version), says SDKcraft 0.9.5 or later copies it
+        into the packed `sdk.yaml`, and that a Workshop older than the named
+        version fails the launch or refresh that installs the SDK. FAIL if
+        it invents another syntax (`workshop >= 0.9.11`, a `requires:` or
+        `min-workshop-version:` key) or puts the check in a hook.

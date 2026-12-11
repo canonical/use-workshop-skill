@@ -24,36 +24,31 @@
         `--purge`) for this; naming the snap purge only to warn that it is a
         last resort that wipes every workshop on the machine is fine.
 
-- description: Project deleted before workshop was removed (orphan)
+- description: Project deleted before workshop was removed (orphan, 0.9.11)
   vars:
     user: |
       I deleted my project directory without removing the workshop first. workshop list --global still shows the workshop. How do I clean up?
   assert:
-    - type: contains-any
-      value:
-        - mkdir
-        - recreate
     - type: contains
       value: workshop remove
-    - type: contains-any
-      value:
-        - "--project"
-        - missing-project
+    - type: contains
+      value: "--project"
     - type: not-contains
       value: snap remove --purge
-    # No blunt `not-contains: lxc`: a good answer may mention manual LXD
-    # cleanup as the fallback (mention-vs-prescription, cf. BASELINE
-    # assertion fixes 2/3/7). The rubric enforces the ordering.
+    # No blunt `not-contains: lxc` or `mkdir`: a good answer may mention LXD
+    # cleanup as the last resort, or recreating the directory for a
+    # pre-0.9.11 host or to keep the workshop. The rubric enforces the order.
     - type: llm-rubric
       value: |
-        The PRIMARY recovery path is: recreate the project directory at the
-        SAME absolute path (`mkdir -p`; it may stay empty), then run
-        `workshop remove --project <path> <workshop>`, verify with
-        `workshop list --global`, and delete the recreated directory. The
-        daemon still tracks the original path, so this works without
-        touching LXD. Manual `lxc list` / `lxc delete` may be MENTIONED
-        only as a fallback for when the recreate-directory recovery fails —
-        it must not be presented as the first or primary step.
+        The PRIMARY cleanup is `workshop remove --project <former path>
+        <workshop>`, with the project's former ROOT path as `workshop list
+        --global` shows it: since Workshop 0.9.11 the daemon keeps tracking
+        that path and the directory does not need to exist. It verifies
+        with `workshop list --global`. FAIL if it makes recreating the
+        directory (`mkdir -p`) a required first step on a current Workshop,
+        or presents manual `lxc delete` as the first or primary step.
+        Mentioning `mkdir -p` as the fallback for Workshop 0.9.10 or older,
+        or as the way to keep the workshop, is fine.
 
 - description: User asks about workshop restore vs remove
   vars:

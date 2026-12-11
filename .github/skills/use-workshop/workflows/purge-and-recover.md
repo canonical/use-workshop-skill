@@ -2,7 +2,7 @@
 <!-- Copyright 2026 Canonical Ltd. -->
 
 <objective>
-Copy out any files that live only inside the workshop, then remove it cleanly when standard `workshop remove` works; recover orphaned workshops (project directory deleted) by recreating the directory; fall back to direct LXD cleanup only when that fails. Last-resort: a full snap purge.
+Copy out any files that live only inside the workshop, then remove it cleanly when standard `workshop remove` works; remove orphaned workshops (project directory deleted) by their former project path; fall back to direct LXD cleanup only when that fails. Last-resort: a full snap purge.
 </objective>
 
 <required_reading>
@@ -61,19 +61,21 @@ workshop list --global
 - The workshop shows `Error` with a `missing-project` note → the project directory was deleted and the workshop is orphaned. Go to Step 3 — do NOT jump to `lxc delete`.
 - Anything else (stuck container, unrecoverable LXD state) → go to Step 4.
 
-**Step 3. Orphan: recreate the project directory first.**
+**Step 3. Orphan: remove it by its former path.**
 
-Commands that resolve the project by pathname (including `workshop remove --project`) fail while the directory is missing, but the daemon keeps tracking the project's original absolute path. Recreating the directory restores the standard removal flow — no LXD surgery needed:
+Since 0.9.11 the daemon keeps tracking the project's original absolute path until its last workshop is removed, and `workshop remove --project` takes that path even though the directory no longer exists — no recreation, no LXD surgery:
 
 ```
 workshop list --global                     # note the PROJECT path, e.g. ~/projects/app
-mkdir -p <SAME-ABSOLUTE-PATH>              # may stay empty
-workshop remove --project <PATH> <NAME>
+workshop remove --project <FORMER-PATH> <NAME>
 workshop list --global                     # confirm gone
-rm -r <PATH>                               # drop the recreated directory
 ```
 
-Removal isn't the only option: to KEEP the workshop, restore the project's content at the same path (e.g. `git clone`) instead — running any workshop command against the recreated directory re-associates it with the original project and recreates its `.workshop.lock`. Only if this recovery fails, continue to Step 4.
+The path must be the project's ROOT as shown in the `PROJECT` column: a subdirectory of a deleted project fails with `cannot create or load project at "<PATH>": lstat <ROOT>: no such file or directory` (0.9.11, verified). Once the last workshop is gone the daemon forgets the path, and `workshop list --project <FORMER-PATH>` then reports `project "<ID>" not found`.
+
+On 0.9.10 and earlier, `remove --project` fails while the directory is missing: recreate it at the same absolute path first (`mkdir -p <PATH>`, may stay empty), remove, then delete it again.
+
+Removal isn't the only option: to KEEP the workshop, restore the project's content at the same path (e.g. `git clone`) — running any workshop command against the recreated directory re-associates it with the original project and recreates its `.workshop.lock`. Only if removal by the former path fails, continue to Step 4.
 
 **Step 4. Identify the LXD project.**
 
@@ -149,7 +151,7 @@ This reverts the container filesystem to the last `launch`/`refresh` state and r
 </process>
 
 <verification>
-After orphan recovery (Step 3): `workshop list --global` no longer lists the workshop, and the recreated directory is deleted (or repopulated, if the user chose to keep the workshop).
+After orphan recovery (Step 3): `workshop list --global` no longer lists the workshop (or, if the user chose to keep it, the restored directory is in place again).
 
 After standard or manual removal:
 ```
@@ -171,7 +173,7 @@ workshop connections               # only auto-connections present
 - Running `lxc delete` without `--force` on a container that's in error — it may refuse and leave you in a worse state.
 - Deleting LXD profiles without checking USED BY — kills profiles for valid workshops.
 - Confusing `workshop remove` (deletes the container, keeps the YAML) with `workshop restore` (reverts the container's filesystem to a known good point and keeps it running).
-- Jumping to manual `lxc delete` for a `missing-project` orphan without first trying the recreate-directory recovery — the daemon still tracks the original path, and `workshop remove --project` works again once the directory exists.
+- Jumping to manual `lxc delete` for a `missing-project` orphan instead of `workshop remove --project <FORMER-PATH>` — the daemon still tracks the original path, and since 0.9.11 the directory doesn't need to exist. Recreating it first is a pre-0.9.11 workaround, and is needed only to KEEP the workshop.
 - Forgetting `workshop remove --project <path>` for workshops whose project directory still exists somewhere else (moved, not deleted).
 </anti_patterns>
 

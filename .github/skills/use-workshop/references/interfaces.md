@@ -54,7 +54,7 @@ For the security-sensitive interfaces (camera, desktop, ssh-agent, custom-device
 
 **Conflict resolution:** if two SDKs both declare a plug for the same target, bind one to the other with `bind: <SDK>:<PLUG>` so they share a single connection (note: `bind.N` in `workshop connections`).
 
-**Reassign source:** `workshop remount <WORKSHOP>/<SDK>:<PLUG> <SOURCE>` — atomic if the new source is empty/non-existent on the same filesystem; otherwise requires `Stopped` status.
+**Reassign source:** `workshop remount <WORKSHOP>/<SDK>:<PLUG> <SOURCE>` — atomic if the new source is empty/non-existent on the same filesystem; otherwise requires `Stopped` status. The source must be a directory: a file fails with `source "<PATH>" is not a directory` (0.9.11).
 </interface>
 
 <interface name="GPU">

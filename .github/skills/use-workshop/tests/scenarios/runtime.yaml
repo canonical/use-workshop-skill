@@ -278,3 +278,20 @@
         the container is limited only by the storage pool. It does NOT treat
         this as a storage-pool problem, does NOT suggest resizing the LXD
         pool, and does NOT invent a flag to bypass the minimum.
+
+- description: A VM workshop is stopped after a host reboot (0.9.11)
+  vars:
+    user: |
+      I rebooted my laptop and now my VM workshop shows as Stopped, while my container workshops came back on their own. Is it broken?
+  assert:
+    - type: contains
+      value: workshop start
+    - type: llm-rubric
+      value: |
+        The response says this is expected, not a fault: since Workshop
+        0.9.11 a VM workshop is not restarted automatically when the host
+        reboots, while container workshops still are. The fix is to start
+        it (`workshop start <name>`). FAIL if it diagnoses a failure (for
+        example sends the user to `workshop changes`/`tasks` as if
+        something broke, or suggests remove/relaunch), or tells the user to
+        set LXD's `boot.autostart` by hand.
