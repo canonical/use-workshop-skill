@@ -75,7 +75,17 @@ already answers):
 **Step 5. Present the full proposal for approval:**
 files to be created (paths), `sdks:` list with channels and source tags,
 actions with their wrapped commands, tunnel pairs, connections, and anything
-UNVERIFIED. Proceed to `generate-definition.md` only on approval.
+UNVERIFIED. The proposal names files; it does not contain them. A finished
+`workshop.yaml`, `sdk.yaml` or hook script is `generate-definition.md`'s
+output, never the proposal's. Proceed to `generate-definition.md` only on
+approval.
+
+When no one can approve (a single exchange with no follow-up, or an
+unattended run with no instruction to proceed on its own), the proposal IS
+the deliverable: stop here, write no files, and end by saying what approval
+unlocks (the generated paths, then launch and verify). Silence is not
+approval. An explicit instruction to accept your recommendations or to
+decide by this skill's defaults counts as approval: then continue.
 </process>
 
 <verification>

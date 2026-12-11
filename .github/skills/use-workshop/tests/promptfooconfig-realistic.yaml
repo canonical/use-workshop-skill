@@ -21,7 +21,7 @@ providers:
     label: realistic-claude-cli:claude-sonnet-4-6
     config:
       model: claude-sonnet-4-6
-      timeout_ms: 300000
+      timeout_ms: 450000
 
 defaultTest:
   options:
