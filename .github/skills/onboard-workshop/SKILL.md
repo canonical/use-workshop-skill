@@ -97,7 +97,7 @@ via the paraphrase table below.
 <routing>
 | Subcommand | User intent (paraphrases) | Path |
 |------------|---------------------------|------|
-| `onboard` | "onboard", "set up a workshop for this repo", "workshop-ify", "make this project run in Workshop", "bootstrap from my toolchain", "derive a workshop from this codebase" | `workflows/analyze-repo.md` → `workflows/propose-plan.md` → `workflows/generate-definition.md` → `workflows/launch-and-verify.md` |
+| `onboard` | "onboard", "set up a workshop for this repo", "workshop-ify", "make this project run in Workshop", "bootstrap from my toolchain", "derive a workshop from this codebase" | `workflows/analyze-repo.md` → `workflows/propose-plan.md` → (approval) → `workflows/generate-definition.md` → `workflows/launch-and-verify.md`; with no one to approve, stop at the proposal (`propose-plan.md` Step 5) |
 | `analyze` | "can this repo run in Workshop", "is this feasible", "what would a workshop for this look like", "analyze first", "don't create anything yet" | `workflows/analyze-repo.md` → `workflows/propose-plan.md`, STOP at the proposal |
 | `generate` | "generate what we agreed", "apply the proposal", "write the definition" | `workflows/generate-definition.md` → `workflows/launch-and-verify.md` |
 | `verify` | "verify it", "prove the actions work", "launch what you generated" | `workflows/launch-and-verify.md` |

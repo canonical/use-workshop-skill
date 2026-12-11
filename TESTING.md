@@ -115,6 +115,9 @@ Skill tool, and read only the files they pick.
   skill: a bare dispatch verb ("verify", "analyze") or a message that
   points back to an earlier step of the same conversation. Never tag a
   case because it failed to trigger;
+- each case gets 450 s (`timeout_ms` in `promptfooconfig-realistic.yaml`,
+  or `EVAL_ROUTING_TIMEOUT_MS`): a cold onboarding ask can read a dozen
+  skill files before it answers;
 - each case's summary records `skills_invoked`, `files_read` and
   `triggered` (an expected skill was loaded; `null` for in-session cases),
   and `meta.triggering` splits the run into cold cases (how many loaded

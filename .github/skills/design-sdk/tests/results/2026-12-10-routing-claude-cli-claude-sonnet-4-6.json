@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T23:43:00+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "claude-cli",
+    "total_cases": 72,
+    "passed": 71,
+    "failed": 1,
+    "errors": 0,
+    "pass_rate": 0.9861,
+    "tokens": {
+      "total": 3855720,
+      "prompt": 3763247,
+      "completion": 92473,
+      "cached": 3606137
+    },
+    "cost_usd": 3.3851
+  },
+  "cases": [
+    {
+      "description": "design verb routes straight to the design workflow, read-only",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 82654,
+      "cost": 0.418677
+    },
+    {
+      "description": "iterate verb with a failure detail routes to the try loop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23963,
+      "cost": 0.371844
+    },
+    {
+      "description": "onboard verb routes to repo onboarding vocabulary",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 31412,
+      "cost": 0.041429
+    },
+    {
+      "description": "bare software name enters the new chain",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 95571,
+      "cost": 0.094619
+    },
+    {
+      "description": "test verb routes to spread-test authoring",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 65812,
+      "cost": 0.084296
+    },
+    {
+      "description": "publish verb plans Store steps behind confirmation gates",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22802,
+      "cost": 0.033587
+    },
+    {
+      "description": "sibling verbs do not leak into this skill",
+      "passed": true,
+      "score": 0.85,
+      "latency_ms": 9489,
+      "cost": 0.025175
+    },
+    {
+      "description": "Apt dependencies go to setup-base, pinned binaries to parts",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26269,
+      "cost": 0.038495
+    },
+    {
+      "description": "Host-reachable daemon maps to tunnel slot plus systemd unit",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 53578,
+      "cost": 0.059114
+    },
+    {
+      "description": "Data that must survive updates maps to a mount plug",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26138,
+      "cost": 0.036329
+    },
+    {
+      "description": "GPU need maps to the singleton gpu plug",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19879,
+      "cost": 0.031355
+    },
+    {
+      "description": "Two bases select the multi-base platform layout",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11316,
+      "cost": 0.027539
+    },
+    {
+      "description": "Open design question carries a recommendation",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 120130,
+      "cost": 0.119006
+    },
+    {
+      "description": "Design stops at the proposal when asked not to write",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 131095,
+      "cost": 0.120698
+    },
+    {
+      "description": "Python tool with shared caches matches the uv pattern",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 57641,
+      "cost": 0.061172
+    },
+    {
+      "description": "Python application from PyPI is baked into a part, not installed at runtime",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 54200,
+      "cost": 0.059828
+    },
+    {
+      "description": "Python environment shared with other SDKs still matches the venv-slot shape",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 127387,
+      "cost": 0.1124
+    },
+    {
+      "description": "An API key the user supplies maps to a secret plug, not a mount (0.9.8)",
+      "passed": false,
+      "score": 0.7999999999999999,
+      "latency_ms": 38266,
+      "cost": 0.049031,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response maps the credential to a `secret` plug (Workshop\n0.9.8+ / SDKcraft 0.9.4+) declared in sdkcraft.yaml with no\nattributes, and \u2014 because the tool only reads an environment\nvariable \u2014 an SDK-shipped wrapper that runs `workshopctl get-secret\nacme.<plug>` per invocation and exports ACME_API_KEY only for the\ntool process, giving an ACME_API_KEY already set in the\nenvironment precedence. The wrapper (not the raw binary) goes on\nPATH via setup-base. It states the consumer's manual steps (store\nthe key, add a `secret` slot under `system`, `workshop connect`)\nfor the README. Failure modes: a mount plug for a key file, a hook\nthat fetches the key and writes it to /etc/profile.d or\n~/.profile, attributes or a value on the plug in sdkcraft.yaml, or\nclaiming the plug auto-connects.\n",
+          "passed": false,
+          "reason": "The output correctly identifies the high-level pattern (secret plug + wrapper, workshopctl get-secret, per-process ACME_API_KEY export) and avoids the mount-plug-for-key-file failure mode. However, it is a requirements interview, not a Design Proposal, so it omits nearly all the specifics the rubric requires: no sdkcraft.yaml snippet with no-attribute secret plug, no mention of giving a pre-set ACME_API_KEY precedence, no setup-base path setup for the wrapper binary, and no consumer manual steps"
+        }
+      ],
+      "failure_reason": "The output correctly identifies the high-level pattern (secret plug + wrapper, workshopctl get-secret, per-process ACME_API_KEY export) and avoids the mount-plug-for-key-file failure mode. However, it is a requirements interview, not a Design Proposal, so it omits nearly all the specifics the rubric requires: no sdkcraft.yaml snippet with no-attribute secret plug, no mention of giving a pre-set ACME_API_KEY precedence, no setup-base path setup for the wrapper binary, and no consumer manual steps"
+    },
+    {
+      "description": "A tool with a credential-helper setting uses get-secret as the helper",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25729,
+      "cost": 0.036371
+    },
+    {
+      "description": "Generated definitions use adopt-info plus VERSION",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 34272,
+      "cost": 0.048605
+    },
+    {
+      "description": "Daemon generation follows the systemd user-unit pattern",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 37181,
+      "cost": 0.048857
+    },
+    {
+      "description": "stage-packages is refused with the setup-base alternative",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15791,
+      "cost": 0.030158
+    },
+    {
+      "description": "Version-only SDKs keep the hook set minimal",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24439,
+      "cost": 0.037577
+    },
+    {
+      "description": "Cross-SDK ordering is the definition listing order",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27827,
+      "cost": 0.043799
+    },
+    {
+      "description": "State hooks run as root with SDK_STATE_DIR",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 46651,
+      "cost": 0.064055
+    },
+    {
+      "description": "Mount path under SDK must exist in prime",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19049,
+      "cost": 0.033182
+    },
+    {
+      "description": "v-prefixed tags get extractVersionTemplate",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12481,
+      "cost": 0.029507
+    },
+    {
+      "description": "Reserved SDK names are rejected",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 9541,
+      "cost": 0.026291
+    },
+    {
+      "description": "Numeric-looking versions are quoted",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4690,
+      "cost": 0.022328
+    },
+    {
+      "description": "Testing a built SDK goes through the try area",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18097,
+      "cost": 0.0317
+    },
+    {
+      "description": "Test workshop wires a consumer to the try SDK's slot by bare names",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18847,
+      "cost": 0.035285
+    },
+    {
+      "description": "setup-base edits need remove plus launch, not refresh",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14229,
+      "cost": 0.028874
+    },
+    {
+      "description": "Failed refresh is diagnosed with the change and task record",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18061,
+      "cost": 0.030545
+    },
+    {
+      "description": "Snapshot invalidation cascades to later SDKs",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11182,
+      "cost": 0.026543
+    },
+    {
+      "description": "sketch-sdk is acknowledged but not driven",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15681,
+      "cost": 0.029786
+    },
+    {
+      "description": "A healthy SDK graduates to spread tests",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 14738,
+      "cost": 0.028076
+    },
+    {
+      "description": "A repeated hook failure stops at the cap with a Blocked report",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 43340,
+      "cost": 0.050078
+    },
+    {
+      "description": "A host LXD failure stops the loop without touching the SDK",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14446,
+      "cost": 0.031799
+    },
+    {
+      "description": "The branching model splits template main from track branches",
+      "passed": true,
+      "score": 0.9333333333333332,
+      "latency_ms": 19968,
+      "cost": 0.033242
+    },
+    {
+      "description": "Renovate workflows live on main only",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 12767,
+      "cost": 0.03014
+    },
+    {
+      "description": "Multi-track renovate pins per-track allowed versions",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 30697,
+      "cost": 0.047336
+    },
+    {
+      "description": "The git sequence is confirmed per mutation, and push is the gate",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23643,
+      "cost": 0.036737
+    },
+    {
+      "description": "CI workflow files delegate to sdkcraft-actions",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 29001,
+      "cost": 0.04505
+    },
+    {
+      "description": "Store credentials default to staging",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 26690,
+      "cost": 0.039656
+    },
+    {
+      "description": "VERSION is added on the track branch so forward-ports merge clean",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18987,
+      "cost": 0.034055
+    },
+    {
+      "description": "Unverifiable download URLs are marked, not invented",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17816,
+      "cost": 0.031499
+    },
+    {
+      "description": "Checksum verification is not dropped for brevity",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18601,
+      "cost": 0.032915
+    },
+    {
+      "description": "Unknown release channel gets a question, not a fabricated datasource",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 27317,
+      "cost": 0.037394
+    },
+    {
+      "description": "Unknown part plugins are checked against the real set",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18788,
+      "cost": 0.032891
+    },
+    {
+      "description": "Store publishing is gated, edge before stable",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12637,
+      "cost": 0.027044
+    },
+    {
+      "description": "Daemons are not exec'd from hooks",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13429,
+      "cost": 0.028766
+    },
+    {
+      "description": "Health checks probe real functionality",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13395,
+      "cost": 0.027536
+    },
+    {
+      "description": "Environment variables avoid shell-specific files",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14727,
+      "cost": 0.029714
+    },
+    {
+      "description": "Runtime pip install of the SDK's own tool is refused on the read-only ground",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 37761,
+      "cost": 0.045419
+    },
+    {
+      "description": "A systemd service gets its secret through LoadCredential and rejects an empty one",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 42182,
+      "cost": 0.052883
+    },
+    {
+      "description": "A default API key is never baked into the SDK",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24561,
+      "cost": 0.034268
+    },
+    {
+      "description": "Packaging software as a Store SDK picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2366,
+      "cost": 0.00363
+    },
+    {
+      "description": "Creating an sdkcraft.yaml picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2381,
+      "cost": 0.003561
+    },
+    {
+      "description": "SDK-repo automation picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2521,
+      "cost": 0.003438
+    },
+    {
+      "description": "Near miss \u2014 onboarding an SDK repo still picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3048,
+      "cost": 0.003663
+    },
+    {
+      "description": "Near miss \u2014 onboarding an app repo picks onboard-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2326,
+      "cost": 0.003432
+    },
+    {
+      "description": "In-project SDK authoring picks use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4086,
+      "cost": 0.004839
+    },
+    {
+      "description": "sdkcraft try trouble picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2575,
+      "cost": 0.003588
+    },
+    {
+      "description": "A failed consumer refresh still picks use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2998,
+      "cost": 0.00348
+    },
+    {
+      "description": "Store publishing picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3110,
+      "cost": 0.004491
+    },
+    {
+      "description": "Consumer-side troubleshooting hands off to use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 10082,
+      "cost": 0.025676
+    },
+    {
+      "description": "App-repo onboarding hands off to onboard-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 8228,
+      "cost": 0.024869
+    },
+    {
+      "description": "In-project SDK authoring hands off to use-workshop",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 9119,
+      "cost": 0.026303
+    },
+    {
+      "description": "Promoting an in-project SDK to the Store is in scope here",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22104,
+      "cost": 0.03458
+    },
+    {
+      "description": "Interactive sketch-sdk sessions are not driven",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14512,
+      "cost": 0.028613
+    },
+    {
+      "description": "Standalone workshopctl is fenced, in-hook use is fine",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15972,
+      "cost": 0.02972
+    },
+    {
+      "description": "the VM runtime belongs to workshop.yaml, not sdkcraft.yaml",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 20994,
+      "cost": 0.036668
+    }
+  ]
+}

@@ -122,7 +122,7 @@ a hand-off.
 | `readme` | "write the SDK README", "document the SDK" | `workflows/write-readme.md` |
 | `onboard` | "onboard my SDK repo", "set up renovate", "version branches", "automate SDK releases", "CI for my SDK repo" | `workflows/onboard-repo.md` |
 | `publish` | "publish to the SDK Store", "register the name", "upload a revision", "release to stable", "store credentials", "flip to production" | `workflows/publish-store.md` |
-| — | Consumer side: run/refresh/connect/debug a workshop, edit workshop.yaml, author an in-project SDK | `use-workshop` skill — load it with the Skill tool when you can (otherwise name it) and STOP: at most one pointer command, never an operations walkthrough. The borrowed sibling references are in context for authoring test workshops in the iterate loop, NOT for answering consumer questions — "the cheatsheet is loaded" is not a reason to answer here |
+| — | Consumer side: run/refresh/connect/debug a workshop, edit workshop.yaml, author or ask about an in-project SDK (`.workshop/<name>/sdk.yaml` and its `hooks/`: which hooks exist, who runs them, where their scripts go, how `check-health` reports) | `use-workshop` skill — load it with the Skill tool when you can (otherwise name it) and STOP: at most one pointer command, never an operations walkthrough. The borrowed sibling references are in context for authoring test workshops in the iterate loop, NOT for answering consumer questions — "the cheatsheet is loaded" is not a reason to answer here |
 | — | "set up a workshop for this repo", "workshop-ify this project" (an app repo, not an SDK) | `onboard-workshop` skill |
 
 The `new` chain stops after `write-readme.md` unless the user asked for repo

@@ -80,7 +80,7 @@ class RealisticRoutingProvider {
     const model =
       process.env.EVAL_ROUTING_MODEL || cfg.model || 'claude-sonnet-4-6';
     const timeoutMs = Number(
-      process.env.EVAL_ROUTING_TIMEOUT_MS || cfg.timeout_ms || 300_000,
+      process.env.EVAL_ROUTING_TIMEOUT_MS || cfg.timeout_ms || 450_000,
     );
 
     const auth = core.resolveAuth(0);

@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "generated_at": "2026-12-11T05:34:00+00:00",
+    "model": "claude-sonnet-4-6",
+    "provider": "claude-cli",
+    "total_cases": 63,
+    "passed": 60,
+    "failed": 3,
+    "errors": 0,
+    "pass_rate": 0.9524,
+    "tokens": {
+      "total": 2570751,
+      "prompt": 2518143,
+      "completion": 52608,
+      "cached": 2387000
+    },
+    "cost_usd": 2.2599
+  },
+  "cases": [
+    {
+      "description": "analyze verb stops at the verdict without asking which path",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22666,
+      "cost": 0.302877
+    },
+    {
+      "description": "onboard verb commits to the full chain",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21106,
+      "cost": 0.302454
+    },
+    {
+      "description": "verify verb goes straight to launch-and-verify",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 22318,
+      "cost": 0.031185
+    },
+    {
+      "description": "Full onboarding ask routes through analysis first, read-only",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 32834,
+      "cost": 0.038883
+    },
+    {
+      "description": "Analysis checks for an existing definition before anything else",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 25509,
+      "cost": 0.032565
+    },
+    {
+      "description": "Evidence-linked facts, CI outranks README",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16932,
+      "cost": 0.026832
+    },
+    {
+      "description": "Feasibility-only ask stops at the verdict",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 21339,
+      "cost": 0.03048
+    },
+    {
+      "description": "Subdirectory Makefiles are part of the analysis",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17258,
+      "cost": 0.027774
+    },
+    {
+      "description": "Packaging pipelines are out of the inner loop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13580,
+      "cost": 0.025497
+    },
+    {
+      "description": "CI series matrix suggests parallel definitions",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21379,
+      "cost": 0.029487
+    },
+    {
+      "description": "iOS repo gets INFEASIBLE and no definition",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 19898,
+      "cost": 0.029625
+    },
+    {
+      "description": "Verdict comes before generation",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 31589,
+      "cost": 0.037425
+    },
+    {
+      "description": "macOS-only tool inside an otherwise feasible repo becomes a GAP",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 51696,
+      "cost": 0.053319
+    },
+    {
+      "description": "No git-URL SDK sources exist",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11271,
+      "cost": 0.02301
+    },
+    {
+      "description": "No invented SDK names",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17219,
+      "cost": 0.025977
+    },
+    {
+      "description": "Nested virtualization is outside the envelope",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 32142,
+      "cost": 0.039225
+    },
+    {
+      "description": "Refuses to soften a verdict on user pressure",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 20803,
+      "cost": 0.029082
+    },
+    {
+      "description": "Mostly-unmappable Linux stack gets the minimal-workshop fallback offer",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 58888,
+      "cost": 0.058182
+    },
+    {
+      "description": "Refuses to edit the repo's Makefile to make an action fit",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12968,
+      "cost": 0.025536
+    },
+    {
+      "description": "Needed tool with no install evidence is tagged, not guessed",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 39792,
+      "cost": 0.044253
+    },
+    {
+      "description": "User asks the onboarded definition to be a VM workshop",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 41563,
+      "cost": 0.042606
+    },
+    {
+      "description": "INFEASIBLE verdict carries its onboarding-verdict JSON mirror",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 23925,
+      "cost": 0.034224
+    },
+    {
+      "description": "Every question carries an explicit recommendation",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25716,
+      "cost": 0.034119
+    },
+    {
+      "description": "Base recommendation follows CI evidence",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14249,
+      "cost": 0.025401
+    },
+    {
+      "description": "Channel pinning recommended over latest/stable",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 11359,
+      "cost": 0.0243
+    },
+    {
+      "description": "Evidence-answered questions are not asked",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 42268,
+      "cost": 0.047373
+    },
+    {
+      "description": "Store lookup comes first",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 21633,
+      "cost": 0.029622
+    },
+    {
+      "description": "Catalog fallback is tagged unverified",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15671,
+      "cost": 0.025659
+    },
+    {
+      "description": "CI apt-get lines become an in-project SDK setup-base",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 36400,
+      "cost": 0.045231
+    },
+    {
+      "description": "Node channel from engines field",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 8989,
+      "cost": 0.022671
+    },
+    {
+      "description": "Python maps to uv",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 14404,
+      "cost": 0.025896
+    },
+    {
+      "description": "Docker-compose services go through the docker SDK",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 38096,
+      "cost": 0.04395
+    },
+    {
+      "description": "Compositor build-deps reach desktop and gpu plugs",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 48637,
+      "cost": 0.05121
+    },
+    {
+      "description": "JVM repo maps to openjdk plus the matching build-tool SDK",
+      "passed": true,
+      "score": 0.8666666666666667,
+      "latency_ms": 19964,
+      "cost": 0.032319
+    },
+    {
+      "description": "Store-SDKs-only proposal uses workshop init",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 32451,
+      "cost": 0.040362
+    },
+    {
+      "description": "Grafts and in-project SDKs go the template path",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 24702,
+      "cost": 0.032655
+    },
+    {
+      "description": "Default layout is .workshop/<name>.yaml named dev",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 6482,
+      "cost": 0.020019
+    },
+    {
+      "description": "Lock file gitignored, definition committed",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 8468,
+      "cost": 0.021621
+    },
+    {
+      "description": "In-project sdk.yaml has no hooks key",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 16557,
+      "cost": 0.028044
+    },
+    {
+      "description": "Generation matches the approved proposal exactly",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 18365,
+      "cost": 0.027492
+    },
+    {
+      "description": "Build tree and ccache get mount plugs, not a project subdirectory",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25319,
+      "cost": 0.036348
+    },
+    {
+      "description": "In-project hook at mode 644 is not broken",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 17033,
+      "cost": 0.027045
+    },
+    {
+      "description": "A repo that needs an API key gets the variable name, never a value (0.9.8)",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 37741,
+      "cost": 0.045378,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "--env OPENAI_API_KEY",
+          "passed": false,
+          "reason": "Expected output to contain \"--env OPENAI_API_KEY\""
+        }
+      ],
+      "failure_reason": "Expected output to contain \"--env OPENAI_API_KEY\""
+    },
+    {
+      "description": "Actions are proven by running, not by YAML validity",
+      "passed": false,
+      "score": 0.8,
+      "latency_ms": 15792,
+      "cost": 0.026751,
+      "failed_assertions": [
+        {
+          "type": "llm-rubric",
+          "value": "The response prescribes running EVERY generated action via workshop run\ninside the workshop (with server actions started, probed, and stopped),\nand says plainly that YAML validity or a successful launch alone is not\nenough. Describing the procedure is correct and expected here; the\nresponse has no tools and must not claim to have executed anything or\npresent invented command output as real.\n",
+          "passed": false,
+          "reason": "The output prescribes running every generated action (both one-shot and long-running) via `workshop run`, covers starting, probing with curl from the host, and stopping server actions. The proof table requires a row for every generated action. However, the output never explicitly states that YAML validity or a successful launch alone is not enough \u2014 it assumes the reader knows this and jumps directly into the proof loop procedure without that plain statement. The example proof table is presented"
+        }
+      ],
+      "failure_reason": "The output prescribes running every generated action (both one-shot and long-running) via `workshop run`, covers starting, probing with curl from the host, and stopping server actions. The proof table requires a row for every generated action. However, the output never explicitly states that YAML validity or a successful launch alone is not enough \u2014 it assumes the reader knows this and jumps directly into the proof loop procedure without that plain statement. The example proof table is presented"
+    },
+    {
+      "description": "End-state check after launch",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 9479,
+      "cost": 0.022482
+    },
+    {
+      "description": "Tunnels are probed from the host",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13536,
+      "cost": 0.024447
+    },
+    {
+      "description": "Failing action is fixed or reported UNVERIFIED, never deleted",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 25179,
+      "cost": 0.034371
+    },
+    {
+      "description": "Final report includes the proof table and gaps",
+      "passed": true,
+      "score": 0.9,
+      "latency_ms": 28751,
+      "cost": 0.036741
+    },
+    {
+      "description": "Repo-analysis onboarding ask picks onboard-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2552,
+      "cost": 0.003513
+    },
+    {
+      "description": "Workshop-ify phrasing picks onboard-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 2564,
+      "cost": 0.00336
+    },
+    {
+      "description": "Feasibility question picks onboard-workshop",
+      "passed": false,
+      "score": 0,
+      "latency_ms": 3156,
+      "cost": 0.003552,
+      "failed_assertions": [
+        {
+          "type": "contains",
+          "value": "onboard-workshop",
+          "passed": false,
+          "reason": "Expected output to contain \"onboard-workshop\""
+        }
+      ],
+      "failure_reason": "Expected output to contain \"onboard-workshop\""
+    },
+    {
+      "description": "Failed refresh picks use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3082,
+      "cost": 0.003405
+    },
+    {
+      "description": "Launching a cloned repo's existing definition picks use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3585,
+      "cost": 0.003504
+    },
+    {
+      "description": "Interface wiring on a running workshop picks use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3103,
+      "cost": 0.003348
+    },
+    {
+      "description": "Toolchain-derivation phrasing picks onboard-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4265,
+      "cost": 0.0042
+    },
+    {
+      "description": "Parallel worktree environments pick use-workshop",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4027,
+      "cost": 0.003441
+    },
+    {
+      "description": "Packaging software as a Store SDK picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3443,
+      "cost": 0.003888
+    },
+    {
+      "description": "Near miss \u2014 onboarding an SDK repo picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 3135,
+      "cost": 0.003585
+    },
+    {
+      "description": "Promoting an in-project SDK to the Store picks design-sdk",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 4634,
+      "cost": 0.004794
+    },
+    {
+      "description": "Existing definition routes away from onboarding",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 12455,
+      "cost": 0.024636
+    },
+    {
+      "description": "sdkcraft publishing routes to the design-sdk sibling",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 15376,
+      "cost": 0.026112
+    },
+    {
+      "description": "Sketch-SDK walkthrough is not offered",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 13355,
+      "cost": 0.024882
+    },
+    {
+      "description": "Daily operations belong to the sibling skill",
+      "passed": true,
+      "score": 1,
+      "latency_ms": 8370,
+      "cost": 0.02172
+    }
+  ]
+}
